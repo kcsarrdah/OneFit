@@ -21,7 +21,7 @@ From [useWorkoutHistory](../hooks/useWorkoutHistory.md):
 - Otherwise: the title, [HistoryTotals](../components/HistoryTotals.md) with
   the [weight unit](../hooks/useWeightUnit.md), then a
   [WorkoutHistoryCard](../components/WorkoutHistoryCard.md) per workout.
-- Inset on the left by `contentInset` to clear the sidebar.
+- Even `ScreenGutter` (24 pt) on both sides; the rows scroll under the floating bars. Starting a scroll tucks the section rail (`onScrollBeginDrag={tuckRail}`, [railVisibility](../../../lib/railVisibility.md)).
 
 ## Depends on
 

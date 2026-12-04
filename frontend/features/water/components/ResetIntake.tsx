@@ -48,7 +48,7 @@ export function ResetIntake({ intake, onReset }: ResetIntakeProps) {
 }
 
 const styles = StyleSheet.create({
-  button: { height: 44, justifyContent: 'center', paddingLeft: 12 },
+  button: { height: 44, justifyContent: 'center', paddingHorizontal: 12 },
   pressed: { opacity: 0.6 },
   text: { fontSize: 14, fontWeight: '600' },
 });

@@ -11,8 +11,8 @@ colors:
   accent: "#ff6a1f"
   accent-ink: "#0b0908"
   danger: "#e5484d"
-  glass: "rgba(20, 20, 20, 0.70)"
-  glass-border: "rgba(255, 255, 255, 0.08)"
+  glass-tint: "rgba(28, 24, 21, 0.38)"
+  glass-rim: "rgba(255, 255, 255, 0.16)"
 typography:
   display: Oswald 600/700, uppercase, +0.4 to +1.6 tracking
   body: platform sans (SF Pro / Roboto), 13-16
@@ -63,11 +63,11 @@ Source of truth for screens: the OneFit Design canvas (https://claude.ai/artifac
 
 ## Layout
 
-Phone first (375 pt wide). 16 pt side gutters (20 on lists). Generous space between groups, tight within them. Content clears the floating sidebar by 80 pt on the left while it is visible. Bottom actions sit above the safe area.
+Phone first (375 pt wide). Generous space between groups, tight within them. 24 pt gutters on both sides, and screen content centres on the full width: the tab bar and the section rail float over it and take no space. Bottom actions sit above the safe area.
 
 ## Elevation & Depth
 
-Depth comes from translucency, not shadows: the glass panels float over content. (Today they are a 70% iron tint without blur; real blur is being tried on `exp/floating-shell`, see the canvas's Proposed page.) Cards are flat surfaces on the ground. The swipe sheet is the one thing that moves above everything.
+Depth comes from translucency, not shadows: the glass panels float over content. They are real glass: a blur of what is underneath, a 38% iron tint and a light 16% rim (`GlassPanel`), so content behind turns to soft colour instead of competing letters. Cards are flat surfaces on the ground. The swipe sheet is the one thing that moves above everything.
 
 ## Shapes
 
@@ -88,7 +88,7 @@ List rows on `surface`, 18 pt radius, 68 pt minimum height, chevron on the right
 Search: 52 pt pill on `surface`. Big numbers become a bottom-ruled input when tapped, empty, with the current value as placeholder.
 
 ### Navigation
-Liquid glass: the floating bottom tab bar and the vertical sidebar (`ScrollableTabBar`, `VerticalTabBar`) are translucent, softly bordered panels (70% tint; no blur in code yet). Focus mode (logging) hides the header, sidebar and tab bar.
+Liquid glass: the floating bottom tab bar (`ScrollableTabBar`, 16 pt from the sides, 60 pt tall) and the section rail (`SectionRail`: icons only, on the left edge, centred between header and tab bar) are blurred, tinted, softly rimmed panels. The rail opens when the tab changes and tucks to a 6 pt sliver with a chalk grip when a list scrolls or after 3 s; tap the grip to open it. Focus mode (logging) hides the header, rail and tab bar.
 
 ### Swipe to Confirm (signature)
 `frontend/components/ui/SwipeToConfirm.tsx`. Accent sheet rests as a 104 pt bar; follows the finger; content lifts and fades; "Release to log" past 40% with a haptic tick; fills the screen on release or flick; springs back otherwise. Coming back, it lowers into the bar.

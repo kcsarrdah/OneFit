@@ -9,8 +9,9 @@ import Animated, {
 
 import { ThemedView } from '@/components/ThemedView';
 import { useBottomTabOverflow } from '@/components/ui/TabBarBackground';
-import { GlassEffectConfig } from '@/constants/Colors';
+import { ScreenGutter } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { tuckRail } from '@/lib/railVisibility';
 
 const HEADER_HEIGHT = 250;
 
@@ -50,6 +51,7 @@ export default function ParallaxScrollView({
       <Animated.ScrollView
         ref={scrollRef}
         scrollEventThrottle={16}
+        onScrollBeginDrag={tuckRail}
         scrollIndicatorInsets={{ bottom }}
         contentContainerStyle={{ paddingBottom: bottom }}>
         <Animated.View
@@ -76,9 +78,8 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    padding: 32,
-    // Clear of the floating sidebar.
-    paddingLeft: GlassEffectConfig.dimensions.vertical.contentInset,
+    paddingVertical: 32,
+    paddingHorizontal: ScreenGutter,
     gap: 16,
     overflow: 'hidden',
   },

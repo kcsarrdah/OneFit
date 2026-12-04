@@ -66,7 +66,7 @@ The full system is in `DESIGN.md`; product context in `PRODUCT.md`. In short:
 - **Clean and smooth**: direct manipulation, physical motion (things follow your finger, spring back, fill the screen), fast feedback, haptics on native.
 - **Dark only**, the "iron" palette: warm near-black, chalk text, one hot orange (`#ff6a1f`) for actions.
 - **Oswald** for display (headings, big numbers, action labels); the platform sans for body.
-- **Liquid glass**: the translucent, blurred floating panels (tab bar, sidebar) are part of the identity. Keep them.
+- **Liquid glass**: the translucent, blurred floating panels (tab bar, section rail) are part of the identity. Keep them. They float over content and take no layout space: content uses even 24 pt gutters (`ScreenGutter`) and centres.
 - **Swipe to confirm** for logging, Robinhood style: the accent sheet rises with the finger and takes over the screen.
 
 ## Verifying UI

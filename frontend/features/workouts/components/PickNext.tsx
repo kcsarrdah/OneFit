@@ -4,11 +4,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/ui/Button';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Input } from '@/components/ui/Input';
-import { Colors, GlassEffectConfig } from '@/constants/Colors';
+import { Colors, ScreenGutter } from '@/constants/Colors';
 import { Fonts } from '@/constants/Fonts';
 import { MUSCLE_GROUPS } from '../constants';
 import type { Exercise } from '../types';
 import { formatSets, relativeDay, type NextOption } from '../lib/setLogging';
+import { tuckRail } from '@/lib/railVisibility';
 
 /**
  * @file PickNext.tsx
@@ -18,8 +19,6 @@ import { formatSets, relativeDay, type NextOption } from '../lib/setLogging';
  */
 
 // The floating sidebar sits over the left edge until navigation is reworked.
-const SIDEBAR_INSET = GlassEffectConfig.dimensions.vertical.contentInset;
-
 interface PickNextProps {
   options: NextOption[];
   muscleGroup: string | null;
@@ -38,7 +37,7 @@ export function PickNext({ options, muscleGroup, onMuscleGroup, query, onQuery, 
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingLeft: SIDEBAR_INSET, paddingBottom: insets.bottom + 160 }]} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 160 }]} keyboardShouldPersistTaps="handled" onScrollBeginDrag={tuckRail}>
         <Text style={[styles.title, { color: colors.foreground }]} accessibilityRole="header">
           What&apos;s next?
         </Text>
@@ -98,7 +97,7 @@ export function PickNext({ options, muscleGroup, onMuscleGroup, query, onQuery, 
         </View>
       </ScrollView>
 
-      <View style={[styles.footer, { paddingLeft: SIDEBAR_INSET, paddingBottom: insets.bottom + 96, backgroundColor: colors.background }]}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom + 96, backgroundColor: colors.background }]}>
         <Input
           value={query}
           onChangeText={onQuery}
@@ -129,7 +128,7 @@ export function PickNext({ options, muscleGroup, onMuscleGroup, query, onQuery, 
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { paddingHorizontal: 20, paddingTop: 20 },
+  content: { paddingHorizontal: ScreenGutter, paddingTop: 20 },
   title: {
     fontFamily: Fonts.display,
     fontSize: 40,
@@ -165,7 +164,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    paddingHorizontal: 16,
+    paddingHorizontal: ScreenGutter,
     paddingTop: 12,
     gap: 4,
   },

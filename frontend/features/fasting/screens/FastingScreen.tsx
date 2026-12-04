@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { ScreenTitle } from '@/components/ui/ScreenTitle';
-import { Colors, GlassEffectConfig } from '@/constants/Colors';
+import { Colors, ScreenGutter } from '@/constants/Colors';
 import { Fonts } from '@/constants/Fonts';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { FastComplete } from '../components/FastComplete';
@@ -21,8 +21,6 @@ import { expectedEnd, formatDayTime, formatFastLength, formatHoursClock } from '
  * (Start fast, then End fast). Ending early asks first. A finished fast takes
  * over the screen in the accent (FastComplete) to save or discard it.
  */
-
-const SIDEBAR_INSET = GlassEffectConfig.dimensions.vertical.contentInset;
 
 export function FastingScreen() {
   const colors = Colors.dark;
@@ -59,7 +57,7 @@ export function FastingScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <View style={[styles.content, { paddingLeft: SIDEBAR_INSET }]}>
+      <View style={styles.content}>
         <ScreenTitle>Fasting</ScreenTitle>
         <Text style={[styles.schedule, { color: colors.mutedForeground }]}>
           {schedule.name} · {schedule.durationHours} hours fasting
@@ -82,7 +80,7 @@ export function FastingScreen() {
       <ActionButton
         label={isActive ? 'End fast' : 'Start fast'}
         onPress={isActive ? endFast : startFast}
-        style={[styles.action, { left: SIDEBAR_INSET, bottom: insets.bottom + 84 }]}
+        style={[styles.action, { left: ScreenGutter, bottom: insets.bottom + 84 }]}
       />
 
       <ConfirmDialog
@@ -113,12 +111,12 @@ export function FastingScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { paddingTop: 20, paddingRight: 20 },
-  schedule: { marginTop: 6, fontSize: 15 },
+  content: { paddingTop: 20, paddingHorizontal: ScreenGutter },
+  schedule: { marginTop: 6, fontSize: 15, textAlign: 'center' },
   ring: { alignItems: 'center', marginTop: 28 },
   times: { flexDirection: 'row', gap: 16, marginTop: 32 },
   time: { flex: 1 },
   timeLabel: { fontSize: 13 },
   timeValue: { marginTop: 2, fontFamily: Fonts.display, fontSize: 22, letterSpacing: 0.4 },
-  action: { position: 'absolute', right: 20 },
+  action: { position: 'absolute', right: ScreenGutter },
 });

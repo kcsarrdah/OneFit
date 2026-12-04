@@ -39,23 +39,25 @@ Code shared by several features goes to `components/ui`, `hooks/`,
 - The **liquid glass tab bar** ([ScrollableTabBar](components/ui/ScrollableTabBar.md))
   along the bottom: seven tabs, horizontally scrollable; it scrolls the
   active tab into view.
-- The **liquid glass sidebar** ([VerticalTabBar](components/ui/VerticalTabBar.md))
-  on the left, driven by [NavigationContext](contexts/NavigationContext.md):
+- The **section rail** ([VerticalTabBar](components/ui/VerticalTabBar.md) →
+  [SectionRail](components/ui/SectionRail.md)): slim liquid-glass icons on
+  the left edge, centred between header and tab bar, driven by [NavigationContext](contexts/NavigationContext.md):
   the route sets `currentMode`, the mode's config lists the sidebar options,
   and a tap sets `currentSidebarOption`. Screens switch content on that value
   (only [WorkoutsTab](features/workouts/screens/WorkoutsTab.md) does today:
   Workout, Routines, Exercises, History). Global options (Analytics,
-  Settings) `router.push` to routes that do not exist yet. The sidebar
-  floats over content: every screen pads its content on the left by
-  `GlassEffectConfig.dimensions.vertical.contentInset` (84 pt).
+  Settings) `router.push` to routes that do not exist yet. The rail opens when
+  the tab changes and tucks to a sliver with a chalk grip when a list scrolls
+  or after 3 s ([railVisibility](lib/railVisibility.md)); tap the grip to
+  open it.
 - **Focus mode** (`setFocusMode(true)`, set by [WorkoutScreen](features/workouts/screens/WorkoutScreen.md)
   while a set is being logged and by [FastingScreen](features/fasting/screens/FastingScreen.md)
   while a finished fast takes over) hides the header, tab bar and sidebar.
 
-The glass is two translucent layers (70% fill + 3% overlay + hairline border),
-not a real blur. The sidebar overlays content; screens must inset themselves
-(`GlassEffectConfig.dimensions.vertical.contentInset`), which only
-[PickNext](features/workouts/components/PickNext.md) does.
+The glass is real: [GlassPanel](components/ui/GlassPanel.md) blurs what is
+underneath and lays a 38% iron tint and a light rim over it. Both bars float
+over content and take no space: screens use the same `ScreenGutter` (24 pt)
+on both sides and centre their content.
 
 **Theming.** Dark only. [Colors](constants/Colors.md) defines the iron
 palette (warm near-black `#0b0908`, chalk `#f3ece4`, one orange accent
@@ -171,11 +173,14 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [Textarea.md](components/ui/Textarea.md): multi-line field.
 - [Toast.md](components/ui/Toast.md): one sliding toast.
 - [Toaster.md](components/ui/Toaster.md): toast list (not mounted).
-- [VerticalTabBar.md](components/ui/VerticalTabBar.md): floating glass sidebar.
+- [VerticalTabBar.md](components/ui/VerticalTabBar.md): picks the tab's sections; drawn by SectionRail.
+- [SectionRail.md](components/ui/SectionRail.md): glass icon rail on the left edge; tucks to a grip.
+- [GlassPanel.md](components/ui/GlassPanel.md): the blurred liquid-glass background of the bars.
 
 ### `lib/`
 
 - [tabBarScroll.md](lib/tabBarScroll.md): scroll offset that centres a tab.
+- [railVisibility.md](lib/railVisibility.md): rail open/tucked state and auto-tuck timer.
 
 ### `constants/`
 
@@ -256,6 +261,7 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 
 - [setup.md](__tests__/setup.md): global mocks (AsyncStorage, Reanimated, a minimal `react-native`).
 - [lib/tabBarScroll.test.md](__tests__/lib/tabBarScroll.test.md): tab bar centring maths.
+- [lib/railVisibility.test.md](__tests__/lib/railVisibility.test.md): rail opens, tucks, auto-tucks.
 - [features/workouts/lib/setLogging.test.md](__tests__/features/workouts/lib/setLogging.test.md): swipe-to-log logic.
 - [features/workouts/lib/session.test.md](__tests__/features/workouts/lib/session.test.md): session helpers.
 - [features/workouts/lib/history.test.md](__tests__/features/workouts/lib/history.test.md): history helpers.

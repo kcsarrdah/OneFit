@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ScreenTitle } from '@/components/ui/ScreenTitle';
-import { Colors, GlassEffectConfig } from '@/constants/Colors';
+import { Colors, ScreenGutter } from '@/constants/Colors';
 import { CenteredMessage } from '../components/CenteredMessage';
 import { CreateCustomRoutineModal } from '../components/CreateCustomRoutineModal';
 import { RoutineCard } from '../components/RoutineCard';
@@ -10,6 +10,7 @@ import { ROUTINE_FILTERS } from '../constants';
 import { useCustomRoutines } from '../hooks/useCustomRoutines';
 import { filterRoutines, type AnyRoutine } from '../lib/routines';
 import type { RoutineCategory } from '../types';
+import { tuckRail } from '@/lib/railVisibility';
 
 /**
  * @file RoutinesScreen.tsx
@@ -21,8 +22,6 @@ import type { RoutineCategory } from '../types';
 interface RoutinesScreenProps {
   onStartRoutine: (routine: AnyRoutine) => void;
 }
-
-const SIDEBAR_INSET = GlassEffectConfig.dimensions.vertical.contentInset;
 
 const logError = (what: string) => (error: unknown) => console.error(`Failed to ${what}:`, error);
 
@@ -40,7 +39,8 @@ export function RoutinesScreen({ onStartRoutine }: RoutinesScreenProps) {
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={[styles.content, { paddingLeft: SIDEBAR_INSET, paddingBottom: insets.bottom + 96 }]}
+      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 96 }]}
+      onScrollBeginDrag={tuckRail}
     >
       <View style={styles.header}>
         <ScreenTitle>Routines</ScreenTitle>
@@ -106,11 +106,11 @@ export function RoutinesScreen({ onStartRoutine }: RoutinesScreenProps) {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  content: { paddingTop: 20, paddingRight: 20 },
+  content: { paddingTop: 20, paddingHorizontal: ScreenGutter },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
   // The strip runs to the screen edge; its content keeps the gutter.
   chipStrip: { marginRight: -20 },
-  chips: { gap: 8, paddingVertical: 18, paddingRight: 20 },
+  chips: { gap: 8, paddingVertical: 18, paddingHorizontal: ScreenGutter },
   pill: { height: 40, paddingHorizontal: 16, borderRadius: 20, borderWidth: 1, justifyContent: 'center' },
   pillText: { fontSize: 14, fontWeight: '600' },
   list: { gap: 8 },

@@ -21,15 +21,17 @@ because they don't fit, and keeping the active one in view.
   `onContentSizeChange`. Whenever the active index (or those sizes) changes,
   it scrolls to [centeredScrollX](../../lib/tabBarScroll.md): the tab centred,
   clamped to the ends. The first scroll (on layout) jumps; later ones glide.
-- The active tab sits on a soft glass pill (`rgba(255,255,255,0.10)`, radius
-  22) with a larger icon and semibold label.
-- Always the dark glass (`GlassmorphismColors.dark`), 40 pt from each side,
-  `insets.bottom + 10` from the bottom, sizes from `GlassEffectConfig`.
+- The active tab sits on a soft glass pill (`GlassmorphismColors.dark.activeFill`,
+  radius 26) with a larger icon and semibold label.
+- Real glass from [GlassPanel](GlassPanel.md) (blur + 38% iron tint + light
+  rim). 60 pt tall, 16 pt from each side, `insets.bottom + 10` from the
+  bottom, with a soft shadow (offset 8, radius 24). Content scrolls under it
+  and shows through blurred.
 - Returns `null` in focus mode.
 
 ## Depends on
 
-[NavigationContext](../../contexts/NavigationContext.md) (`focusMode`),
+[GlassPanel](GlassPanel.md), [NavigationContext](../../contexts/NavigationContext.md) (`focusMode`),
 [IconSymbol](IconSymbol.md), [Colors](../../constants/Colors.md),
 [tabBarScroll](../../lib/tabBarScroll.md), `@react-navigation/bottom-tabs`,
 `expo-haptics`, `react-native-safe-area-context`.

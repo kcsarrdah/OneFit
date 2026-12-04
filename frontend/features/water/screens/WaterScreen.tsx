@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { ScreenTitle } from '@/components/ui/ScreenTitle';
-import { Colors, GlassEffectConfig } from '@/constants/Colors';
+import { Colors, ScreenGutter } from '@/constants/Colors';
 import { Fonts, displayLineHeight } from '@/constants/Fonts';
 import { ResetIntake } from '../components/ResetIntake';
 import { WaterFill } from '../components/WaterFill';
@@ -17,8 +17,6 @@ import { fillFraction, remaining } from '../lib/hydration';
  * at the thumb (+250 ml). Reset is a quiet text button that asks first.
  */
 
-const SIDEBAR_INSET = GlassEffectConfig.dimensions.vertical.contentInset;
-
 export function WaterScreen() {
   const colors = Colors.dark;
   const insets = useSafeAreaInsets();
@@ -30,7 +28,7 @@ export function WaterScreen() {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <View style={[styles.content, { paddingLeft: SIDEBAR_INSET }]}>
+      <View style={styles.content}>
         <ScreenTitle>Water</ScreenTitle>
         <Text style={[styles.intake, { color: colors.foreground }]} accessibilityLabel={`${intake} millilitres today`} numberOfLines={1} adjustsFontSizeToFit>
           {intake.toLocaleString()}
@@ -52,7 +50,7 @@ export function WaterScreen() {
         label={`+ ${logAmount} ml`}
         accessibilityLabel={`Log ${logAmount} millilitres`}
         onPress={logWater}
-        style={[styles.action, { left: SIDEBAR_INSET, bottom: insets.bottom + 84 }]}
+        style={[styles.action, { left: ScreenGutter, bottom: insets.bottom + 84 }]}
       />
     </View>
   );
@@ -60,7 +58,7 @@ export function WaterScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { paddingTop: 20, paddingRight: 20, zIndex: 20 },
+  content: { paddingTop: 20, paddingHorizontal: ScreenGutter, alignItems: 'center', zIndex: 20 },
   intake: {
     marginTop: 22,
     fontFamily: Fonts.displayBold,
@@ -70,7 +68,7 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   unit: { fontFamily: Fonts.display, fontSize: 28, letterSpacing: 1 },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
-  left: { flex: 1, fontSize: 15 },
-  action: { position: 'absolute', right: 20, zIndex: 20 },
+  row: { alignItems: 'center' },
+  left: { fontSize: 15, textAlign: 'center' },
+  action: { position: 'absolute', right: ScreenGutter, zIndex: 20 },
 });

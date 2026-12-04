@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
     lineHeight: 46,
     letterSpacing: 0.4,
     textTransform: 'uppercase',
+    textAlign: 'center',
     color: Colors.dark.foreground,
   },
 });
