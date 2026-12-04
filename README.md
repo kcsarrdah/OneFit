@@ -32,6 +32,19 @@ gt sync && gt create -m "feat(app): …" && gt submit --stack
 
 See [Rules_for_adding_Features.md](Rules_for_adding_Features.md) for the full workflow.
 
+## CI
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every
+pull request and every push to `main`. On a pull request each job runs only when its
+folder (or the workflow) changed; on `main` everything runs. No secrets are needed.
+Require the **CI OK** check in branch protection: it passes when every job that ran passed.
+
+| Job | Runs when | Commands (run them locally the same way) |
+|---|---|---|
+| Backend | `backend/**` | `cd backend && go vet ./... && go test ./...` |
+| App | `frontend/**` | `cd frontend && npm ci && npx tsc --noEmit && npx jest && npx eslint app components hooks constants contexts features` |
+| Web | `web/**` | `npm --prefix web ci && npm --prefix web run lint && npm --prefix web test && npm --prefix web run build` |
+
 ## Backend Setup
 
 ### Environment Configuration

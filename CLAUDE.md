@@ -8,6 +8,8 @@ OneFit is an all-in-one fitness tracker. Three code folders:
 | `frontend/` | Expo / React Native app (expo-router) | `cd frontend && npx expo start` · web: launch config `app-web` (port 8081) | `npx jest` · `npx tsc --noEmit` · `npx eslint app components hooks constants contexts features` |
 | `web/` | React 19 + Vite web app (Muscle Explorer, 3D body) | `npm --prefix web run dev` (port 5173, proxies `/api` to 3000) | `npm --prefix web test` · `npm --prefix web run build` · `npm --prefix web run lint` |
 
+CI (`.github/workflows/ci.yml`) runs these checks on every PR and push to `main`; keep it green.
+
 These four rules apply to every change, by every agent. They are not optional.
 
 ## 1. Design first, and the design always mirrors the app
