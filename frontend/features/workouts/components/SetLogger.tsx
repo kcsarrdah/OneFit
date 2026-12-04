@@ -2,13 +2,14 @@ import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
+import { StatusBar } from 'expo-status-bar';
 import { BigNumber } from '@/components/ui/BigNumber';
 import { Button } from '@/components/ui/Button';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Stepper } from '@/components/ui/Stepper';
 import { SwipeToConfirm } from '@/components/ui/SwipeToConfirm';
 import { Colors } from '@/constants/Colors';
-import { Fonts } from '@/constants/Fonts';
+import { Fonts, displayLineHeight } from '@/constants/Fonts';
 import type { Exercise, WeightUnit, WorkoutSet } from '../types';
 import {
   formatSets,
@@ -215,6 +216,8 @@ function RestScreen({
 
   return (
     <View style={[styles.rest, { backgroundColor: colors.accent, paddingTop: insets.top + 4, paddingBottom: insets.bottom + 16 }]}>
+      {/* Dark status bar icons on the orange; the previous style returns on unmount. */}
+      <StatusBar style="dark" />
       <View style={styles.header}>
         <Pressable onPress={onNextExercise} accessibilityRole="button" accessibilityLabel="Back to exercises" style={styles.headerButton} hitSlop={8}>
           <IconSymbol name="chevron.left" size={28} color={ink} />
@@ -328,7 +331,7 @@ const styles = StyleSheet.create({
   loggedSub: { marginTop: 2, fontSize: 18, fontWeight: '600', fontVariant: ['tabular-nums'] },
   clockBlock: { alignItems: 'center', marginTop: 48, width: '100%' },
   clockLabel: { fontSize: 13, fontWeight: '800', letterSpacing: 2.4, textTransform: 'uppercase' },
-  clock: { fontFamily: Fonts.displayBold, fontSize: 128, lineHeight: 140, fontVariant: ['tabular-nums'] },
+  clock: { fontFamily: Fonts.displayBold, fontSize: 128, lineHeight: displayLineHeight(128), fontVariant: ['tabular-nums'] },
   track: { width: '72%', height: 6, borderRadius: 3, overflow: 'hidden', marginTop: 8 },
   trackFill: { height: '100%', borderRadius: 3 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 40 },

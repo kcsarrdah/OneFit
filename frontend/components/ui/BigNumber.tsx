@@ -1,7 +1,7 @@
 import React from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Colors } from '@/constants/Colors';
-import { Fonts } from '@/constants/Fonts';
+import { Fonts, displayLineHeight } from '@/constants/Fonts';
 
 /**
  * @file BigNumber.tsx
@@ -52,7 +52,7 @@ export function BigNumber({ value, caption, onChange, decimal = false, format = 
             accessibilityLabel={`${name} ${shown} ${caption.toLowerCase()}`}
             accessibilityHint="Tap to type a value"
           >
-            <Text style={[styles.value, { fontSize, lineHeight: fontSize * 1.08, color: colors.foreground }]}>{shown}</Text>
+            <Text style={[styles.value, { fontSize, lineHeight: displayLineHeight(fontSize), color: colors.foreground }]}>{shown}</Text>
           </Pressable>
         ) : (
           <TextInput
@@ -72,7 +72,7 @@ export function BigNumber({ value, caption, onChange, decimal = false, format = 
               // Sized to the digits so it never pushes its neighbour off screen.
               {
                 fontSize,
-                lineHeight: fontSize * 1.08,
+                lineHeight: displayLineHeight(fontSize),
                 width: Math.max(2, draft.length || shown.length) * fontSize * 0.5 + 16,
                 color: colors.foreground,
                 borderColor: colors.accent,
@@ -91,15 +91,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     minWidth: 120,
   },
+  // Fits the largest size (116 pt at 1.25x line height).
   valueBox: {
-    height: 128,
+    height: 146,
     justifyContent: 'flex-end',
     alignItems: 'center',
   },
   value: {
     fontFamily: Fonts.display,
     fontSize: 116,
-    lineHeight: 126,
+    lineHeight: 145,
     letterSpacing: -1,
     fontVariant: ['tabular-nums'],
     textAlign: 'center',

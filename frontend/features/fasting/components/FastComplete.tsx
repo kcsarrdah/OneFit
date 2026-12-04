@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { Colors } from '@/constants/Colors';
-import { Fonts } from '@/constants/Fonts';
+import { Fonts, displayLineHeight } from '@/constants/Fonts';
 import { formatFastLength } from '../lib/format';
 import type { CompletedFastData } from '../types';
 
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     marginTop: 28,
     fontFamily: Fonts.displayBold,
     fontSize: 104,
-    lineHeight: 112,
+    lineHeight: displayLineHeight(104),
     letterSpacing: -1,
     fontVariant: ['tabular-nums'],
   },

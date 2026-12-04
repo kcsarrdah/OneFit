@@ -49,5 +49,8 @@ none.
 
 - Clamps to `>= 0` only; the reps caller additionally enforces `>= 1` and
   rounds.
+- The text and the input both use `displayLineHeight(fontSize)`, and the
+  value box is 146 tall to fit the largest size (116). Tighter, and iOS clips
+  the tops of the digits.
 - `outlineStyle: 'none'` on web removes the focus ring; the accent underline
   is the only focus cue.

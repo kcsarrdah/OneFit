@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { ScreenTitle } from '@/components/ui/ScreenTitle';
 import { Colors, GlassEffectConfig } from '@/constants/Colors';
-import { Fonts } from '@/constants/Fonts';
+import { Fonts, displayLineHeight } from '@/constants/Fonts';
 import { ResetIntake } from '../components/ResetIntake';
 import { WaterFill } from '../components/WaterFill';
 import { useHydration } from '../hooks/useHydration';
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     marginTop: 22,
     fontFamily: Fonts.displayBold,
     fontSize: 104,
-    lineHeight: 112,
+    lineHeight: displayLineHeight(104),
     letterSpacing: -1,
     fontVariant: ['tabular-nums'],
   },

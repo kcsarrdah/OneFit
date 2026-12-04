@@ -50,7 +50,7 @@ Internal (not exported): `EntryScreen`, `RestScreen`.
 [SwipeToConfirm](../../../components/ui/SwipeToConfirm.md), [BigNumber](../../../components/ui/BigNumber.md),
 [Stepper](../../../components/ui/Stepper.md), [Button](../../../components/ui/Button.md),
 [IconSymbol](../../../components/ui/IconSymbol.md), [setLogging](../lib/setLogging.md),
-[Colors](../../../constants/Colors.md), [Fonts](../../../constants/Fonts.md), `expo-haptics`.
+[Colors](../../../constants/Colors.md), [Fonts](../../../constants/Fonts.md), `expo-haptics`, `expo-status-bar`.
 
 ## Used by
 
@@ -62,6 +62,11 @@ none.
 
 ## Gotchas / TODO
 
+- `RestScreen` renders `<StatusBar style="dark" />` so the clock and battery
+  stay readable on the orange; the app's light style comes back when it
+  unmounts.
+- The rest clock uses `displayLineHeight(128)`; a tighter line clipped the
+  digits on iOS and let the REST label overlap them.
 - 341 lines, over the ~300 guideline in `CLAUDE.md`; `EntryScreen` and
   `RestScreen` could move to their own files.
 - The rest interval keeps ticking every 250 ms after reaching 0 until the
