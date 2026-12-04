@@ -19,6 +19,7 @@ and the design system in [DESIGN.md](DESIGN.md).
 - `backend/` — Go (Gin) API shared by every client. Per-file docs and the API reference: [backend/docs](backend/docs/README.md)
 - `frontend/` — Expo / React Native mobile app. Per-file docs: [frontend/docs](frontend/docs/README.md)
 - `web/` — React + TypeScript web app (Muscle Explorer). See [web/README.md](web/README.md) and [web/docs](web/docs/README.md)
+- `e2e/` — Playwright end-to-end tests for the app and the web. Per-file docs and coverage: [e2e/docs](e2e/docs/README.md)
 
 Each `docs/` folder mirrors its source tree with one Markdown file per source and test file,
 updated in the same PR as the code.
@@ -32,7 +33,7 @@ gt sync && gt create -m "feat(app): …" && gt submit --stack
 
 See [Rules_for_adding_Features.md](Rules_for_adding_Features.md) for the full workflow.
 
-## CI
+## CI and e2e
 
 GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every
 pull request and every push to `main`. On a pull request each job runs only when its
@@ -44,6 +45,22 @@ Require the **CI OK** check in branch protection: it passes when every job that 
 | Backend | `backend/**` | `cd backend && go vet ./... && go test ./...` |
 | App | `frontend/**` | `cd frontend && npm ci && npx tsc --noEmit && npx jest && npx eslint app components hooks constants contexts features` |
 | Web | `web/**` | `npm --prefix web ci && npm --prefix web run lint && npm --prefix web test && npm --prefix web run build` |
+| E2E app | `frontend/**`, app specs | `cd e2e && npm ci && npx playwright install chromium && npm run test:app` |
+| E2E web | `web/**`, `backend/**`, web specs | `cd e2e && npm ci && npx playwright install chromium && npm run test:web` (needs Go) |
+| E2E type-check | any e2e change | `cd e2e && npm run typecheck` |
+
+The e2e suites ([e2e/docs](e2e/docs/README.md) lists what they cover and what they do not):
+
+- **App:** Playwright drives the Expo app's static web export at phone size: logging
+  sets with the swipe (a real pointer drag), logging and resetting water, and starting,
+  ending and saving a fast. `frontend/` must have `npm ci` run first.
+- **Web:** the Muscle Explorer's production build against the real Go API, at desktop
+  and phone sizes. The API runs from `e2e/.tmp/`, so `backend/onefit.db` is never touched.
+
+Native iOS/Android e2e is not set up. Maestro would cover what the web export cannot
+(native gestures, haptics, blur, safe areas), but iOS needs macOS runners, which cost
+10x Linux minutes, plus a dev-client build per run. Worth it once the app ships to
+devices; until then the web export covers the flows and logic.
 
 ## Backend Setup
 

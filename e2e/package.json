@@ -1,0 +1,17 @@
+{
+  "name": "onefit-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:app && npm run test:web",
+    "test:app": "playwright test -c playwright.app.config.ts",
+    "test:web": "playwright test -c playwright.web.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

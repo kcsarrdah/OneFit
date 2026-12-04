@@ -64,5 +64,7 @@ Lint warnings by file: `components/ui/Checkbox.tsx` 4 (unused `IconSymbol`,
   Their pure logic is tested in `lib/`.
 - **Navigation** (`NavigationContext`, the tab bar, the sidebar, focus mode)
   and `useToast` have no tests, beyond the tab bar's scroll maths.
-- No end-to-end tests; UI changes are checked by hand in the browser pane at
-  375 x 812 (`CLAUDE.md`, "Verifying UI").
+- **End-to-end** covers the swipe set logger, water and fasting through the
+  web export at 375 x 812, not native: see [e2e/docs](../../../e2e/docs/README.md)
+  (`cd e2e && npm run test:app`). Other UI changes are still checked by hand in
+  the browser pane (`CLAUDE.md`, "Verifying UI").

@@ -48,8 +48,9 @@ Two suites read files outside `src/`: `backend/data/muscles.json` and
 
 - **No 3D rendering tests.** `BodyViewer`, `BodyModel`, `bodyMaterials`,
   `picking` and `Platform` need WebGL; jsdom has none. Their pure helpers are
-  tested. A browser runner (e.g. Vitest browser mode or Playwright) would be
-  needed for the rest.
+  tested. Playwright e2e ([e2e/docs](../../../e2e/docs/README.md),
+  `cd e2e && npm run test:web`) checks that the 3D viewer mounts without errors
+  and that the 2D fallback works, but not picking or rendering output.
 - **Build pipeline.** `build-body-model.mjs`, `synthesize.mjs`, `ao.mjs` and
   `fatLayer.mjs` have no unit tests; the committed output is checked by
   `modelNodes.test`.

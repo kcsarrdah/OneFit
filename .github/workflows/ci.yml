@@ -1,7 +1,8 @@
 # CI for the OneFit monorepo. Each folder's checks run only when that folder
 # (or this workflow) changes on a pull request; pushes to main run everything.
 # Nothing here needs a secret: backend tests use in-memory SQLite and no
-# Firebase key. Run the same commands locally: see README.md, "CI".
+# Firebase key, the app keeps its data on the device, and e2e runs the API
+# from a throwaway folder. Run the same commands locally: see README.md, "CI and e2e".
 name: CI
 
 on:
@@ -29,6 +30,8 @@ jobs:
       backend: ${{ github.event_name == 'push' || steps.filter.outputs.backend == 'true' }}
       frontend: ${{ github.event_name == 'push' || steps.filter.outputs.frontend == 'true' }}
       web: ${{ github.event_name == 'push' || steps.filter.outputs.web == 'true' }}
+      e2e_app: ${{ github.event_name == 'push' || steps.filter.outputs.e2e_app == 'true' }}
+      e2e_web: ${{ github.event_name == 'push' || steps.filter.outputs.e2e_web == 'true' }}
     steps:
       - uses: actions/checkout@v5
       - uses: dorny/paths-filter@v3
@@ -47,6 +50,20 @@ jobs:
             web:
               - *workflow
               - 'web/**'
+            e2e_app:
+              - *workflow
+              - 'frontend/**'
+              - 'e2e/app/**'
+              - 'e2e/support/**'
+              - 'e2e/playwright.app.config.ts'
+              - 'e2e/package*.json'
+            e2e_web:
+              - *workflow
+              - 'web/**'
+              - 'backend/**'
+              - 'e2e/web/**'
+              - 'e2e/playwright.web.config.ts'
+              - 'e2e/package*.json'
 
   backend:
     name: Backend (go test)
@@ -105,12 +122,108 @@ jobs:
       - run: npm --prefix web test
       - run: npm --prefix web run build
 
+  e2e-app:
+    name: E2E app (Playwright, Expo web)
+    needs: changes
+    if: needs.changes.outputs.e2e_app == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            e2e/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm ci
+        working-directory: e2e
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: e2e
+      - name: Export the app for web
+        run: npx expo export -p web
+        working-directory: frontend
+      - name: Run e2e
+        run: npm run test:app
+        working-directory: e2e
+        env:
+          E2E_SKIP_BUILD: '1'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-app-report
+          path: |
+            e2e/playwright-report/app
+            e2e/test-results/app
+          retention-days: 7
+
+  e2e-web:
+    name: E2E web (Playwright, Muscle Explorer + API)
+    needs: changes
+    if: needs.changes.outputs.e2e_web == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: backend/go.sum
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            e2e/package-lock.json
+      - run: npm --prefix web ci
+      - run: npm ci
+        working-directory: e2e
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: e2e
+      - name: Build the web app
+        run: npm --prefix web run build
+      - name: Run e2e
+        run: npm run test:web
+        working-directory: e2e
+        env:
+          E2E_SKIP_BUILD: '1'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-web-report
+          path: |
+            e2e/playwright-report/web
+            e2e/test-results/web
+          retention-days: 7
+
+  e2e-types:
+    name: E2E (type-check)
+    needs: changes
+    if: needs.changes.outputs.e2e_app == 'true' || needs.changes.outputs.e2e_web == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: e2e
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+
   # One check to require in branch protection: green when every job that ran
   # passed (skipped jobs count as passed).
   ci-ok:
     name: CI OK
     if: always()
-    needs: [changes, backend, frontend, web]
+    needs: [changes, backend, frontend, web, e2e-app, e2e-web, e2e-types]
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any job failed or was cancelled
