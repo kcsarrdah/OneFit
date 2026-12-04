@@ -61,7 +61,12 @@ export function ScrollableTabBar({ state, descriptors, navigation }: BottomTabBa
   return (
     <View
       style={[styles.container, { bottom: insets.bottom + 10 }]}
-      onLayout={(e) => setViewport((v) => ({ ...v, width: e.nativeEvent.layout.width }))}
+      onLayout={(e) => {
+        // Read the event now: React Native recycles it before a state updater
+        // runs, so reading it inside the updater crashes on iOS/Android.
+        const { width } = e.nativeEvent.layout;
+        setViewport((v) => ({ ...v, width }));
+      }}
     >
       <View style={[styles.glass, { backgroundColor: glass.background }]} />
       <View style={[styles.glass, styles.glassOverlay, { backgroundColor: glass.overlay, borderColor: glass.border }]} />

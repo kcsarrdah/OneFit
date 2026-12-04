@@ -45,5 +45,10 @@ The component itself: none.
 
 ## Gotchas / TODO
 
+- Read `e.nativeEvent.layout` synchronously in `onLayout` handlers, never
+  inside a `setState` updater: React Native recycles the event first, so the
+  updater sees `null` and the app crashes on iOS/Android (web does not pool
+  events, so web testing misses it).
+
 - Tab frames live in a ref; only a layout of the active tab triggers a
   re-render (`laidOut`), which is what makes the first scroll happen.
