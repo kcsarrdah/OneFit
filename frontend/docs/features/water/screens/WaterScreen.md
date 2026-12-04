@@ -44,4 +44,5 @@ The hook and maths: [useHydration.test](../../../__tests__/features/water/hooks/
 
 - The water body stays blue: it is the water, not UI, so the one-accent rule
   does not apply to it.
+- The intake number uses `displayLineHeight(104)`; tighter clips its tops on iOS.
 - The sidebar's Goals and Reminders items do not change the screen yet.

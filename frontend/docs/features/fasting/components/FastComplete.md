@@ -43,5 +43,6 @@ none.
 
 - Saving posts to the backend ([useFastCompletion](../hooks/useFastCompletion.md));
   without the API running it shows the "Save Failed" toast and stays open.
+- The length uses `displayLineHeight(104)`; tighter clips its tops on iOS.
 - The placeholder is near-black at 70% on orange, about 3:1; fine for a
   placeholder, not for text.
