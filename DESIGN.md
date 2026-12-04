@@ -50,7 +50,7 @@ Source of truth for screens: the OneFit Design canvas (https://claude.ai/artifac
 
 ## Typography
 
-- **Display: Oswald** (600 SemiBold, 700 Bold), uppercase for titles and action labels. Big numbers in Oswald at 76-128 pt, tabular, shrinking with length so weight and reps always fit side by side.
+- **Display: Oswald** (600 SemiBold, 700 Bold), uppercase for titles and action labels. Big numbers in Oswald at 76-128 pt, tabular, shrinking with length so weight and reps always fit side by side, always at a 1.25× line height (`displayLineHeight`); tighter clips the digits on iOS.
 - **Body: platform sans**, 13-16 pt. Secondary lines in ink-muted.
 
 ### Hierarchy
@@ -67,7 +67,7 @@ Phone first (375 pt wide). 16 pt side gutters (20 on lists). Generous space betw
 
 ## Elevation & Depth
 
-Depth comes from translucency, not shadows: the glass panels float over content with blur. Cards are flat surfaces on the ground. The swipe sheet is the one thing that moves above everything.
+Depth comes from translucency, not shadows: the glass panels float over content. (Today they are a 70% iron tint without blur; real blur is being tried on `exp/floating-shell`, see the canvas's Proposed page.) Cards are flat surfaces on the ground. The swipe sheet is the one thing that moves above everything.
 
 ## Shapes
 
@@ -88,7 +88,7 @@ List rows on `surface`, 18 pt radius, 68 pt minimum height, chevron on the right
 Search: 52 pt pill on `surface`. Big numbers become a bottom-ruled input when tapped, empty, with the current value as placeholder.
 
 ### Navigation
-Liquid glass: the floating bottom tab bar and the vertical sidebar (`ScrollableTabBar`, `VerticalTabBar`) are translucent, blurred, softly bordered panels. Focus mode (logging) hides the header, sidebar and tab bar.
+Liquid glass: the floating bottom tab bar and the vertical sidebar (`ScrollableTabBar`, `VerticalTabBar`) are translucent, softly bordered panels (70% tint; no blur in code yet). Focus mode (logging) hides the header, sidebar and tab bar.
 
 ### Swipe to Confirm (signature)
 `frontend/components/ui/SwipeToConfirm.tsx`. Accent sheet rests as a 104 pt bar; follows the finger; content lifts and fades; "Release to log" past 40% with a haptic tick; fills the screen on release or flick; springs back otherwise. Coming back, it lowers into the bar.

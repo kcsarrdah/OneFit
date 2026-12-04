@@ -72,3 +72,26 @@ The full system is in `DESIGN.md`; product context in `PRODUCT.md`. In short:
 ## Verifying UI
 
 Check changes in the browser pane at phone size (375×812) for the app and at desktop and phone sizes for the web, before saying they work. The Expo web dev server does not hot-reload in this sandbox: restart the `app-web` preview after edits.
+
+Also check app changes on the iOS simulator: web hides native-only bugs (a tab bar crash on launch and clipped Oswald digits both passed on web). Expo Go is installed on the simulator by hand, since Simulator.app isn't there for `expo start --ios`:
+
+```bash
+cd frontend && CI=1 npx expo start --port 8085   # in the background; CI mode = no reload
+xcrun simctl openurl booted exp://127.0.0.1:8085
+```
+
+After an edit, stop Metro (`kill $(lsof -tiTCP:8085 -sTCP:LISTEN)`), start it again and reopen the URL.
+
+## Native gotchas
+
+- Read `e.nativeEvent` before a `setState` updater, never inside it: React Native recycles the event, which crashes on iOS/Android but not on web.
+- Big Oswald numbers use `displayLineHeight(fontSize)` from `constants/Fonts.ts` (1.25×). Tighter line heights clip the digits' tops on iOS.
+
+## Experiments
+
+When the user asks to "try things out" or wants something they can roll back:
+
+- Build it on a plain git branch `exp/<name>` from `main`, commit there, and do not open a PR or merge it. Nothing reaches `main` until the user picks a direction.
+- Put the switches in one constants file (e.g. `frontend/constants/Shell.ts`) so variants can be compared by changing one value.
+- Show the options on the canvas's **Proposed** page only, and send simulator screenshots.
+- Real bugs found along the way get their own fix branch and PR off `main`, not the experiment branch.
