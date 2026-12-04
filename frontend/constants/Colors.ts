@@ -1,4 +1,3 @@
-import { Platform } from 'react-native';
 
 /**
  * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
@@ -72,47 +71,30 @@ const iron = {
 /** Both schemes resolve to Iron, so screens that still ask for 'light' stay dark. */
 export const Colors = { light: iron, dark: iron };
 
-/** The liquid-glass panels (tab bar, sidebar). Dark only, like the app. */
+/**
+ * The liquid-glass panels (tab bar, section rail). Dark only, like the app.
+ * A real blur of what is underneath, a thin iron tint over it so icons stay
+ * readable on bright content, and a light rim so the edge is easy to find.
+ */
 export const GlassmorphismColors = {
   dark: {
-    background: 'rgba(20, 20, 20, 0.70)',
-    overlay: 'rgba(255, 255, 255, 0.03)',
-    border: 'rgba(255, 255, 255, 0.08)',
-    shadow: 'rgba(0, 0, 0, 0.30)',
+    tint: 'rgba(28, 24, 21, 0.38)',
+    /** expo-blur intensity (0-100). */
+    blur: 40,
+    rim: 'rgba(255, 255, 255, 0.16)',
+    /** The soft pill behind the active item. */
+    activeFill: 'rgba(255, 255, 255, 0.16)',
     iconActive: '#FFFFFF',
     iconInactive: '#E0E0E0',
     iconMuted: '#C0C0C0',
   },
 };
 
-// Shared glass effect configuration
-export const GlassEffectConfig = {
-  borderRadius: {
-    vertical: Platform.OS === 'android' ? 30 : 22.5,
-    horizontal: Platform.OS === 'android' ? 35 : 27.5,
-  },
-  shadow: {
-    elevation: Platform.OS === 'android' ? 12 : 0,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.25,
-    shadowRadius: 20,
-  },
-  dimensions: {
-    vertical: {
-      /** Wide enough for "Exercises", "Schedules", "Reminders" at 10 pt. */
-      width: 60,
-      /** Left padding that keeps screen content clear of the floating sidebar. */
-      contentInset: 84,
-      /** Six items (four sections + Analytics, Settings) fit in 400 pt. */
-      tabHeight: 64,
-    },
-    horizontal: {
-      height: Platform.OS === 'android' ? 70 : 55,
-      margin: 40,
-    },
-  },
-};
-
+/**
+ * Side gutter for screen content, the same on both sides so content centres.
+ * The tab bar and the section rail float over content and take no space.
+ */
+export const ScreenGutter = 24;
 
 export const getWaterProgressColor = (percentage: number, colorScheme: 'light' | 'dark') => {
   // Use the same colors regardless of theme

@@ -15,8 +15,8 @@ Default export `ParallaxScrollView({ headerImage: ReactElement, headerBackground
 down, 0.75 when scrolled up) and `scale` (2 at 250 px overscroll). Bottom
 padding comes from `useBottomTabOverflow()` in
 [TabBarBackground](ui/TabBarBackground.md) (iOS variant: the tab bar height;
-elsewhere 0). The content (not the header) is padded on the left by
-`GlassEffectConfig.dimensions.vertical.contentInset` to clear the sidebar.
+elsewhere 0). The content (not the header) has `ScreenGutter` (24 pt) on both sides, and
+starting a scroll tucks the section rail ([railVisibility](../lib/railVisibility.md)).
 
 ## Depends on
 

@@ -2,7 +2,7 @@
 
 The OneFit mobile app: Expo 53, React Native 0.79, expo-router, Reanimated and Gesture Handler. It runs on iOS, Android and the web. Data is stored on the device with AsyncStorage for now.
 
-Design rules live in `DESIGN.md` and product context in `PRODUCT.md` at the repo root: dark "iron" theme only, one orange accent for actions, liquid glass tab bar and sidebar, swipe to confirm for logging.
+Design rules live in `DESIGN.md` and product context in `PRODUCT.md` at the repo root: dark "iron" theme only, one orange accent for actions, liquid glass tab bar and section rail floating over centred content, swipe to confirm for logging.
 
 Every source and test file has a doc in [`docs/`](docs/README.md), mirroring the tree. Start with [`docs/README.md`](docs/README.md) (architecture, navigation, storage keys, the swipe-to-log flow, and the index); test coverage and the last check results are in [`docs/tests/README.md`](docs/tests/README.md). Update the docs in the same change as the code (`CLAUDE.md` rule 2).
 
@@ -12,7 +12,7 @@ Every source and test file has a doc in [`docs/`](docs/README.md), mirroring the
 frontend/
   app/                    expo-router routes
     _layout.tsx           providers (theme, navigation), fonts, header
-    (tabs)/_layout.tsx    tab bar (ScrollableTabBar) inside the glass sidebar layout
+    (tabs)/_layout.tsx    tab bar (ScrollableTabBar) and section rail (SectionRail), both floating glass
     (tabs)/*.tsx          one thin file per tab; feature tabs only re-export a screen
   features/               one folder per product area
     workouts/

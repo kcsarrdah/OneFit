@@ -5,7 +5,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { IconSymbol } from './IconSymbol';
 import { useNavigation } from '@/contexts/NavigationContext';
-import { GlassmorphismColors, GlassEffectConfig } from '@/constants/Colors';
+import { GlassmorphismColors } from '@/constants/Colors';
+import { GlassPanel } from './GlassPanel';
 import { centeredScrollX } from '@/lib/tabBarScroll';
 
 /**
@@ -27,6 +28,10 @@ const iconMap = {
 } as const;
 
 const glass = GlassmorphismColors.dark;
+
+const BAR_HEIGHT = 60;
+const RADIUS = BAR_HEIGHT / 2;
+const SIDE = 16;
 
 type Frame = { x: number; width: number };
 
@@ -68,8 +73,7 @@ export function ScrollableTabBar({ state, descriptors, navigation }: BottomTabBa
         setViewport((v) => ({ ...v, width }));
       }}
     >
-      <View style={[styles.glass, { backgroundColor: glass.background }]} />
-      <View style={[styles.glass, styles.glassOverlay, { backgroundColor: glass.overlay, borderColor: glass.border }]} />
+      <GlassPanel radius={RADIUS} />
 
       <ScrollView
         ref={scrollRef}
@@ -122,30 +126,27 @@ export function ScrollableTabBar({ state, descriptors, navigation }: BottomTabBa
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    left: GlassEffectConfig.dimensions.horizontal.margin,
-    right: GlassEffectConfig.dimensions.horizontal.margin,
-    height: GlassEffectConfig.dimensions.horizontal.height,
-    borderRadius: GlassEffectConfig.borderRadius.horizontal,
-    ...GlassEffectConfig.shadow,
+    left: SIDE,
+    right: SIDE,
+    height: BAR_HEIGHT,
+    borderRadius: RADIUS,
     shadowColor: '#000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.35,
+    shadowRadius: 24,
     zIndex: 1000,
     overflow: 'hidden',
   },
-  glass: {
-    ...StyleSheet.absoluteFillObject,
-    borderRadius: GlassEffectConfig.borderRadius.horizontal,
-  },
-  glassOverlay: { borderWidth: 0.5 },
   scrollContent: { alignItems: 'center', paddingHorizontal: 4, minWidth: '100%' },
   tab: {
     alignItems: 'center',
     justifyContent: 'center',
-    height: GlassEffectConfig.dimensions.horizontal.height - 8,
+    height: BAR_HEIGHT - 8,
     paddingHorizontal: 12,
     minWidth: Platform.OS === 'android' ? 80 : 70,
-    borderRadius: 22,
+    borderRadius: (BAR_HEIGHT - 8) / 2,
   },
-  tabActive: { backgroundColor: 'rgba(255, 255, 255, 0.10)' },
+  tabActive: { backgroundColor: glass.activeFill },
   shadow: {
     textShadowColor: 'rgba(0, 0, 0, 0.3)',
     textShadowOffset: { width: 0, height: 1 },

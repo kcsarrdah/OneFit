@@ -20,8 +20,9 @@ to edit; a different exercise is just a different tap.
 
 ## How it works
 
-- Scrolling content, left padding `GlassEffectConfig...contentInset` to clear
-  the floating sidebar: Oswald title "WHAT'S NEXT?", a chip row (All + six
+- Scrolling content with an even `ScreenGutter` (24 pt) on both sides; the
+  floating bars sit over it, and starting a scroll tucks the section rail
+  (`tuckRail`, [railVisibility](../../../lib/railVisibility.md)): Oswald title "WHAT'S NEXT?", a chip row (All + six
   groups; tapping one clears the search), then one row per option.
 - Row: name, and either `Last: 80 × 8 · yesterday` (first set of last time,
   [formatSets](../lib/setLogging.md) / [relativeDay](../lib/setLogging.md)) or
@@ -49,6 +50,5 @@ none.
 
 ## Gotchas / TODO
 
-- `SIDEBAR_INSET` is a stop-gap ("until navigation is reworked").
 - The footer's `insets.bottom + 96` and the list's `+ 160` are tuned to the
   tab bar height by hand.

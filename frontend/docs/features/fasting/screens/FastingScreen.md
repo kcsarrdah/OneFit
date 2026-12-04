@@ -28,7 +28,7 @@ finished fast takes over the screen in the accent to save or discard it.
 - When the completion hook has a finished fast, [FastComplete](../components/FastComplete.md)
   covers the screen and the screen sets focus mode (header, sidebar and tab
   bar hide); focus mode is cleared when it closes or the screen unmounts.
-- Content is inset by `GlassEffectConfig.dimensions.vertical.contentInset`.
+- Title and schedule line are centred; content and the action use the shared `ScreenGutter` (24 pt, both sides) from [Colors](../../../constants/Colors.md); the tab bar and the section rail float over content and take no space.
 
 ## Depends on
 

@@ -17,7 +17,7 @@ the accent flood: near-black fill, orange label.
 | `inverted` | `boolean = false` | near-black fill, accent label (on the orange flood) |
 | `disabled` | `boolean = false` | half opacity, no presses |
 | `accessibilityLabel` | `string?` | defaults to `label` |
-| `style` | `StyleProp<ViewStyle>` | position it (screens use `position: 'absolute'`, `left: contentInset`, `right: 20`, `bottom: insets.bottom + 84`) |
+| `style` | `StyleProp<ViewStyle>` | position it (screens use `position: 'absolute'`, `left: ScreenGutter`, `right: ScreenGutter`, `bottom: insets.bottom + 84`) |
 
 ## How it works
 

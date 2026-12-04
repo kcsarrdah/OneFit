@@ -16,13 +16,12 @@ goal, the screen filling with water as you log, and one action at the thumb.
 - [ScreenTitle](../../../components/ui/ScreenTitle.md) "Water", the intake in
   Oswald 104 with a muted "ML" (shrinks to fit), and one muted line:
   "750 ml to go of 2,000" or "Goal reached · 2,000 ml", with
-  [ResetIntake](../components/ResetIntake.md) on the right.
+  [ResetIntake](../components/ResetIntake.md) under it. Everything is centred.
 - [WaterFill](../components/WaterFill.md) behind everything at
   `fillFraction(intake, goal)`.
 - An [ActionButton](../../../components/ui/ActionButton.md) "+ 250 ml" (the
   log amount) above the tab bar.
-- Content is inset by `GlassEffectConfig.dimensions.vertical.contentInset`
-  to clear the sidebar.
+- Content and the action use the shared `ScreenGutter` (24 pt, both sides) from [Colors](../../../constants/Colors.md); the tab bar and the section rail float over content and take no space.
 
 ## Depends on
 

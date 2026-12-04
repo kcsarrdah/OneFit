@@ -12,7 +12,7 @@ chalk. One per screen, at the top, with no label above it ("no eyebrows").
 
 ## How it works
 
-Fixed style from [Fonts](../../constants/Fonts.md) and [Colors](../../constants/Colors.md).
+Fixed style from [Fonts](../../constants/Fonts.md) and [Colors](../../constants/Colors.md). Centred (`textAlign: 'center'`): screen content centres on the full width now that the bars float over it.
 
 ## Depends on
 

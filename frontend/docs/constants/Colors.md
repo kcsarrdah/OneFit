@@ -11,8 +11,8 @@ liquid glass colours and geometry.
 |---|---|
 | `Colors` | `{ light: iron, dark: iron }`. Both schemes are iron, so code that still asks for `'light'` stays dark |
 | `WaterColors` | Water blues (`primary #1E88E5`, `secondary`, `light`, `surface`, `drop`) and progress steps (`empty`, `low` orange, `medium`, `high #1976D2`, `full`) |
-| `GlassmorphismColors` | `{ dark }` only (the app is dark only): glass `background` (70% fill), `overlay`, `border` (8% white), `shadow`, `iconActive/Inactive/Muted` |
-| `GlassEffectConfig` | Glass geometry: `borderRadius.vertical/horizontal` and `shadow` per platform, `dimensions.vertical` (`width` 60, `contentInset` 84: the left padding every screen uses to clear the sidebar, `tabHeight` 64), `dimensions.horizontal` (`height`, `margin` 40) |
+| `GlassmorphismColors` | `{ dark }` only (the app is dark only): `tint` (38% iron over the blur), `blur` (expo-blur intensity 40), `rim` (16% white hairline), `activeFill` (pill behind the active item), `iconActive/Inactive/Muted`. Drawn by [GlassPanel](../components/ui/GlassPanel.md). |
+| `ScreenGutter` | `24`: side padding for screen content, the same on both sides so it centres. The bars float over content and take no space. |
 | `getWaterProgressColor(percentage, colorScheme)` | `WaterColors` step for a percentage (>=100 full, >=75 high, >=50 medium, >=25 low, else empty) |
 
 Iron tokens (`Colors.dark`):
@@ -36,7 +36,7 @@ Iron tokens (`Colors.dark`):
 
 ## How it works
 
-Plain objects. `GlassEffectConfig` reads `Platform.OS` at import time.
+Plain objects.
 
 ## Depends on
 

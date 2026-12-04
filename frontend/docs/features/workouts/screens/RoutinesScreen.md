@@ -22,7 +22,7 @@ your own.
 - A [RoutineCard](../components/RoutineCard.md) per routine in
   `filterRoutines(routines, filter)`, or "No <category> routines yet."
 - Duplicate and delete errors are logged to the console.
-- Inset on the left by `contentInset` to clear the sidebar.
+- Even `ScreenGutter` (24 pt) on both sides; the rows scroll under the floating bars. Starting a scroll tucks the section rail (`onScrollBeginDrag={tuckRail}`, [railVisibility](../../../lib/railVisibility.md)).
 
 ## Depends on
 

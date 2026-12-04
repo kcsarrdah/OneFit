@@ -12,7 +12,7 @@ back to 0 ml.
 
 ## How it works
 
-A 44 pt muted text button opens a [ConfirmDialog](../../../components/ui/ConfirmDialog.md)
+A 44 pt muted text button (12 pt padding each side, so it centres under the intake) opens a [ConfirmDialog](../../../components/ui/ConfirmDialog.md)
 ("Reset water intake?", "Today's 1,250ml goes back to 0ml."); confirming
 closes it and calls `onReset`.
 
