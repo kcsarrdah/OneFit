@@ -72,9 +72,13 @@ export function WaterFill({ fraction }: WaterFillProps) {
     };
   }, [reduceMotion, surface, shimmer]);
 
-  const bodyStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: frameHeight.value * (1 - level.value) }],
-  }));
+  // Uses the measured height from React state as well as the shared value:
+  // on iOS the style can first run before the shared value is written, and
+  // a 0 there draws the glass full.
+  const bodyStyle = useAnimatedStyle(
+    () => ({ transform: [{ translateY: Math.max(frameHeight.value, height) * (1 - level.value) }] }),
+    [height],
+  );
   const surfaceStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: -SURFACE_BOB * surface.value }],
   }));

@@ -39,3 +39,8 @@ none.
 
 `pointerEvents` is set inside `StyleSheet` (supported on new RN versions; the
 older prop form would be needed on old ones).
+
+The level's offset uses `max(frameHeight shared value, measured height
+state)`. On iOS the animated style can first run before `onLayout` writes the
+shared value; with 0 there the glass drew completely full (500 of 2,000 ml
+showed a full screen) until something re-rendered it.
