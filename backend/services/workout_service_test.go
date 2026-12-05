@@ -1,6 +1,7 @@
 package services
 
 import (
+	"errors"
 	"testing"
 	"time"
 
@@ -128,5 +129,49 @@ func TestRemoveExerciseFromWorkoutSoftDeletesSets(t *testing.T) {
 	}
 	if n := liveCount(t, db, &models.ExerciseSet{}, "session_exercise_id = ?", sessionExercise.ID); n != 0 {
 		t.Errorf("%d sets left live", n)
+	}
+}
+
+func TestStartWorkoutFromTemplateRollsBackOnCopyError(t *testing.T) {
+	db := testutil.NewDB(t)
+	ws := NewWorkoutService(db)
+	ts := NewTemplateService(db)
+	user := testutil.NewUser(t, db, "user")
+	template, err := ts.CreateTemplate(user.ID, "Full body", "", "", false)
+	if err != nil {
+		t.Fatalf("create template: %v", err)
+	}
+	for _, name := range []string{"Curl", "Row"} {
+		exercise, err := NewExerciseService(db).CreateCustomExercise(user.ID, name, "", "", "")
+		if err != nil {
+			t.Fatalf("create exercise: %v", err)
+		}
+		if _, err := ts.AddExerciseToTemplate(user.ID, template.ID, exercise.ID, 0, 3, "10", nil, 60); err != nil {
+			t.Fatalf("add exercise: %v", err)
+		}
+	}
+
+	// Fail the second session-exercise insert, after the workout and the
+	// first exercise were written.
+	inserts := 0
+	if err := db.Callback().Create().Before("gorm:create").Register("test:fail_second_copy", func(tx *gorm.DB) {
+		if tx.Statement.Table == "session_exercises" {
+			inserts++
+			if inserts == 2 {
+				_ = tx.AddError(errors.New("disk full"))
+			}
+		}
+	}); err != nil {
+		t.Fatalf("register callback: %v", err)
+	}
+
+	if _, err := ws.StartWorkout(user.ID, "Workout", &template.ID, ""); err == nil {
+		t.Fatal("start: want an error")
+	}
+	if n := liveCount(t, db, &models.WorkoutSession{}, "user_id = ?", user.ID); n != 0 {
+		t.Errorf("workouts = %d, want 0", n)
+	}
+	if n := liveCount(t, db, &models.SessionExercise{}, "1 = 1"); n != 0 {
+		t.Errorf("session exercises = %d, want 0", n)
 	}
 }
