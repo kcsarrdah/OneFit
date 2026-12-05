@@ -43,3 +43,7 @@ It is the test.
 
 If the e2e build ever sets `EXPO_PUBLIC_API_URL`, update the expected origin.
 Keep the route glob host-agnostic.
+
+Tabs stay in the page on web, so text from other tabs is in the DOM too:
+match exactly (`getByText('Started', { exact: true })`), since Home shows
+"Not started".
