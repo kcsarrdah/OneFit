@@ -15,8 +15,9 @@ mass.
 | `FAT_PARTS` | `['trunk', 'arm-l', 'arm-r', 'leg-l', 'leg-r']` |
 | `fatLandmarks(joints, headBottomY)` | `{ hipY, shoulderY, headBottomY, joints }` for `fatWeight` |
 | `fatWeight(part, p, n, landmarks)` | `{ w, visceral }`: relative thickness (1 ≈ body average) and belly-bulge weight at position `p` with outward normal `n` |
-| `signedVolume(positions, indices)` | Positive for outward-facing closed meshes (used as an inside-out check) |
-| `vertexNormals(positions, indices)` | Area-weighted vertex normals |
+| `FAT_WEIGHT_MAX` | `4`: `_FATW` stores weight ÷ this as a normalised byte |
+| `bakeFatWeights(part, env, landmarks)` | `{ w, visc }` `Uint8Array`s: per-vertex `fatWeight` as bytes (`w / FAT_WEIGHT_MAX`, clamped; `visceral` clamped to 1) |
+| `fatAreas(pos, fw, vs, idx)` | `{ area, weightedArea, visceralArea, weightMax }` of a baked envelope (m²), from its `_FATW`/`_VISC` bytes |
 
 ## How it works
 
@@ -45,6 +46,8 @@ correction `SHELL` = 2 mm):
    surfaces), Taubin smoothing (12 × λ 0.5 / μ -0.53, removes voxel steps
    without shrinking), recompute normals.
 
+Steps 2-5 use the generic routines in [meshing.mjs](meshing.md).
+
 Parts are meshed separately, so arms do not fuse to the torso nor thighs to
 each other; they overlap at shoulders and hips, which the two-pass fat material
 in [bodyMaterials](../../src/features/body-3d/bodyMaterials.md) handles.
@@ -62,13 +65,13 @@ smoothsteps of the normal's z):
 - Legs: 0.95 on the thigh (+0.5 inner, +0.6 outer upper thigh), +0.3 inner
   knee, 0.45 (+0.15 back) on the calf, 0.12 on the foot.
 
-[build-body-model](../build-body-model.md) stores `w / 4` and `visceral` as
-`_FATW`/`_VISC` bytes and the areas as node extras; [BodyModel](../../src/features/body-3d/BodyModel.md)
+[build-body-model](../build-body-model.md) stores `bakeFatWeights` as
+`_FATW`/`_VISC` and `fatAreas` as node extras; [BodyModel](../../src/features/body-3d/BodyModel.md)
 turns litres into thickness with them.
 
 ## Depends on
 
-none (pure JS).
+[meshing](meshing.md).
 
 ## Used by
 
@@ -76,8 +79,11 @@ none (pure JS).
 
 ## Tests
 
-none directly. [modelNodes.test](../../src/features/body-3d/modelNodes.test.md)
-checks that the five `fat-*` nodes exist with positive areas.
+[fatLayer.test](fatLayer.test.md) (landmarks, distribution, byte baking,
+areas). [modelNodes.test](../../src/features/body-3d/modelNodes.test.md)
+checks that the five `fat-*` nodes exist with positive areas. `envelope`
+itself is not unit-tested (it needs real geometry); its building blocks are
+covered by [meshing.test](meshing.test.md).
 
 ## Gotchas / TODO
 
@@ -87,6 +93,5 @@ checks that the five `fat-*` nodes exist with positive areas.
 - Memory and time grow with the part's bounding-box volume / H³ (the trunk
   grid is roughly 1-2 million voxels, with several full-size typed arrays).
   Halving `H` costs 8×.
-- Weights above 4 (`FAT_WEIGHT_MAX` in the build script) are clipped when
-  stored as a byte; raising a bump's amplitude can hit that silently.
-- `vertexNormals` is duplicated in [synthesize.mjs](synthesize.md).
+- Weights above `FAT_WEIGHT_MAX` are clipped when stored as a byte; raising a
+  bump's amplitude can hit that silently.

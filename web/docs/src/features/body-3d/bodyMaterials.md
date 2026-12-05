@@ -75,7 +75,7 @@ three, [styles](styles.md).
 
 ## Used by
 
-[BodyModel](BodyModel.md).
+[BodyModel](BodyModel.md), [useFatLayer](useFatLayer.md) (fat materials and uniforms).
 
 ## Tests
 
@@ -88,11 +88,8 @@ none (shader code needs WebGL).
   `emissivemap_fragment`, `clipping_planes_fragment` or `opaque_fragment`
   silently drops the effect (no error).
 - `uComposition` is fixed per material (1 when `uShape > 0`), so crevice
-  shading no longer varies with body fat. The comments in
-  [build-body-model](../../../scripts/build-body-model.md) and
-  [ao.mjs](../../../scripts/lib/ao.md) saying the app "deepens it at low body
-  fat" are stale since the fat layer was split out.
+  shading does not vary with body fat; the fat layer shows body fat instead.
 - `uSweepColor` (`#bffff3`) and the default rim colours are fixed, not themed.
 - The fat colour and `present` thresholds are in metres of shader thickness,
   which is `uFatScale × _fatw`, not the millimetres shown in the panel's fat
-  map (those come from [profile](profile.md) `FAT_SITES`).
+  map (those come from [profile](profile.md) `fatSiteThickness`).

@@ -43,7 +43,7 @@ writes them, `BodyModel` reads them, and
 [`modelNodes.test`](src/features/body-3d/modelNodes.test.md) checks the committed
 model against the parser and the backend's muscle ids. Muscle ids must agree in
 three places: `backend/data/muscles.json`, `MUSCLE_GROUPS` in
-[`build-body-model.mjs`](scripts/build-body-model.md), and the 2D figures in
+[`muscleGroups.mjs`](scripts/lib/muscleGroups.md) (checked by its test), and the 2D figures in
 [`bodyPaths.ts`](src/features/body-map/bodyPaths.md).
 
 **3D rendering in one paragraph.** Every figure material is a patched three.js
@@ -87,6 +87,7 @@ each frame ([`BodyViewer`](src/features/body-3d/BodyViewer.md)).
 
 - [useStoredState.md](src/hooks/useStoredState.md): `useState` persisted to `localStorage`.
 - [useStoredState.test.md](src/hooks/useStoredState.test.md): persistence, invalid values, blocked storage.
+- [useOnScreen.md](src/hooks/useOnScreen.md): whether an element is in the viewport.
 
 ### `src/theme/`
 
@@ -99,8 +100,20 @@ each frame ([`BodyViewer`](src/features/body-3d/BodyViewer.md)).
 
 ### `src/features/body-3d/`
 
-- [BodyViewer.md](src/features/body-3d/BodyViewer.md): canvas, camera, lights, leader line, loading, idle sway.
-- [BodyModel.md](src/features/body-3d/BodyModel.md): the figure: materials, fat layer, per-frame animation, picking, posing.
+- [BodyViewer.md](src/features/body-3d/BodyViewer.md): canvas, camera controls and framing, scene.
+- [CameraRig.md](src/features/body-3d/CameraRig.md): lights that turn with the camera.
+- [InitialFraming.md](src/features/body-3d/InitialFraming.md): intro camera glide.
+- [useIdleSway.md](src/features/body-3d/useIdleSway.md): idle camera sway.
+- [useLeaderLine.md](src/features/body-3d/useLeaderLine.md): per-frame leader line (projection, occlusion, draw-on).
+- [LeaderOverlay.md](src/features/body-3d/LeaderOverlay.md): the portalled leader SVG.
+- [LoadingOverlay.md](src/features/body-3d/LoadingOverlay.md): "Loading anatomy" bar.
+- [BodyModel.md](src/features/body-3d/BodyModel.md): the figure: materials, per-frame animation, hover, select.
+- [figure.md](src/features/body-3d/figure.md): sorts the GLB into roles; dominant joint, bounds, leader anchor.
+- [figureMotion.md](src/features/body-3d/figureMotion.md): easing, reveal, sweep, fat layer targets (no three.js).
+- [figureMotion.test.md](src/features/body-3d/figureMotion.test.md): animation maths tests.
+- [jointDrag.md](src/features/body-3d/jointDrag.md): drag a limb to pose it.
+- [useFatLayer.md](src/features/body-3d/useFatLayer.md): two-pass fat layer materials and depth twins.
+- [useJointHandles.md](src/features/body-3d/useJointHandles.md): pose-mode joint handles.
 - [bodyMaterials.md](src/features/body-3d/bodyMaterials.md): shader patches, palettes, fat layer materials.
 - [picking.md](src/features/body-3d/picking.md): `PosedPicker` and `SurfaceAnchor`.
 - [profile.md](src/features/body-3d/profile.md): composition, FFMI, fat stores, site thickness, `BodyShape`.
@@ -147,7 +160,12 @@ each frame ([`BodyViewer`](src/features/body-3d/BodyViewer.md)).
 - [rig.md](scripts/lib/rig.md): joints and skin weights.
 - [rig.test.md](scripts/lib/rig.test.md): rig tests.
 - [ao.md](scripts/lib/ao.md): baked crevice occlusion.
-- [fatLayer.md](scripts/lib/fatLayer.md): voxel closing + surface nets envelopes, fat distribution.
+- [fatLayer.md](scripts/lib/fatLayer.md): fat envelopes, distribution, baked weights and areas.
+- [fatLayer.test.md](scripts/lib/fatLayer.test.md): distribution, baking and area tests.
+- [meshing.md](scripts/lib/meshing.md): voxel ops, distance transform, surface nets, mesh clean-up.
+- [meshing.test.md](scripts/lib/meshing.test.md): meshing tests.
+- [muscleGroups.md](scripts/lib/muscleGroups.md): BodyParts3D structure → muscle id.
+- [muscleGroups.test.md](scripts/lib/muscleGroups.test.md): mapping vs backend ids.
 
 ### Other
 

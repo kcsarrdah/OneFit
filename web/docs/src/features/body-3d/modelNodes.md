@@ -37,7 +37,7 @@ none.
 
 ## Used by
 
-[BodyModel](BodyModel.md) (classifies every `SkinnedMesh`, loads `MODEL_URL`).
+[figure](figure.md) (classifies every `SkinnedMesh`), [BodyModel](BodyModel.md) (loads `MODEL_URL`).
 
 ## Tests
 

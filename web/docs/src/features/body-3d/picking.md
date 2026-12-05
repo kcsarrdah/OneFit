@@ -45,8 +45,9 @@ three, `three-mesh-bvh`.
 
 ## Used by
 
-[BodyModel](BodyModel.md) (picker, `fromHit`, `findAnchor`),
-[BodyViewer](BodyViewer.md) (`SurfaceAnchor.read` for the leader line and focus).
+[BodyModel](BodyModel.md) (picker, `fromHit`), [figure](figure.md)
+(`worldBox`, `fromHit` in `findAnchor`), [BodyViewer](BodyViewer.md) and
+[useLeaderLine](useLeaderLine.md) (`SurfaceAnchor.read` for focus and the leader line).
 
 ## Tests
 
