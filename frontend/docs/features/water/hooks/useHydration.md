@@ -47,6 +47,11 @@ pure parts in [hydration.test](../../../__tests__/features/water/lib/hydration.t
 
 ## Gotchas / TODO
 
+- Several screens use the hook at once (the Water tab and Home's water card).
+  After one copy saves, a module-level listener set tells the others to
+  reload from storage; a reload that finds the same values keeps the same
+  state, so it does not save again.
+
 - With the app open in the foreground over midnight and no tap, the screen
   shows yesterday's total until the next log or foreground return.
 - No undo of a single log, only reset.

@@ -2,9 +2,9 @@
 
 ## Purpose
 
-The tab navigator: seven tabs, drawn by the floating glass
+The tab navigator: six tabs, drawn by the floating glass
 [ScrollableTabBar](../../components/ui/ScrollableTabBar.md), inside the
-[SidebarLayout](../../components/ui/SideBarLayout.md) that adds the vertical glass sidebar.
+[SidebarLayout](../../components/ui/SideBarLayout.md) that adds the "OneFit" header and the section rail.
 
 ## Public API
 
@@ -15,7 +15,6 @@ Default export `TabLayout`. Tabs, in order:
 | `index` | Home |
 | `fasting` | Fasting |
 | `water` | Water |
-| `explore` | Explore |
 | `habits` | Habits |
 | `nutrition` | Nutrition |
 | `workouts` | Workouts |

@@ -23,7 +23,7 @@ Metro picks `.ios.tsx` on iOS.
 
 ## Used by
 
-`useBottomTabOverflow` via [ParallaxScrollView](../ParallaxScrollView.md) on iOS.
+nothing since the starter ParallaxScrollView was removed: unused, a candidate for deletion.
 The background is not rendered.
 
 ## Tests

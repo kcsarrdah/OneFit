@@ -21,7 +21,6 @@ const iconMap = {
   index: 'house.fill',
   fasting: 'bolt.fill',
   water: 'drop.fill',
-  explore: 'paperplane.fill',
   habits: 'heart.fill',
   nutrition: 'fork.knife',
   workouts: 'figure.run',

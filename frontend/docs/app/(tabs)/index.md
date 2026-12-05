@@ -2,23 +2,19 @@
 
 ## Purpose
 
-The Home tab. Still the Expo starter's welcome screen.
+The Home tab route.
 
 ## Public API
 
-Default export `HomeScreen`: a [ParallaxScrollView](../../components/ParallaxScrollView.md)
-with the partial React logo header, "Welcome!" plus [HelloWave](../../components/HelloWave.md),
-and three template steps.
+Re-exports [HomeScreen](../../features/home/screens/HomeScreen.md) as default.
 
 ## How it works
 
-Template content only, in [ThemedText](../../components/ThemedText.md) /
-[ThemedView](../../components/ThemedView.md).
+One line: `export { HomeScreen as default } from '@/features/home/screens/HomeScreen'`.
 
 ## Depends on
 
-`ParallaxScrollView`, `HelloWave`, `ThemedText`, `ThemedView`, `expo-image`,
-`assets/images/partial-react-logo.png`.
+[HomeScreen](../../features/home/screens/HomeScreen.md).
 
 ## Used by
 
@@ -30,8 +26,4 @@ none.
 
 ## Gotchas / TODO
 
-- Placeholder until a dashboard exists (the sidebar already lists Overview,
-  Goals, Streaks for this mode).
-- The "Hello World." step repeats the same `reset-project` sentence three
-  times (copy-paste in the JSX).
-- Not a one-line re-export of a feature screen, unlike the feature tabs.
+none.

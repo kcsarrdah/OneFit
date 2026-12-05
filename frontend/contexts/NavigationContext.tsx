@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useSegments } from 'expo-router';
 
 // Navigation Types
-export type NavigationMode = 'home' | 'fasting' | 'water' | 'workouts' | 'habits' | 'nutrition' | 'explore';
+export type NavigationMode = 'home' | 'fasting' | 'water' | 'workouts' | 'habits' | 'nutrition';
 
 export interface SidebarOption {
   id: string;
@@ -110,17 +110,6 @@ const NAVIGATION_CONFIG: NavigationConfig[] = [
       { id: 'search', label: 'Search Foods', icon: 'magnifyingglass', route: '/nutrition/search' },
       { id: 'recipes', label: 'Recipes', icon: 'list.bullet.rectangle', route: '/nutrition/recipes' },
       { id: 'macros', label: 'Macros', icon: 'chart.pie.fill', route: '/nutrition/macros' },
-    ]
-  },
-  {
-    mode: 'explore',
-    title: 'Explore',
-    icon: 'paperplane.fill',
-    globalOptions: GLOBAL_OPTIONS,
-    modeSpecificOptions: [
-      { id: 'discover', label: 'Discover', icon: 'star.fill', route: '/explore' },
-      { id: 'community', label: 'Community', icon: 'person.3.fill', route: '/explore/community' },
-      { id: 'challenges', label: 'Challenges', icon: 'flag.fill', route: '/explore/challenges' },
     ]
   },
 ];

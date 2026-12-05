@@ -88,7 +88,7 @@ List rows on `surface`, 18 pt radius, 68 pt minimum height, chevron on the right
 Search: 52 pt pill on `surface`. Big numbers become a bottom-ruled input when tapped, empty, with the current value as placeholder.
 
 ### Navigation
-Liquid glass: the floating bottom tab bar (`ScrollableTabBar`, 16 pt from the sides, 60 pt tall) and the section rail (`SectionRail`: icons only, on the left edge, centred between header and tab bar) are blurred, tinted, softly rimmed panels. The rail opens when the tab changes and tucks to a 6 pt sliver with a chalk grip when a list scrolls or after 3 s; tap the grip to open it. Focus mode (logging) hides the header, rail and tab bar.
+Liquid glass: the floating bottom tab bar (`ScrollableTabBar`, 16 pt from the sides, 60 pt tall) and the section rail (`SectionRail`: icons only, on the left edge, centred between header and tab bar) are blurred, tinted, softly rimmed panels. The rail opens when the tab changes and tucks to a 6 pt sliver with a chalk grip when you swipe it left, a list scrolls, or after 3 s; tap or swipe right on the grip to open it. The "OneFit" header is a plain view (`AppHeader`) that steps aside in focus mode. Focus mode (logging) hides the header, rail and tab bar.
 
 ### Swipe to Confirm (signature)
 `frontend/components/ui/SwipeToConfirm.tsx`. Accent sheet rests as a 104 pt bar; follows the finger; content lifts and fades; "Release to log" past 40% with a haptic tick; fills the screen on release or flick; springs back otherwise. Coming back, it lowers into the bar.

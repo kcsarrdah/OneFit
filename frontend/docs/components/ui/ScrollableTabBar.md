@@ -3,7 +3,7 @@
 ## Purpose
 
 The floating liquid-glass tab bar along the bottom: seven tabs (Home,
-Fasting, Water, Explore, Habits, Nutrition, Workouts), scrolling sideways
+Fasting, Water, Habits, Nutrition, Workouts), scrolling sideways
 because they don't fit, and keeping the active one in view.
 
 ## Public API
