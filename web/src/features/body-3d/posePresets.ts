@@ -16,11 +16,11 @@ export const POSABLE_JOINTS = [
   'hip-r',
   'knee-r',
   'ankle-r',
-] as const
-export type JointName = (typeof POSABLE_JOINTS)[number]
+] as const;
+export type JointName = (typeof POSABLE_JOINTS)[number];
 
 /** Joint rotations as XYZ Euler angles in degrees, relative to the rest pose. */
-export type Pose = Partial<Record<JointName, [number, number, number]>>
+export type Pose = Partial<Record<JointName, [number, number, number]>>;
 
 // Axes: the figure faces +Z, its left is +X. Raising the left arm sideways
 // is +Z, raising either arm forward is -X, bending the trunk forward is +X,
@@ -72,5 +72,5 @@ export const POSE_PRESETS = {
       'shoulder-r': [-25, 0, -6],
     },
   },
-} satisfies Record<string, { label: string; pose: Pose }>
-export type PosePreset = keyof typeof POSE_PRESETS
+} satisfies Record<string, { label: string; pose: Pose }>;
+export type PosePreset = keyof typeof POSE_PRESETS;

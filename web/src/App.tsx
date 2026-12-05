@@ -1,9 +1,9 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { BodyView } from './api/anatomy'
-import { useMuscles } from './api/queries'
-import { Panel, SegmentedControl } from './components/ui'
-import { viewForMuscle } from './features/body-3d/camera'
-import { POSE_PRESETS, type Pose, type PosePreset } from './features/body-3d/posePresets'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { BodyView } from './api/anatomy';
+import { useMuscles } from './api/queries';
+import { Panel, SegmentedControl } from './components/ui';
+import { viewForMuscle } from './features/body-3d/camera';
+import { POSE_PRESETS, type Pose, type PosePreset } from './features/body-3d/posePresets';
 import {
   DEFAULT_PROFILE,
   PROFILE_LIMITS,
@@ -11,96 +11,98 @@ import {
   clampProfile,
   type BodyProfile,
   type Units,
-} from './features/body-3d/profile'
-import { BODY_STYLES, type BodyStyle } from './features/body-3d/styles'
-import { supportsWebGL } from './features/body-3d/webgl'
-import { BodyMap } from './features/body-map/BodyMap'
-import { MuscleDetail } from './features/muscle-detail/MuscleDetail'
-import { BodyProfilePanel } from './features/profile/BodyProfilePanel'
-import { MuscleRoster } from './features/roster/MuscleRoster'
-import { useStoredState } from './hooks/useStoredState'
-import { THEMES, THEME_LIST, isThemeId, motivationFor, type ThemeId } from './theme/themes'
+} from './features/body-3d/profile';
+import { BODY_STYLES, type BodyStyle } from './features/body-3d/styles';
+import { supportsWebGL } from './features/body-3d/webgl';
+import { BodyMap } from './features/body-map/BodyMap';
+import { MuscleDetail } from './features/muscle-detail/MuscleDetail';
+import { BodyProfilePanel } from './features/profile/BodyProfilePanel';
+import { MuscleRoster } from './features/roster/MuscleRoster';
+import { useStoredState } from './hooks/useStoredState';
+import { THEMES, THEME_LIST, isThemeId, motivationFor, type ThemeId } from './theme/themes';
 
 // three.js is large, so the 3D viewer loads in its own chunk.
-const BodyViewer = lazy(() => import('./features/body-3d/BodyViewer'))
+const BodyViewer = lazy(() => import('./features/body-3d/BodyViewer'));
 
 const VIEW_OPTIONS: { value: BodyView; label: string }[] = [
   { value: 'front', label: 'Front' },
   { value: 'back', label: 'Back' },
-]
+];
 
-type Mode = 'explore' | 'pose'
+type Mode = 'explore' | 'pose';
 const MODE_OPTIONS: { value: Mode; label: string }[] = [
   { value: 'explore', label: 'Explore' },
   { value: 'pose', label: 'Pose' },
-]
+];
 
 // Older saved profiles may lack newer fields (e.g. body fat); clampProfile
 // fills those in from the defaults.
 const isProfile = (v: unknown): v is Partial<BodyProfile> => {
-  if (typeof v !== 'object' || v === null) return false
-  const p = v as Record<string, unknown>
-  return (Object.keys(PROFILE_LIMITS) as (keyof BodyProfile)[]).every((k) => p[k] === undefined || typeof p[k] === 'number')
-}
-const isStyle = (v: unknown): v is BodyStyle => BODY_STYLES.some((s) => s.value === v)
-const isUnits = (v: unknown): v is Units => v === 'metric' || v === 'imperial'
-const isBoolean = (v: unknown): v is boolean => typeof v === 'boolean'
+  if (typeof v !== 'object' || v === null) return false;
+  const p = v as Record<string, unknown>;
+  return (Object.keys(PROFILE_LIMITS) as (keyof BodyProfile)[]).every(
+    (k) => p[k] === undefined || typeof p[k] === 'number',
+  );
+};
+const isStyle = (v: unknown): v is BodyStyle => BODY_STYLES.some((s) => s.value === v);
+const isUnits = (v: unknown): v is Units => v === 'metric' || v === 'imperial';
+const isBoolean = (v: unknown): v is boolean => typeof v === 'boolean';
 
 export default function App() {
-  const muscles = useMuscles()
-  const [view, setView] = useState<BodyView>('front')
-  const [selectedId, setSelectedId] = useState<string | null>('chest')
-  const [hoveredId, setHoveredId] = useState<string | null>(null)
-  const detailRef = useRef<HTMLDivElement>(null)
-  const [use3D] = useState(supportsWebGL)
+  const muscles = useMuscles();
+  const [view, setView] = useState<BodyView>('front');
+  const [selectedId, setSelectedId] = useState<string | null>('chest');
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const [use3D] = useState(supportsWebGL);
 
-  const [storedProfile, setProfile] = useStoredState<Partial<BodyProfile>>('profile', DEFAULT_PROFILE, isProfile)
-  const profile = clampProfile(storedProfile)
-  const { heightCm, weightKg, age, bodyFatPct } = profile
+  const [storedProfile, setProfile] = useStoredState<Partial<BodyProfile>>('profile', DEFAULT_PROFILE, isProfile);
+  const profile = clampProfile(storedProfile);
+  const { heightCm, weightKg, age, bodyFatPct } = profile;
   const shape = useMemo(
     () => bodyShape({ heightCm, weightKg, age, bodyFatPct }),
     [heightCm, weightKg, age, bodyFatPct],
-  )
-  const [units, setUnits] = useStoredState<Units>('units', 'metric', isUnits)
-  const [showFat, setShowFat] = useStoredState<boolean>('showFat', true, isBoolean)
-  const [style, setStyle] = useStoredState<BodyStyle>('style', 'hologram', isStyle)
+  );
+  const [units, setUnits] = useStoredState<Units>('units', 'metric', isUnits);
+  const [showFat, setShowFat] = useStoredState<boolean>('showFat', true, isBoolean);
+  const [style, setStyle] = useStoredState<BodyStyle>('style', 'hologram', isStyle);
 
-  const [themeId, setThemeId] = useStoredState<ThemeId>('theme', 'iron', isThemeId)
-  const theme = THEMES[themeId]
+  const [themeId, setThemeId] = useStoredState<ThemeId>('theme', 'iron', isThemeId);
+  const theme = THEMES[themeId];
   useEffect(() => {
-    document.documentElement.dataset.theme = themeId
-  }, [themeId])
-  const [motivation] = useState(() => motivationFor(new Date()))
+    document.documentElement.dataset.theme = themeId;
+  }, [themeId]);
+  const [motivation] = useState(() => motivationFor(new Date()));
 
-  const [mode, setMode] = useState<Mode>('explore')
+  const [mode, setMode] = useState<Mode>('explore');
   // A fresh object each time so re-picking the same preset re-applies it.
-  const [pose, setPose] = useState<{ preset: PosePreset | 'custom'; pose: Pose }>({ preset: 'relaxed', pose: {} })
-  const applyPreset = (preset: PosePreset) => setPose({ preset, pose: { ...POSE_PRESETS[preset].pose } })
-  const onPoseEdited = useCallback(() => setPose((p) => ({ ...p, preset: 'custom' })), [])
+  const [pose, setPose] = useState<{ preset: PosePreset | 'custom'; pose: Pose }>({ preset: 'relaxed', pose: {} });
+  const applyPreset = (preset: PosePreset) => setPose({ preset, pose: { ...POSE_PRESETS[preset].pose } });
+  const onPoseEdited = useCallback(() => setPose((p) => ({ ...p, preset: 'custom' })), []);
 
-  const byId = useMemo(() => new Map((muscles.data ?? []).map((m) => [m.id, m])), [muscles.data])
-  const names = useMemo(() => Object.fromEntries([...byId].map(([id, m]) => [id, m.name])), [byId])
+  const byId = useMemo(() => new Map((muscles.data ?? []).map((m) => [m.id, m])), [muscles.data]);
+  const names = useMemo(() => Object.fromEntries([...byId].map(([id, m]) => [id, m.name])), [byId]);
 
   const changeView = useCallback((next: BodyView) => {
     // A hovered muscle can vanish behind the figure without a pointerleave.
-    setHoveredId(null)
-    setView(next)
-  }, [])
+    setHoveredId(null);
+    setView(next);
+  }, []);
 
   // Selecting a muscle that isn't visible from the current side turns the figure.
   const select = useCallback(
     (id: string) => {
-      setSelectedId(id)
-      const muscle = byId.get(id)
+      setSelectedId(id);
+      const muscle = byId.get(id);
       if (muscle) {
-        const next = viewForMuscle(muscle.views, view)
-        if (next !== view) changeView(next)
+        const next = viewForMuscle(muscle.views, view);
+        if (next !== view) changeView(next);
       }
     },
     [byId, view, changeView],
-  )
+  );
 
-  const focusName = hoveredId ? names[hoveredId] : selectedId ? names[selectedId] : undefined
+  const focusName = hoveredId ? names[hoveredId] : selectedId ? names[selectedId] : undefined;
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1520px] flex-col px-4 py-5 lg:h-dvh lg:px-6">
@@ -228,12 +230,16 @@ export default function App() {
         , simplified for the web.
       </footer>
     </div>
-  )
+  );
 }
 
 function ThemePicker({ value, onChange }: { value: ThemeId; onChange: (t: ThemeId) => void }) {
   return (
-    <div role="radiogroup" aria-label="Theme" className="flex items-center gap-1 rounded-xl border border-ink-700 bg-ink-900/80 p-1">
+    <div
+      role="radiogroup"
+      aria-label="Theme"
+      className="flex items-center gap-1 rounded-xl border border-ink-700 bg-ink-900/80 p-1"
+    >
       {THEME_LIST.map((t) => (
         <button
           key={t.id}
@@ -245,12 +251,16 @@ function ThemePicker({ value, onChange }: { value: ThemeId; onChange: (t: ThemeI
             value === t.id ? 'bg-ink-700 text-ink-100' : 'text-ink-400 hover:text-ink-100'
           }`}
         >
-          <span aria-hidden className="size-2.5 rounded-full" style={{ background: t.accent, boxShadow: `0 0 8px ${t.accent}` }} />
+          <span
+            aria-hidden
+            className="size-2.5 rounded-full"
+            style={{ background: t.accent, boxShadow: `0 0 8px ${t.accent}` }}
+          />
           {t.label}
         </button>
       ))}
     </div>
-  )
+  );
 }
 
 function StageToolbar({
@@ -261,12 +271,12 @@ function StageToolbar({
   style,
   onStyleChange,
 }: {
-  mode: Mode
-  onModeChange: (m: Mode) => void
-  preset: PosePreset | 'custom'
-  onPreset: (p: PosePreset) => void
-  style: BodyStyle
-  onStyleChange: (s: BodyStyle) => void
+  mode: Mode;
+  onModeChange: (m: Mode) => void;
+  preset: PosePreset | 'custom';
+  onPreset: (p: PosePreset) => void;
+  style: BodyStyle;
+  onStyleChange: (s: BodyStyle) => void;
 }) {
   return (
     // Overlaid on the stage from `sm` up; below the canvas on phones so it
@@ -278,7 +288,11 @@ function StageToolbar({
           : 'Drag to rotate · pinch or scroll to zoom · tap a muscle'}
       </p>
       {mode === 'pose' && (
-        <div className="pointer-events-auto flex flex-wrap justify-center gap-1.5" role="group" aria-label="Pose presets">
+        <div
+          className="pointer-events-auto flex flex-wrap justify-center gap-1.5"
+          role="group"
+          aria-label="Pose presets"
+        >
           {(Object.keys(POSE_PRESETS) as PosePreset[]).map((p) => (
             <button
               key={p}
@@ -298,7 +312,11 @@ function StageToolbar({
       )}
       <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-2">
         <SegmentedControl label="Viewer mode" value={mode} options={MODE_OPTIONS} onChange={onModeChange} />
-        <div role="radiogroup" aria-label="Look" className="flex items-center gap-1 rounded-xl border border-ink-700 bg-ink-900/80 p-1 backdrop-blur">
+        <div
+          role="radiogroup"
+          aria-label="Look"
+          className="flex items-center gap-1 rounded-xl border border-ink-700 bg-ink-900/80 p-1 backdrop-blur"
+        >
           {BODY_STYLES.map((s) => (
             <button
               key={s.value}
@@ -318,15 +336,15 @@ function StageToolbar({
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 const STYLE_SWATCH: Record<BodyStyle, string> = {
   hologram: 'bg-gradient-to-br from-[#9a2c35] to-accent',
   anatomical: 'bg-gradient-to-br from-[#8f2b33] to-[#e9dcc3]',
   sculpt: 'bg-gradient-to-br from-[#b9c0cf] to-[#7d8599]',
-}
+};
 
 function StageMessage({ children }: { children: ReactNode }) {
-  return <div className="flex h-full items-center justify-center text-sm text-ink-400">{children}</div>
+  return <div className="flex h-full items-center justify-center text-sm text-ink-400">{children}</div>;
 }

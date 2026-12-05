@@ -1,18 +1,18 @@
 // Dark, gym-inspired themes. Colours for the page live in index.css under
 // [data-theme=...]; the 3D scene reads the same values from here.
 
-export type ThemeId = 'iron' | 'volt' | 'steel' | 'hologram'
+export type ThemeId = 'iron' | 'volt' | 'steel' | 'hologram';
 
 export interface Theme {
-  id: ThemeId
-  label: string
-  tagline: string
+  id: ThemeId;
+  label: string;
+  tagline: string;
   /** Main accent: selection, buttons, leader line, platform glow. */
-  accent: string
+  accent: string;
   /** Darker accent for emissive glow. */
-  accentDeep: string
+  accentDeep: string;
   /** 3D background / fog colour. */
-  sceneBg: string
+  sceneBg: string;
 }
 
 export const THEMES: Record<ThemeId, Theme> = {
@@ -48,9 +48,9 @@ export const THEMES: Record<ThemeId, Theme> = {
     accentDeep: '#0d8f7c',
     sceneBg: '#070a12',
   },
-}
+};
 
-export const THEME_LIST = Object.values(THEMES)
+export const THEME_LIST = Object.values(THEMES);
 
 /** Short motivational lines; one is shown per day. */
 export const MOTIVATION = [
@@ -61,12 +61,12 @@ export const MOTIVATION = [
   'Earn it under the bar.',
   'Move well, then move heavy.',
   'Small gains every day add up.',
-]
+];
 
 export function motivationFor(date: Date): string {
-  const start = Date.UTC(date.getFullYear(), 0, 0)
-  const day = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 86_400_000)
-  return MOTIVATION[day % MOTIVATION.length]
+  const start = Date.UTC(date.getFullYear(), 0, 0);
+  const day = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 86_400_000);
+  return MOTIVATION[day % MOTIVATION.length];
 }
 
-export const isThemeId = (v: unknown): v is ThemeId => typeof v === 'string' && v in THEMES
+export const isThemeId = (v: unknown): v is ThemeId => typeof v === 'string' && v in THEMES;

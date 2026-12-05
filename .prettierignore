@@ -1,0 +1,15 @@
+# Shared by every folder; each package's format scripts pass this file with --ignore-path.
+node_modules
+dist
+build
+coverage
+docs
+*.md
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+backend/
+.expo
+public/models
+playwright-report
+test-results
