@@ -1,24 +1,25 @@
 package middleware
 
 import (
+	"strings"
+
 	"onefit/backend/services"
 	"onefit/backend/utils"
-	"strings"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )
 
-// Use this for development/testing only
-const DEV_MODE = false
-const TEST_USER_ID = 1
+// devMode skips token checks and acts as the test user. Development only:
+// flipping it to true disables auth for every route.
+const devMode = false
 
 func AuthMiddleware(db *gorm.DB) gin.HandlerFunc {
 	userService := services.NewUserService(db)
 
 	return func(c *gin.Context) {
 		// Development/testing bypass
-		if DEV_MODE {
+		if devMode {
 			// Get test user from database
 			user, err := userService.GetUserByFirebaseUID("test-firebase-uid-123")
 			if err != nil {

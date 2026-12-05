@@ -2,9 +2,10 @@ package services
 
 import (
 	"errors"
-	"onefit/backend/models"
 	"strings"
 	"testing"
+
+	"onefit/backend/models"
 )
 
 func TestNewAnatomyServiceLoadsEmbeddedContent(t *testing.T) {

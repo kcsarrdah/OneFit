@@ -1,9 +1,10 @@
 package models_test
 
 import (
+	"testing"
+
 	"onefit/backend/models"
 	"onefit/backend/testutil"
-	"testing"
 )
 
 func TestMigrateDropsGlobalExerciseNameIndex(t *testing.T) {

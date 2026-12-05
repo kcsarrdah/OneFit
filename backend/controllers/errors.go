@@ -3,6 +3,7 @@ package controllers
 import (
 	"errors"
 	"net/http"
+
 	"onefit/backend/services"
 
 	"github.com/gin-gonic/gin"

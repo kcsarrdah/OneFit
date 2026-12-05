@@ -2,8 +2,9 @@ package controllers
 
 import (
 	"net/http"
-	"onefit/backend/models"
 	"time"
+
+	"onefit/backend/models"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -28,7 +29,7 @@ type SaveFastInput struct {
 
 // SaveFast saves a completed fasting session from the frontend
 func (fc *FastingController) SaveFast(c *gin.Context) {
-	userId := c.GetUint("userId") // From auth middleware
+	userID := c.GetUint("userId") // From auth middleware
 
 	var input SaveFastInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -61,7 +62,7 @@ func (fc *FastingController) SaveFast(c *gin.Context) {
 
 	// Create fasting session record
 	fastSession := models.FastSession{
-		UserID:    userId,
+		UserID:    userID,
 		StartTime: startTime,
 		EndTime:   endTime,
 		Duration:  input.ActualDurationSeconds / 60, // Convert to minutes for storage consistency
@@ -84,10 +85,10 @@ func (fc *FastingController) SaveFast(c *gin.Context) {
 
 // GetHistory returns the user's fasting history
 func (fc *FastingController) GetHistory(c *gin.Context) {
-	userId := c.GetUint("userId") // From auth middleware
+	userID := c.GetUint("userId") // From auth middleware
 
 	var fastSessions []models.FastSession
-	result := fc.db.Where("user_id = ?", userId).Order("created_at desc").Find(&fastSessions)
+	result := fc.db.Where("user_id = ?", userID).Order("created_at desc").Find(&fastSessions)
 	if result.Error != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch fasting history"})
 		return

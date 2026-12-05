@@ -11,7 +11,6 @@ import (
 	"google.golang.org/api/option"
 )
 
-var firebaseApp *firebase.App
 var authClient *auth.Client
 
 // InitFirebase initializes the Firebase Admin SDK
@@ -35,7 +34,6 @@ func InitFirebase() error {
 		return fmt.Errorf("error getting firebase auth client: %v", err)
 	}
 
-	firebaseApp = app
 	authClient = client
 	log.Println("✅ Firebase initialized successfully")
 	return nil

@@ -1,8 +1,9 @@
 package services
 
 import (
-	"onefit/backend/models"
 	"strings"
+
+	"onefit/backend/models"
 
 	"gorm.io/gorm"
 )

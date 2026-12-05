@@ -23,7 +23,11 @@ In any mode other than `GIN_MODE=release`, startup deletes the user with ID 1 an
 cd backend
 go test ./...
 go vet ./...
+golangci-lint run   # lint + format check, config in .golangci.yml
+golangci-lint fmt   # apply gofmt/goimports
 ```
+
+CI runs the same three checks in the Backend job (`.github/workflows/ci.yml`). Install golangci-lint v2 with `brew install golangci-lint`.
 
 Only the anatomy service has tests today. See [docs/tests/README.md](docs/tests/README.md) for coverage and the last result.
 

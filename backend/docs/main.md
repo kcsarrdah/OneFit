@@ -24,7 +24,7 @@ See [API.md#root](API.md#root).
 5. `setupDevData`: if `GIN_MODE` is not `release`, `createTestUser` creates user ID 1 (Firebase UID `test-firebase-uid-123`, email `test@onefit.com`) only if no user 1 exists. An existing user 1 and its data are kept; only a missing Firebase UID is filled in.
 6. `utils.InitFirebase()`; on failure it only logs a warning, so every protected route then answers 401.
 7. Registers routes: auth, fasting, water, exercise, workout, template (all get `db`), anatomy (no db; `log.Fatalf` if the embedded content fails to load).
-8. `r.Run(":" + PORT)` (default `3000`). The return error is ignored.
+8. `r.Run(":" + PORT)` (default `3000`). If the server cannot start or stops with an error (e.g. the port is taken), it logs and exits non-zero (`log.Fatalf`).
 
 Env vars: `PORT`, `GIN_MODE`, `CORS_ORIGINS`, plus `FIREBASE_CREDENTIALS_PATH` (read in [utils/firebase.go](utils/firebase.md)).
 
@@ -42,8 +42,8 @@ Env vars: `PORT`, `GIN_MODE`, `CORS_ORIGINS`, plus `FIREBASE_CREDENTIALS_PATH` (
 
 ## Gotchas / TODO
 
-- In a dev database where a real Firebase user already has ID 1, no test user is created (and `DEV_MODE` would fail with `Test user not found`). If user 1 is missing but its email or Firebase UID belongs to another row, the create fails silently.
-- The test user is only useful with `middleware.DEV_MODE = true` (currently `false`).
+- In a dev database where a real Firebase user already has ID 1, no test user is created (and `devMode` would fail with `Test user not found`). If user 1 is missing but its email or Firebase UID belongs to another row, the create fails silently.
+- The test user is only useful with `devMode = true` in `middleware/auth.go` (currently `false`).
 - `/health` is static; it does not ping the DB or Firebase.
 - Default CORS origin `http://localhost:3000` is the API's own port; the Expo web app (8081) needs `CORS_ORIGINS`. The Vite web app proxies `/api`, so it does not.
 - `onefit.db` is a relative path: the server must be started from `backend/`.
