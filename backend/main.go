@@ -2,11 +2,12 @@ package main
 
 import (
 	"log"
+	"os"
+	"strings"
+
 	"onefit/backend/models"
 	"onefit/backend/routes"
 	"onefit/backend/utils"
-	"os"
-	"strings"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -78,7 +79,9 @@ func main() {
 		port = "3000" // fallback
 	}
 	log.Printf("Server started on :%s", port)
-	r.Run(":" + port)
+	if err := r.Run(":" + port); err != nil {
+		log.Fatalf("Server stopped: %v", err)
+	}
 }
 
 // setupDevData creates the test user outside release mode. An existing test

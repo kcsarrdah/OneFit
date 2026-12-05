@@ -4,8 +4,9 @@ import (
 	"bytes"
 	"encoding/json"
 	"net/http/httptest"
-	"onefit/backend/models"
 	"testing"
+
+	"onefit/backend/models"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

@@ -1,10 +1,11 @@
 package main
 
 import (
-	"onefit/backend/models"
-	"onefit/backend/testutil"
 	"testing"
 	"time"
+
+	"onefit/backend/models"
+	"onefit/backend/testutil"
 )
 
 func TestSetupDevDataCreatesMissingUser(t *testing.T) {

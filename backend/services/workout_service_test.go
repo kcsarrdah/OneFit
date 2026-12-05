@@ -1,10 +1,11 @@
 package services
 
 import (
-	"onefit/backend/models"
-	"onefit/backend/testutil"
 	"testing"
 	"time"
+
+	"onefit/backend/models"
+	"onefit/backend/testutil"
 
 	"gorm.io/gorm"
 )

@@ -3,10 +3,11 @@ package controllers
 import (
 	"fmt"
 	"net/http"
-	"onefit/backend/models"
-	"onefit/backend/services"
 	"strconv"
 	"time"
+
+	"onefit/backend/models"
+	"onefit/backend/services"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

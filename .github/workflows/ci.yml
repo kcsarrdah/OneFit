@@ -66,7 +66,7 @@ jobs:
               - 'e2e/package*.json'
 
   backend:
-    name: Backend (go test)
+    name: Backend (lint, vet, test)
     needs: changes
     if: needs.changes.outputs.backend == 'true'
     runs-on: ubuntu-latest
@@ -79,6 +79,12 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: backend/go.sum
+      # Config: backend/.golangci.yml (linters + gofmt/goimports check).
+      - name: Lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.15.0
+          working-directory: backend
       - run: go vet ./...
       - run: go test ./...
 
