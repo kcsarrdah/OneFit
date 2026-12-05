@@ -141,7 +141,6 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 
 - [Collapsible.md](components/Collapsible.md): template toggle section (Explore only).
 - [ExternalLink.md](components/ExternalLink.md): template in-app browser link (Explore only).
-- [HapticTab.md](components/HapticTab.md): template haptic tab button (unused).
 - [HelloWave.md](components/HelloWave.md): template waving hand (Home).
 - [ParallaxScrollView.md](components/ParallaxScrollView.md): template parallax header (Home, Explore).
 - [ThemedText.md](components/ThemedText.md): `Text` with theme colour and five types.
@@ -159,9 +158,7 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [IconSymbol.md](components/ui/IconSymbol.md): SF Symbol names mapped to Material Icons (Android, web).
 - [IconSymbol.ios.md](components/ui/IconSymbol.ios.md): native SF Symbols (iOS).
 - [Input.md](components/ui/Input.md): text field.
-- [Label.md](components/ui/Label.md): form label (unused).
 - [NumberInput.md](components/ui/NumberInput.md): numeric field with steppers.
-- [Popover.md](components/ui/Popover.md): modal popover (unused).
 - [RadioGroup.md](components/ui/RadioGroup.md): radio buttons via context.
 - [ScreenTitle.md](components/ui/ScreenTitle.md): Oswald screen title.
 - [ScrollableTabBar.md](components/ui/ScrollableTabBar.md): floating glass tab bar, scrolls to the active tab.
@@ -200,10 +197,6 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [useThemeColor.md](hooks/useThemeColor.md): one colour token for the scheme.
 - [useToast.md](hooks/useToast.md): global toast store.
 
-### `scripts/`
-
-- [reset-project.md](scripts/reset-project.md): Expo template reset (destructive, obsolete).
-
 ### `features/workouts/`
 
 - [types.md](features/workouts/types.md): exercise, set, routine, saved workout types.
@@ -214,7 +207,9 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [screens/HistoryScreen.md](features/workouts/screens/HistoryScreen.md): totals and saved workouts; empty state.
 - [screens/ExercisesScreen.md](features/workouts/screens/ExercisesScreen.md): placeholder.
 - [components/PickNext.md](features/workouts/components/PickNext.md): "What's next?" list, search, finish.
-- [components/SetLogger.md](features/workouts/components/SetLogger.md): big numbers, swipe to log, rest takeover.
+- [components/SetLogger.md](features/workouts/components/SetLogger.md): swipe to log, then the rest takeover.
+- [components/SetEntryScreen.md](features/workouts/components/SetEntryScreen.md): exercise, last time, big numbers, steppers.
+- [components/RestScreen.md](features/workouts/components/RestScreen.md): "Set N logged", rest countdown, next set.
 - [components/RoutineCard.md](features/workouts/components/RoutineCard.md): one routine row, ⋯ and start.
 - [components/RoutineMenu.md](features/workouts/components/RoutineMenu.md): duplicate / delete (confirmed) dialog.
 - [components/WorkoutHistoryCard.md](features/workouts/components/WorkoutHistoryCard.md): one saved workout row.
@@ -228,6 +223,7 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [hooks/useCustomRoutines.md](features/workouts/hooks/useCustomRoutines.md): built-in + custom routines.
 - [hooks/useWeightUnit.md](features/workouts/hooks/useWeightUnit.md): kg/lbs preference.
 - [lib/setLogging.md](features/workouts/lib/setLogging.md): last performance, next options, starting set, nudge, formats.
+- [lib/rest.md](features/workouts/lib/rest.md): rest countdown seconds and `m:ss`.
 - [lib/session.md](features/workouts/lib/session.md): routine entries, log/undo, count.
 - [lib/history.md](features/workouts/lib/history.md): totals, saved workout, stats, compact/summary/day formats.
 - [lib/routines.md](features/workouts/lib/routines.md): list, filter, summary, create, duplicate, search.
@@ -263,6 +259,7 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [lib/tabBarScroll.test.md](__tests__/lib/tabBarScroll.test.md): tab bar centring maths.
 - [lib/railVisibility.test.md](__tests__/lib/railVisibility.test.md): rail opens, tucks, auto-tucks.
 - [features/workouts/lib/setLogging.test.md](__tests__/features/workouts/lib/setLogging.test.md): swipe-to-log logic.
+- [features/workouts/lib/rest.test.md](__tests__/features/workouts/lib/rest.test.md): rest countdown.
 - [features/workouts/lib/session.test.md](__tests__/features/workouts/lib/session.test.md): session helpers.
 - [features/workouts/lib/history.test.md](__tests__/features/workouts/lib/history.test.md): history helpers.
 - [features/workouts/lib/routines.test.md](__tests__/features/workouts/lib/routines.test.md): routine helpers.

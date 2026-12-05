@@ -3,14 +3,15 @@ import {
   Modal,
   View,
   StyleSheet,
-  TouchableOpacity,
   TouchableWithoutFeedback,
   Dimensions,
   Platform,
+  StyleProp,
+  TextStyle,
+  ViewStyle,
 } from 'react-native';
 import Animated, { useAnimatedStyle, withSpring, withTiming, useSharedValue } from 'react-native-reanimated';
 import { useThemeColor } from '../../hooks/useThemeColor';
-import { IconSymbol } from './IconSymbol';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -23,27 +24,27 @@ interface DialogProps {
 
 interface DialogContentProps {
   children: React.ReactNode;
-  style?: any;
+  style?: StyleProp<ViewStyle>;
 }
 
 interface DialogHeaderProps {
   children: React.ReactNode;
-  style?: any;
+  style?: StyleProp<ViewStyle>;
 }
 
 interface DialogFooterProps {
   children: React.ReactNode;
-  style?: any;
+  style?: StyleProp<ViewStyle>;
 }
 
 interface DialogTitleProps {
   children: React.ReactNode;
-  style?: any;
+  style?: StyleProp<TextStyle>;
 }
 
 interface DialogDescriptionProps {
   children: React.ReactNode;
-  style?: any;
+  style?: StyleProp<TextStyle>;
 }
 
 export function Dialog({ visible, onDismiss, children, animationType = 'fade' }: DialogProps) {
@@ -116,20 +117,6 @@ export function DialogDescription({ children, style }: DialogDescriptionProps) {
   return <Animated.Text style={[styles.description, { color: textColor }, style]}>{children}</Animated.Text>;
 }
 
-export function DialogClose({ onPress }: { onPress: () => void }) {
-  const textColor = useThemeColor({}, 'text');
-
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      style={styles.closeButton}
-      hitSlop={{ top: 10, right: 10, bottom: 10, left: 10 }}
-    >
-      <IconSymbol name="chevron.right" size={20} color={textColor} style={{ transform: [{ rotate: '45deg' }] }} />
-    </TouchableOpacity>
-  );
-}
-
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
@@ -174,11 +161,5 @@ const styles = StyleSheet.create({
   description: {
     fontSize: 14,
     lineHeight: 20,
-  },
-  closeButton: {
-    position: 'absolute',
-    right: 16,
-    top: 16,
-    zIndex: 1,
   },
 });

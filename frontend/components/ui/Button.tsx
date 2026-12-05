@@ -9,6 +9,7 @@ import {
   Animated,
   View,
   StyleProp,
+  GestureResponderEvent,
 } from 'react-native';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Colors } from '@/constants/Colors';
@@ -67,7 +68,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
     // Animation for scale effect
     const scaleAnim = React.useRef(new Animated.Value(1)).current;
 
-    const handlePressIn = (event: any) => {
+    const handlePressIn = (event: GestureResponderEvent) => {
       Animated.spring(scaleAnim, {
         toValue: 0.9,
         useNativeDriver: true,
@@ -77,7 +78,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
       onPressIn?.(event);
     };
 
-    const handlePressOut = (event: any) => {
+    const handlePressOut = (event: GestureResponderEvent) => {
       Animated.spring(scaleAnim, {
         toValue: 1,
         useNativeDriver: true,
@@ -148,7 +149,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
               borderWidth: 0,
               paddingHorizontal: 0,
               paddingVertical: 0,
-              height: 'auto' as any,
+              height: 'auto',
             },
             text: {
               color: colors.primary,

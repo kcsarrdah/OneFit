@@ -14,7 +14,6 @@ A centred modal dialog with a dimmed backdrop, and its layout parts.
 | `DialogFooter` | `children`, `style?` | right-aligned row, gap 8 |
 | `DialogTitle` | `children`, `style?` | 18 / 600, `text` |
 | `DialogDescription` | `children`, `style?` | 14, `tabIconDefault` |
-| `DialogClose` | `onPress` | Top-right close icon |
 
 ## How it works
 
@@ -25,7 +24,7 @@ card from dismissing.
 
 ## Depends on
 
-`react-native-reanimated`, [useThemeColor](../../hooks/useThemeColor.md), [IconSymbol](IconSymbol.md).
+`react-native-reanimated`, [useThemeColor](../../hooks/useThemeColor.md).
 
 ## Used by
 
@@ -39,8 +38,7 @@ none.
 
 - `animationType` is accepted and ignored (`Modal` always uses `none`).
 - The close animation never shows: `Modal visible={false}` unmounts at once.
-- `DialogClose` draws a `chevron.right` rotated 45 degrees, not an X. It is
-  unused.
-- `style?: any` on the parts.
+- Content, header and footer take `StyleProp<ViewStyle>`; title and
+  description take `StyleProp<TextStyle>`.
 - `SCREEN_HEIGHT` is read once at import; rotation or web resizes do not
   update it.
