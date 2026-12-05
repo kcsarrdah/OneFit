@@ -14,7 +14,7 @@ Go tests live next to the code (`*_test.go` in the same package), so their docs 
 
 ## Last recorded result
 
-2026-12-04, Go 1.24.5 (darwin/arm64), branch `chore/backend-cleanup`:
+2026-12-04, Go 1.24.5 (darwin/arm64), branch `fix/backend-start-workout-tx`:
 
 ```
 ok  onefit/backend               0.593s
@@ -28,7 +28,7 @@ ok  onefit/backend/services      0.757s
 ?   onefit/backend/utils         [no test files]
 ```
 
-17 tests, 28 subtests, all pass. `go vet ./...` and `golangci-lint run` are clean.
+18 tests, 28 subtests, all pass. `go vet ./...` and `golangci-lint run` are clean.
 
 ## Test files
 
@@ -39,7 +39,7 @@ ok  onefit/backend/services      0.757s
 | `models/setup_test.go` | `Migrate` drops the old global exercise-name index | [models/setup_test.md](../models/setup_test.md) |
 | `services/exercise_service_test.go` | `ExerciseService` queries and custom-exercise rules | [services/exercise_service_test.md](../services/exercise_service_test.md) |
 | `services/template_service_test.go` | Template delete soft-deletes its exercises | [services/template_service_test.md](../services/template_service_test.md) |
-| `services/workout_service_test.go` | Workout/exercise deletes soft-delete children; stats skip deleted rows | [services/workout_service_test.md](../services/workout_service_test.md) |
+| `services/workout_service_test.go` | Workout/exercise deletes soft-delete children; stats skip deleted rows; starting from a template rolls back on error | [services/workout_service_test.md](../services/workout_service_test.md) |
 | `services/anatomy_service_test.go` | `AnatomyService` (list filters, lookup, id validation) and the embedded `data/muscles.json` content | [services/anatomy_service_test.md](../services/anatomy_service_test.md) |
 
 ## Coverage summary

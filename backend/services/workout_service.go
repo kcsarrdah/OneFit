@@ -96,19 +96,22 @@ func (ws *WorkoutService) StartWorkout(userID uint, name string, templateID *uin
 		Notes:      notes,
 	}
 
-	err := ws.db.Create(&workout).Error
+	// Create the session and copy the template's exercises together, so a
+	// failed copy leaves no half-built workout behind.
+	err := ws.db.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Create(&workout).Error; err != nil {
+			return err
+		}
+		if templateID == nil {
+			return nil
+		}
+		if err := copyTemplateExercisesToSession(tx, workout.ID, *templateID); err != nil {
+			return fmt.Errorf("failed to copy template exercises: %w", err)
+		}
+		return nil
+	})
 	if err != nil {
 		return nil, err
-	}
-
-	// If starting from template, copy template exercises to session
-	if templateID != nil {
-		err = ws.copyTemplateExercisesToSession(workout.ID, *templateID)
-		if err != nil {
-			// Rollback workout creation if copying exercises fails
-			ws.db.Delete(&workout)
-			return nil, fmt.Errorf("failed to copy template exercises: %w", err)
-		}
 	}
 
 	// Load the complete workout with exercises
@@ -116,10 +119,10 @@ func (ws *WorkoutService) StartWorkout(userID uint, name string, templateID *uin
 }
 
 // copyTemplateExercisesToSession copies exercises from template to workout session
-func (ws *WorkoutService) copyTemplateExercisesToSession(sessionID, templateID uint) error {
+func copyTemplateExercisesToSession(tx *gorm.DB, sessionID, templateID uint) error {
 	// Get template exercises
 	var templateExercises []models.TemplateExercise
-	err := ws.db.Where("template_id = ?", templateID).Order("order_index ASC").Find(&templateExercises).Error
+	err := tx.Where("template_id = ?", templateID).Order("order_index ASC").Find(&templateExercises).Error
 	if err != nil {
 		return err
 	}
@@ -133,7 +136,7 @@ func (ws *WorkoutService) copyTemplateExercisesToSession(sessionID, templateID u
 			Notes:      fmt.Sprintf("Target: %d sets of %s", templateExercise.TargetSets, templateExercise.TargetReps),
 		}
 
-		err = ws.db.Create(&sessionExercise).Error
+		err = tx.Create(&sessionExercise).Error
 		if err != nil {
 			return err
 		}
