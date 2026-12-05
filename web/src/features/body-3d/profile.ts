@@ -88,7 +88,7 @@ export interface FatSite {
  * baked into the 3D fat layer (scripts/lib/fatLayer.mjs), so the numbers
  * and the figure agree.
  */
-export const FAT_SITES: FatSite[] = [
+const FAT_SITES: FatSite[] = [
   { label: 'Belly', factor: 3.2 },
   { label: 'Love handles', factor: 2.6 },
   { label: 'Lower back', factor: 1.95 },

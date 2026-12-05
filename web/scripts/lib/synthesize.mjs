@@ -8,6 +8,8 @@
 // profile. Landmark heights come from the source skeleton (metres, Y up,
 // figure facing +Z, body's left on +X).
 
+import { vertexNormals } from './meshing.mjs';
+
 const DEG = Math.PI / 180;
 
 /** Slugs whose surface the generated muscles rest on. */
@@ -229,30 +231,6 @@ function gridMesh(NU, NV, fn) {
     normals = normals.map((n) => -n);
   }
   return { positions, normals, indices: new Uint32Array(indices) };
-}
-
-function vertexNormals(p, idx) {
-  const n = new Float32Array(p.length);
-  for (let t = 0; t < idx.length; t += 3) {
-    const [a, b, c] = [idx[t] * 3, idx[t + 1] * 3, idx[t + 2] * 3];
-    const e1 = [p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2]];
-    const e2 = [p[c] - p[a], p[c + 1] - p[a + 1], p[c + 2] - p[a + 2]];
-    const cx = e1[1] * e2[2] - e1[2] * e2[1];
-    const cy = e1[2] * e2[0] - e1[0] * e2[2];
-    const cz = e1[0] * e2[1] - e1[1] * e2[0];
-    for (const v of [a, b, c]) {
-      n[v] += cx;
-      n[v + 1] += cy;
-      n[v + 2] += cz;
-    }
-  }
-  for (let i = 0; i < n.length; i += 3) {
-    const l = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1;
-    n[i] /= l;
-    n[i + 1] /= l;
-    n[i + 2] /= l;
-  }
-  return n;
 }
 
 /** Skull bones replaced by a sculpted head shell (see headShell). */

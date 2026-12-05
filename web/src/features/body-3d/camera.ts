@@ -43,3 +43,15 @@ export function focusTargetY(y: number): number {
   const hi = BODY_HEIGHT - 0.4;
   return Math.min(hi, Math.max(lo, BODY_CENTER_Y + (y - BODY_CENTER_Y) * 0.12));
 }
+
+/** Idle camera sway: starts after `afterMs` without input, ramps in over `rampSeconds`. */
+export const IDLE_SWAY = { afterMs: 6000, amplitude: 0.32, speed: 0.22, rampSeconds: 2.5 } as const;
+
+/**
+ * Azimuth offset (radians) from where the sway started, `t` seconds into it:
+ * a slow sine that eases in quadratically so it never jerks the camera.
+ */
+export function idleSwayOffset(t: number): number {
+  const ramp = Math.min(1, t / IDLE_SWAY.rampSeconds);
+  return Math.sin(t * IDLE_SWAY.speed * Math.PI * 2 * 0.25) * IDLE_SWAY.amplitude * ramp * ramp;
+}

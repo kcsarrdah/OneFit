@@ -162,8 +162,3 @@ const BACK: BodyFigure = {
 };
 
 export const FIGURES: Record<BodyView, BodyFigure> = { front: FRONT, back: BACK };
-
-/** Muscle ids that can be selected on a given view. */
-export function musclesOnView(view: BodyView): Set<string> {
-  return new Set(FIGURES[view].muscles.map((m) => m.id));
-}

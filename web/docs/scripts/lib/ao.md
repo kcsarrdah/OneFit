@@ -42,8 +42,5 @@ none.
 
 ## Gotchas / TODO
 
-- The header comment says the app shows "deep separations at low body fat,
-  softened at high body fat"; that is stale. Crevice shading is now constant,
-  and body fat is shown by the separate fat layer.
 - Cost is 16 BVH raycasts per vertex of the simplified model; the build logs
   the time ("ambient occlusion baked in N s").

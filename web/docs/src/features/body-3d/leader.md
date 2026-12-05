@@ -11,6 +11,9 @@ panel, in screen pixels. Pure, so it can be unit-tested.
 - `leaderPoints(anchor: Point, panel: Rect, opts?: { elbow?: number = 56; inset?: number = 28 }): Point[] | null`:
   three points `[anchor, knee, panelEdge]`, or `null` when there is no room.
 - `toSvgPoints(points): string`: `"x,y x,y ..."` with one decimal.
+- `ndcToClient(ndc: { x, y, z }, canvas: Rect): Point | null`: page position of a
+  point projected to normalised device coordinates; `null` when behind the
+  camera (`z ≥ 1`) or outside the canvas.
 
 ## How it works
 
@@ -30,7 +33,7 @@ none.
 
 ## Used by
 
-[BodyViewer](BodyViewer.md) (`useLeaderLine`).
+[useLeaderLine](useLeaderLine.md).
 
 ## Tests
 

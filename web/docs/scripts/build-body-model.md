@@ -23,8 +23,8 @@ node scripts/build-body-model.mjs /path/to/package/public
   count, fat areas, joint positions, size and node list.
 - `PROBE=slug1,slug2 node scripts/build-body-model.mjs <dir>`: print the
   bounding box of each source structure and exit (for finding landmarks).
-- `MUSCLE_GROUPS`: BodyParts3D structure slug → app muscle id (must exist in
-  `backend/data/muscles.json`). Unlisted muscles become `context`.
+- `MUSCLE_GROUPS` ([lib/muscleGroups](lib/muscleGroups.md)): BodyParts3D
+  structure slug → app muscle id. Unlisted muscles become `context`.
 
 Output nodes follow the contract in [modelNodes.ts](../src/features/body-3d/modelNodes.md).
 
@@ -51,9 +51,10 @@ Output nodes follow the contract in [modelNodes.ts](../src/features/body-3d/mode
    is assigned to a part (`trunk`, `arm-l/r`, `leg-l/r`; hands and feet
    excluded) by bone joint, muscle hint, or for context muscles by where
    `vertexWeights` puts them; generated muscles and the head go to the trunk.
-   Each part becomes an `envelope` (throws if inside out), with per-vertex
-   `fatWeight` stored as `_FATW` (weight ÷ 4, normalised byte) and `_VISC`
-   (normalised byte), and is skinned with hint `auto`/`arm`/`leg`.
+   Each part becomes an `envelope` (throws if inside out, `signedVolume` from
+   [lib/meshing](lib/meshing.md)), with per-vertex weights from
+   `bakeFatWeights` stored as `_FATW` (weight ÷ 4, normalised byte) and
+   `_VISC` (normalised byte), and is skinned with hint `auto`/`arm`/`leg`.
 6. **Join** each group into one node with one primitive (one draw call).
 7. **Recentre**: feet (lowest non-fat vertex) at y = 0, centred on x/z.
 8. **Simplify**: `unpartition`, `prune`, `dedup`, `weld`, then
@@ -61,9 +62,9 @@ Output nodes follow the contract in [modelNodes.ts](../src/features/body-3d/mode
    60k, context 9k, `fat-trunk` 16k, other fat 5k, everything else 7k.
 9. **Ambient occlusion** ([ao.mjs](lib/ao.md)) on all non-fat nodes, stored as
    `_AO` (normalised byte).
-10. **Fat areas**: per fat node, `area`, `weightedArea = Σ area × weight`,
-    `visceralArea = Σ area × visc` and `weightMax = 4`, written to node
-    `extras`. The app divides a fat volume by `weightedArea` to get thickness.
+10. **Fat areas**: per fat node, `fatAreas` ([lib/fatLayer](lib/fatLayer.md))
+    gives `area`, `weightedArea = Σ area × weight`, `visceralArea = Σ area × visc`
+    and `weightMax = 4`, written to node `extras`. The app divides a fat volume by `weightedArea` to get thickness.
 11. **Skeleton**: `joint-<name>` nodes in the `JOINTS` hierarchy (translations
     relative to the parent, shifted by the recentring offset), one skin with
     inverse bind matrices = negated world translation (no bind rotation), bound
@@ -75,7 +76,8 @@ Output nodes follow the contract in [modelNodes.ts](../src/features/body-3d/mode
 
 `@gltf-transform/core|extensions|functions`, `meshoptimizer`, and
 [lib/synthesize](lib/synthesize.md), [lib/rig](lib/rig.md),
-[lib/ao](lib/ao.md) (three + three-mesh-bvh), [lib/fatLayer](lib/fatLayer.md).
+[lib/ao](lib/ao.md) (three + three-mesh-bvh), [lib/fatLayer](lib/fatLayer.md),
+[lib/meshing](lib/meshing.md), [lib/muscleGroups](lib/muscleGroups.md).
 
 ## Used by
 
@@ -83,17 +85,21 @@ Developers, by hand, when the model changes. The output is committed.
 
 ## Tests
 
-[rig.test](lib/rig.test.md) covers the rig helpers;
+[rig.test](lib/rig.test.md), [fatLayer.test](lib/fatLayer.test.md),
+[meshing.test](lib/meshing.test.md) and [muscleGroups.test](lib/muscleGroups.test.md)
+cover the helpers;
 [modelNodes.test](../src/features/body-3d/modelNodes.test.md) validates the
 committed output (node names, skins, fat extras, muscle coverage). The script
 itself has no tests and is not run in CI.
 
 ## Gotchas / TODO
 
-- 453 lines in one top-level script; steps 5 and 10 could live in `fatLayer.mjs`.
-- The AO comment ("the app deepens it at low body fat") is stale: the shader
-  now applies crevice shading at a fixed strength (see
-  [bodyMaterials](../src/features/body-3d/bodyMaterials.md)).
+- About 400 lines in one top-level script; its steps share state through
+  module-level variables (`groups`, `bySlug`, `jointPos`), so further splits
+  need those passed explicitly.
+- After editing the script or its libs, `node scripts/build-body-model.mjs`
+  with no argument only checks that the modules load; a full rebuild needs the
+  data pack.
 - `HUMERUS_INSERTION` and the landmark heights in `synthesize.mjs` are
   hard-coded for this source model.
 - `README.md` previously said the model was ≈2.6 MB; it is 3.2 MB since the fat

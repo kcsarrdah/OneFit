@@ -27,7 +27,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { bakeAmbientOcclusion } from './lib/ao.mjs';
-import { FAT_PARTS, envelope, fatLandmarks, fatWeight, signedVolume } from './lib/fatLayer.mjs';
+import { FAT_PARTS, bakeFatWeights, envelope, fatAreas, fatLandmarks } from './lib/fatLayer.mjs';
+import { signedVolume } from './lib/meshing.mjs';
+import { MUSCLE_GROUPS } from './lib/muscleGroups.mjs';
 import {
   JOINTS,
   boneJoint,
@@ -46,58 +48,6 @@ import {
   rectusAbdominis,
 } from './lib/synthesize.mjs';
 
-// BodyParts3D structure slug → explorer muscle id (backend/data/muscles.json).
-// Muscles not listed here are rendered as non-selectable context.
-const MUSCLE_GROUPS = {
-  sternocleidomastoid: 'neck',
-  'levator-scapulae': 'neck',
-  trapezius: 'traps',
-  deltoid: 'delts',
-  'pectoralis-major': 'chest',
-  'pectoralis-minor': 'chest',
-  'biceps-brachii': 'biceps',
-  'triceps-brachii': 'triceps',
-  brachioradialis: 'forearms',
-  'extensor-carpi-radialis-longus': 'forearms',
-  'extensor-carpi-radialis-brevis': 'forearms',
-  'extensor-carpi-ulnaris': 'forearms',
-  'extensor-digitorum': 'forearms',
-  'flexor-carpi-radialis': 'forearms',
-  'palmaris-longus': 'forearms',
-  'finger-flexors': 'forearms',
-  'pronator-quadratus': 'forearms',
-  supinator: 'forearms',
-  'external-oblique': 'obliques',
-  'serratus-anterior': 'obliques',
-  'teres-major': 'lats',
-  'rhomboid-major': 'upper-back',
-  infraspinatus: 'upper-back',
-  'teres-minor': 'upper-back',
-  supraspinatus: 'upper-back',
-  'erector-spinae': 'lower-back',
-  'gluteus-maximus': 'glutes',
-  'gluteus-medius': 'glutes',
-  'gluteus-minimus': 'glutes',
-  'adductor-longus': 'adductors',
-  'adductor-brevis': 'adductors',
-  'adductor-magnus': 'adductors',
-  gracilis: 'adductors',
-  quadriceps: 'quads',
-  sartorius: 'quads',
-  'biceps-femoris': 'hamstrings',
-  semitendinosus: 'hamstrings',
-  semimembranosus: 'hamstrings',
-  gastrocnemius: 'calves',
-  soleus: 'calves',
-  plantaris: 'calves',
-  'tibialis-anterior': 'shins',
-  'extensor-digitorum-longus': 'shins',
-  'fibularis-longus': 'shins',
-  'fibularis-brevis': 'shins',
-};
-
-/** _FATW stores weight / FAT_WEIGHT_MAX as a normalized byte. */
-const FAT_WEIGHT_MAX = 4;
 const isFat = (name) => name.startsWith('fat-');
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../public/models/body.glb');
@@ -314,20 +264,10 @@ for (const [key, prims] of groups) {
   }
   const marks = fatLandmarks(jointPos, headBottomY);
   const HINT = { trunk: 'auto', 'arm-l': 'arm', 'arm-r': 'arm', 'leg-l': 'leg', 'leg-r': 'leg' };
-  const toByte = (v) => Math.min(255, Math.round((v / FAT_WEIGHT_MAX) * 255));
   for (const [part, meshes] of parts) {
     const env = envelope(meshes);
     if (signedVolume(env.positions, env.indices) < 0) throw new Error(`fat envelope ${part} is inside out`);
-    const n = env.positions.length / 3;
-    const w = new Uint8Array(n);
-    const visc = new Uint8Array(n);
-    for (let i = 0; i < n; i++) {
-      const p = [env.positions[i * 3], env.positions[i * 3 + 1], env.positions[i * 3 + 2]];
-      const nn = [env.normals[i * 3], env.normals[i * 3 + 1], env.normals[i * 3 + 2]];
-      const f = fatWeight(part, p, nn, marks);
-      w[i] = toByte(f.w);
-      visc[i] = Math.round(Math.min(1, f.visceral) * 255);
-    }
+    const { w, visc } = bakeFatWeights(part, env, marks);
     const prim = out
       .createPrimitive()
       .setAttribute('POSITION', out.createAccessor().setType('VEC3').setArray(env.positions))
@@ -389,7 +329,7 @@ for (const node of scene.listChildren()) {
 console.log('triangles:', Math.round(total));
 
 // Crevice occlusion per vertex (lib/ao.mjs), stored as the custom _AO
-// attribute; the app deepens it at low body fat to show definition.
+// attribute; the app shades crevices with it at a fixed strength.
 {
   // The fat layer would occlude everything beneath it.
   const nodes = scene.listChildren().filter((n) => n.getMesh() && !isFat(n.getName()));
@@ -415,23 +355,14 @@ console.log('triangles:', Math.round(total));
 for (const node of scene.listChildren()) {
   if (!isFat(node.getName())) continue;
   const prim = node.getMesh().listPrimitives()[0];
-  const pos = prim.getAttribute('POSITION').getArray();
-  const fw = prim.getAttribute('_FATW').getArray();
-  const vs = prim.getAttribute('_VISC').getArray();
-  const idx = prim.getIndices().getArray();
-  let area = 0;
-  let weightedArea = 0;
-  let visceralArea = 0;
-  for (let t = 0; t < idx.length; t += 3) {
-    const [a, b, c] = [idx[t], idx[t + 1], idx[t + 2]];
-    const u = [0, 1, 2].map((k) => pos[b * 3 + k] - pos[a * 3 + k]);
-    const v = [0, 1, 2].map((k) => pos[c * 3 + k] - pos[a * 3 + k]);
-    const ar = Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2;
-    area += ar;
-    weightedArea += (ar * FAT_WEIGHT_MAX * (fw[a] + fw[b] + fw[c])) / (3 * 255);
-    visceralArea += (ar * (vs[a] + vs[b] + vs[c])) / (3 * 255);
-  }
-  node.setExtras({ area, weightedArea, visceralArea, weightMax: FAT_WEIGHT_MAX });
+  const extras = fatAreas(
+    prim.getAttribute('POSITION').getArray(),
+    prim.getAttribute('_FATW').getArray(),
+    prim.getAttribute('_VISC').getArray(),
+    prim.getIndices().getArray(),
+  );
+  node.setExtras(extras);
+  const { area, weightedArea } = extras;
   console.log(node.getName(), 'area', area.toFixed(3), 'mean weight', (weightedArea / area).toFixed(2));
 }
 
