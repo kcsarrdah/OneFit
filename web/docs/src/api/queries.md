@@ -6,10 +6,12 @@ TanStack Query options and hooks for the anatomy content.
 
 ## Public API
 
-- `musclesQuery`: `queryOptions` with key `['anatomy', 'muscles']`.
-- `muscleQuery(id)`: key `['anatomy', 'muscles', id]`.
-- `useMuscles()`: `useQuery(musclesQuery)`.
-- `useMuscle(id: string | null)`: disabled while `id === null`.
+- `useMuscles()`: the muscle list, query key `['anatomy', 'muscles']`.
+- `useMuscle(id: string | null)`: one muscle, key `['anatomy', 'muscles', id]`;
+  disabled while `id === null`.
+
+The `queryOptions` behind them (`musclesQuery`, `muscleQuery(id)`) are
+module-private; export them again if something needs to prefetch.
 
 ## How it works
 
@@ -31,5 +33,6 @@ Indirectly by [App.test](../App.test.md).
 
 ## Gotchas / TODO
 
-- Nothing prefetches a muscle on hover; adding `queryClient.prefetchQuery(muscleQuery(id))`
-  in the roster would make selection instant.
+- Nothing prefetches a muscle on hover; exporting `muscleQuery` and calling
+  `queryClient.prefetchQuery(muscleQuery(id))` in the roster would make
+  selection instant.

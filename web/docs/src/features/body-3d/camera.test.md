@@ -13,6 +13,7 @@ Unit tests for [camera.ts](camera.md).
 | `shortestAzimuth` | Short way round after several spins; no move when already there |
 | `viewForMuscle` | Stays when visible, turns when not, stays when the muscle has no views |
 | `focusTargetY` | Moves toward the muscle but keeps the figure framed (clamps) |
+| `idleSwayOffset` | Starts at 0, stays within the amplitude, ramps in gently, swings to both sides |
 
 ## How it works
 

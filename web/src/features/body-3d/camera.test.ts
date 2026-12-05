@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { BODY_HEIGHT, focusTargetY, normalizeAzimuth, shortestAzimuth, viewForAzimuth, viewForMuscle } from './camera';
+import {
+  BODY_HEIGHT,
+  IDLE_SWAY,
+  focusTargetY,
+  idleSwayOffset,
+  normalizeAzimuth,
+  shortestAzimuth,
+  viewForAzimuth,
+  viewForMuscle,
+} from './camera';
 
 const PI = Math.PI;
 
@@ -60,5 +69,24 @@ describe('focusTargetY', () => {
     expect(feet).toBeGreaterThan(0);
     expect(head).toBeLessThan(BODY_HEIGHT);
     expect(head).toBeGreaterThan(feet);
+  });
+});
+
+describe('idleSwayOffset', () => {
+  it('starts at rest and never exceeds the amplitude', () => {
+    expect(idleSwayOffset(0)).toBe(0);
+    for (let t = 0; t < 60; t += 0.25) expect(Math.abs(idleSwayOffset(t))).toBeLessThanOrEqual(IDLE_SWAY.amplitude);
+  });
+
+  it('ramps in gently over the first seconds', () => {
+    const early = Math.abs(idleSwayOffset(0.5));
+    const unramped = Math.abs(Math.sin(0.5 * IDLE_SWAY.speed * Math.PI * 0.5) * IDLE_SWAY.amplitude);
+    expect(early).toBeLessThan(unramped * 0.1);
+  });
+
+  it('swings to both sides', () => {
+    const period = 1 / (IDLE_SWAY.speed * 0.25);
+    expect(idleSwayOffset(period / 4)).toBeCloseTo(IDLE_SWAY.amplitude);
+    expect(idleSwayOffset((period * 3) / 4)).toBeCloseTo(-IDLE_SWAY.amplitude);
   });
 });

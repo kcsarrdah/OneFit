@@ -1,7 +1,7 @@
 // Bakes short-range ambient occlusion per vertex: how enclosed each point
 // is by nearby surfaces. It's high in the grooves between muscles and low on
-// open surfaces, which the app uses to show muscle definition (deep
-// separations at low body fat, softened at high body fat).
+// open surfaces, which the app uses to shade the separations between muscles (at a fixed
+// strength; body fat is shown by the separate fat layer).
 
 import { BufferAttribute, BufferGeometry, DoubleSide, Ray, Vector3 } from 'three';
 import { MeshBVH } from 'three-mesh-bvh';

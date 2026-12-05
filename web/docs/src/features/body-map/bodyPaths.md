@@ -10,7 +10,6 @@ Hand-drawn SVG geometry for the 2D fallback body map.
 - `interface MuscleShape { id: string; paths: string[] }`.
 - `interface BodyFigure { silhouette: string; head: string; muscles: MuscleShape[]; details: string[] }`.
 - `FIGURES: Record<BodyView, BodyFigure>`: `front` and `back`.
-- `musclesOnView(view): Set<string>`.
 
 ## How it works
 
@@ -37,5 +36,4 @@ the matching figure(s) here (and to the 3D model; see
 
 ## Gotchas / TODO
 
-- `musclesOnView` is exported but unused anywhere in `src/` (dead code under
-  rule 3 of `CLAUDE.md`).
+none.

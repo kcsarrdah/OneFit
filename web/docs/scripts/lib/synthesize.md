@@ -46,7 +46,7 @@ orients normals outward from the centroid.
 
 ## Depends on
 
-none (pure JS).
+[meshing](meshing.md) (`vertexNormals`).
 
 ## Used by
 
@@ -62,4 +62,3 @@ none. The output is checked indirectly by
 
 - Landmark heights (`Y0`, `Y1`, lats and abs borders) are absolute metres for
   this source model; a different pack needs them re-measured (use `PROBE`).
-- `vertexNormals` is duplicated in [fatLayer.mjs](fatLayer.md).

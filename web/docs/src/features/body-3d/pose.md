@@ -41,7 +41,9 @@ three (`Euler`, `MathUtils`, `Quaternion`), [posePresets](posePresets.md).
 
 ## Used by
 
-[BodyModel](BodyModel.md) (targets, drag clamping, drag joint lookup).
+[BodyModel](BodyModel.md) (targets), [jointDrag](jointDrag.md) (drag clamping,
+drag joint lookup), [useJointHandles](useJointHandles.md) (`POSABLE_JOINTS`),
+[figure](figure.md) (`JointName` type).
 
 ## Tests
 

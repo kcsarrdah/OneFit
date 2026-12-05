@@ -16,6 +16,9 @@ Unit tests for [leader.ts](leader.md).
 
 `describe('toSvgPoints')`: formats points with one decimal.
 
+`describe('ndcToClient')`: centre and corners of clip space land on the
+canvas; null behind the camera or off the canvas.
+
 ## How it works
 
 Pure functions.
