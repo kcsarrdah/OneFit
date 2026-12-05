@@ -32,7 +32,7 @@ checkmark, plus, minus, arrow.uturn.backward.
 
 Every screen with an icon: the tab bar, sidebar, SwipeToConfirm, Stepper,
 PickNext, SetLogger, RoutineCard (`ellipsis`, `play.fill`), WorkoutHistoryCard
-(`xmark`), Collapsible, Toast, Dialog, RoutineExercisesStep, Explore.
+(`xmark`), Collapsible, Toast, RoutineExercisesStep, Explore.
 
 ## Tests
 
@@ -42,7 +42,7 @@ none.
 
 - To add an icon, add its SF Symbol name and Material name to `MAPPING`, or
   Android/web show nothing. The type only protects callers that do not cast;
-  [VerticalTabBar](VerticalTabBar.md) passes `as any`. `FASTING_SCHEDULES` icons (`clock.3`, `pencil`, ...) are not
+  [SectionRail](SectionRail.md) passes `as any`. `FASTING_SCHEDULES` icons (`clock.3`, `pencil`, ...) are not
   mapped (they are not rendered yet).
 - `MAPPING` `satisfies Record<string, MaterialIconName>`, so a misspelt
   Material icon name fails the type-check.
