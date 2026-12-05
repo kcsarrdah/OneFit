@@ -17,7 +17,7 @@ import {
  * @description Today's water intake, the daily goal and the amount one tap
  * logs, kept on the device. A new local day starts from 0, also when the app
  * stays open past midnight; every change is also written to the 30-day
- * history.
+ * history. Several screens can use it at once and stay in step.
  */
 
 async function readHistory(): Promise<HistoryEntry[]> {
@@ -44,6 +44,12 @@ async function migrateDayKeys(storedDate: string | null): Promise<string | null>
   return migrated.intakeDate;
 }
 
+/**
+ * Every mounted copy of the hook (the Water tab, Home's water card) listens
+ * here; after one saves, the others reload so they never show a stale count.
+ */
+const savedListeners = new Set<() => void>();
+
 export function useHydration() {
   const [dailyGoal, setDailyGoal] = useState(DEFAULT_GOAL);
   const [tally, setTally] = useState<DayTally>(() => ({ day: dayKey(), intake: 0 }));
@@ -53,28 +59,42 @@ export function useHydration() {
   // other's history read-modify-write.
   const saveQueue = useRef(Promise.resolve());
 
-  // Load once; start the day from 0 if the stored intake is from another day.
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const [goal, amount, storedIntake, storedDate] = await Promise.all([
-          AsyncStorage.getItem(KEYS.dailyGoal),
-          AsyncStorage.getItem(KEYS.defaultLogAmount),
-          AsyncStorage.getItem(KEYS.currentIntake),
-          AsyncStorage.getItem(KEYS.intakeDate),
-        ]);
-        const day = await migrateDayKeys(storedDate);
-        setDailyGoal(goal ? JSON.parse(goal) : DEFAULT_GOAL);
-        setLogAmount(amount ? JSON.parse(amount) : DEFAULT_LOG_AMOUNT);
-        if (day && storedIntake) setTally(rollover({ day, intake: JSON.parse(storedIntake) }, dayKey()));
-      } catch (error) {
-        console.error('Error loading state from storage:', error);
-      } finally {
-        setIsLoaded(true);
+  // Load from storage; start the day from 0 if the stored intake is from
+  // another day. Unchanged values keep the same state, so a reload that finds
+  // nothing new does not trigger another save.
+  const load = useCallback(async () => {
+    try {
+      const [goal, amount, storedIntake, storedDate] = await Promise.all([
+        AsyncStorage.getItem(KEYS.dailyGoal),
+        AsyncStorage.getItem(KEYS.defaultLogAmount),
+        AsyncStorage.getItem(KEYS.currentIntake),
+        AsyncStorage.getItem(KEYS.intakeDate),
+      ]);
+      const day = await migrateDayKeys(storedDate);
+      setDailyGoal(goal ? JSON.parse(goal) : DEFAULT_GOAL);
+      setLogAmount(amount ? JSON.parse(amount) : DEFAULT_LOG_AMOUNT);
+      if (day && storedIntake) {
+        const next = rollover({ day, intake: JSON.parse(storedIntake) }, dayKey());
+        setTally((current) => (current.day === next.day && current.intake === next.intake ? current : next));
       }
-    };
-    load();
+    } catch (error) {
+      console.error('Error loading state from storage:', error);
+    } finally {
+      setIsLoaded(true);
+    }
   }, []);
+
+  // Load on mount, and again whenever another copy of this hook saves.
+  const onOtherSave = useRef(() => {});
+  useEffect(() => {
+    load();
+    const listener = () => load();
+    onOtherSave.current = listener;
+    savedListeners.add(listener);
+    return () => {
+      savedListeners.delete(listener);
+    };
+  }, [load]);
 
   // Back in the foreground on a new day: start it from 0.
   useEffect(() => {
@@ -92,6 +112,7 @@ export function useHydration() {
         await AsyncStorage.setItem(KEYS.currentIntake, JSON.stringify(tally.intake));
         await AsyncStorage.setItem(KEYS.intakeDate, tally.day);
         await saveHistory({ date: tally.day, intake: tally.intake, goal: dailyGoal });
+        savedListeners.forEach((listener) => listener !== onOtherSave.current && listener());
       } catch (error) {
         console.error('Error saving data:', error);
       }

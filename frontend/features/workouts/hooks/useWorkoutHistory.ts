@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAsyncStorage } from '@/hooks/useAsyncStorage';
 import { buildSavedWorkout, overallStats, sortByNewest } from '../lib/history';
 import type { SavedWorkout, WeightUnit, WorkoutExercise } from '../types';
+import { WORKOUT_STORAGE_KEYS } from '../constants';
 
 /**
  * @file useWorkoutHistory.ts
@@ -9,7 +10,7 @@ import type { SavedWorkout, WeightUnit, WorkoutExercise } from '../types';
  * workout, delete one, and the overall totals.
  */
 
-const STORAGE_KEY = 'workout_history';
+const STORAGE_KEY = WORKOUT_STORAGE_KEYS.history;
 
 export function useWorkoutHistory() {
   const [workoutHistory, setWorkoutHistory] = useState<SavedWorkout[]>([]);

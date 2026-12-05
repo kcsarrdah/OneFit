@@ -30,7 +30,7 @@ chalk `#f3ece4`); the caller's `style` wins.
 ## Used by
 
 Most workout components and screens, `CenteredMessage`,
-`NutritionScreen`, the template tabs, `+not-found`, `Collapsible`, `HelloWave`.
+`NutritionScreen`, the Habits placeholder tab, `+not-found`.
 
 ## Tests
 

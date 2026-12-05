@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The root layout: providers, fonts, the navigation theme and the stack header.
+The root layout: providers, fonts and the navigation theme.
 
 ## Public API
 
@@ -26,9 +26,11 @@ GestureHandlerRootView (flex 1)
   (see [Fonts](../constants/Fonts.md)).
 - `ironNavigationTheme` is React Navigation's `DarkTheme` with `primary`,
   `background`, `card`, `text`, `border` from `Colors.dark`.
-- `AppStack` reads `focusMode` from [NavigationContext](../contexts/NavigationContext.md):
-  the `(tabs)` screen's header (title "OneFit") is hidden while a set is being
-  logged.
+- `AppStack` shows the `(tabs)` screen with `headerShown: false`: the tabs
+  draw their own [AppHeader](../components/ui/AppHeader.md) (via
+  [SideBarLayout](../components/ui/SideBarLayout.md)), which steps aside in
+  focus mode. Toggling the native header instead left the content at its old
+  height on iOS.
 - `import 'react-native-reanimated'` initialises Reanimated early.
 
 ## Depends on
@@ -51,4 +53,4 @@ none.
   show; see [useToast](../hooks/useToast.md).
 - `SplashScreen.preventAutoHideAsync` is not used; the app renders nothing
   until fonts load.
-- `SpaceMono` is only used by the template Explore screen.
+- `SpaceMono` is still loaded but no screen uses it now that Explore is gone.

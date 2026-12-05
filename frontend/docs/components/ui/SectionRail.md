@@ -28,6 +28,11 @@ for long, it tucks away to a thin sliver with a chalk grip.
   It opens when `tabKey` changes, tucks when a list starts scrolling
   (`tuckRail` from the screens) or after `AUTO_TUCK_MS`. Tapping an item
   restarts the timer.
+- Swipe: dragging the open rail left moves it with the finger (clamped);
+  let go past 24 pt or faster than 400 pt/s and it tucks, else it springs
+  back. A rightward swipe on the tucked edge strip opens it, as a tap does.
+  The drag lives in its own wrapping view (`dragStyle`), because an
+  animation and a number cannot be added in one transform.
 - Tucked: the rail springs left (`damping 22, stiffness 260`) until 6 pt
   shows, the icons fade out (160 ms) and stop taking touches, and a 4×40
   chalk grip fades in. A 28 pt wide invisible strip over the edge opens it

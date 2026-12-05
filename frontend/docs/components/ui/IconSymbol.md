@@ -32,7 +32,7 @@ checkmark, plus, minus, arrow.uturn.backward.
 
 Every screen with an icon: the tab bar, sidebar, SwipeToConfirm, Stepper,
 PickNext, SetLogger, RoutineCard (`ellipsis`, `play.fill`), WorkoutHistoryCard
-(`xmark`), Collapsible, Toast, Dialog, RoutineExercisesStep, Explore.
+(`xmark`), Toast, Dialog, RoutineExercisesStep.
 
 ## Tests
 
