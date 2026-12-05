@@ -21,7 +21,7 @@ func idOf(t *testing.T, out map[string]any, key string) uint
 
 ## Depends on
 
-[exercise_controller.go](exercise_controller.md), [template_controller.go](template_controller.md), [workout_controller.go](workout_controller.md), `gin`, `httptest`.
+[exercise_controller.go](exercise_controller.md), [template_controller.go](template_controller.md), [workout_controller.go](workout_controller.md), [workout_exercise_controller.go](workout_exercise_controller.md), `gin`, `httptest`.
 
 ## Used by
 

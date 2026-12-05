@@ -14,14 +14,14 @@ type User struct {
     Name        string
     Height      float64
     Weight      float64
-    Goals       string `gorm:"type:text"` // free text / stringified JSON
-    Settings    string `gorm:"type:text"` // free text / stringified JSON
+    Goals       string `gorm:"type:text"`
+    Settings    string `gorm:"type:text"`
 }
 ```
 
 ## How it works
 
-Created on first authenticated request by [user_service.go](../services/user_service.md) `GetOrCreateUserByFirebaseUID`. Profile and settings are edited through [user_controller.go](../controllers/user_controller.md).
+`Goals` and `Settings` hold free text (clients store stringified JSON). Created on first authenticated request by [user_service.go](../services/user_service.md) `GetOrCreateUserByFirebaseUID`. Profile and settings are edited through [user_controller.go](../controllers/user_controller.md).
 
 ## Depends on
 

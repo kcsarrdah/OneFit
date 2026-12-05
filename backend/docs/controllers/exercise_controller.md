@@ -7,7 +7,7 @@ HTTP handlers for the exercise library and the caller's custom exercises.
 ## Public API
 
 ```go
-type ExerciseController struct { /* db, exerciseService */ }
+type ExerciseController struct { /* exerciseService */ }
 func NewExerciseController(db *gorm.DB) *ExerciseController
 func (ec *ExerciseController) GetExercises(c *gin.Context)
 func (ec *ExerciseController) GetExercise(c *gin.Context)

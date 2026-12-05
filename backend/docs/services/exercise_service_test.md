@@ -31,4 +31,4 @@ Last run: see [tests/README.md](../tests/README.md).
 
 ## Gotchas / TODO
 
-Not covered: `GetExerciseByID`, `UpdateCustomExercise` beyond the name conflict, `GetMuscleGroups`, `GetEquipmentTypes`, non-ASCII search.
+Not covered: `GetExerciseByID`, `UpdateCustomExercise` beyond the name conflict, non-ASCII search.

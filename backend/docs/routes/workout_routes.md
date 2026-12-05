@@ -26,7 +26,7 @@ func SetupWorkoutRoutes(router *gin.Engine, db *gorm.DB)
 | `PUT` | `/api/workouts/:id/sets/:set_id` | `AuthMiddleware` | `UpdateSet` |
 | `DELETE` | `/api/workouts/:id/sets/:set_id` | `AuthMiddleware` | `DeleteSet` |
 
-All handlers are on `WorkoutController`. `:exercise_id` is the SessionExercise ID. Shapes: [controllers/workout_controller.md](../controllers/workout_controller.md), [API.md#workouts-apiworkouts](../API.md#workouts-apiworkouts).
+All handlers are on `WorkoutController`. `:exercise_id` is the SessionExercise ID. Shapes: [controllers/workout_controller.md](../controllers/workout_controller.md), [controllers/workout_exercise_controller.md](../controllers/workout_exercise_controller.md), [API.md#workouts-apiworkouts](../API.md#workouts-apiworkouts).
 
 ## How it works
 
@@ -34,7 +34,7 @@ Group-level `AuthMiddleware`. The static `/active` and `/stats` segments take pr
 
 ## Depends on
 
-[controllers/workout_controller.go](../controllers/workout_controller.md), [middleware/auth.go](../middleware/auth.md).
+[controllers/workout_controller.go](../controllers/workout_controller.md), [controllers/workout_exercise_controller.go](../controllers/workout_exercise_controller.md), [middleware/auth.go](../middleware/auth.md).
 
 ## Used by
 
