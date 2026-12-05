@@ -32,4 +32,3 @@ none.
 - The close icon is `chevron.right` rotated 45 degrees, not an X, and has no
   accessible label.
 - Not visible anywhere today: [Toaster](Toaster.md) is not mounted.
-- Lint: missing `opacity`/`translateY` deps.

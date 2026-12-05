@@ -35,11 +35,21 @@ export function Stepper({ step, name, onDecrement, onIncrement }: StepperProps) 
 
   return (
     <View style={[styles.pill, { backgroundColor: colors.card }]}>
-      <Pressable onPress={tap(onDecrement)} style={button} accessibilityRole="button" accessibilityLabel={`Less ${name}`}>
+      <Pressable
+        onPress={tap(onDecrement)}
+        style={button}
+        accessibilityRole="button"
+        accessibilityLabel={`Less ${name}`}
+      >
         <IconSymbol name="minus" size={24} color={colors.foreground} />
       </Pressable>
       <Text style={[styles.step, { color: colors.mutedForeground }]}>{step}</Text>
-      <Pressable onPress={tap(onIncrement)} style={button} accessibilityRole="button" accessibilityLabel={`More ${name}`}>
+      <Pressable
+        onPress={tap(onIncrement)}
+        style={button}
+        accessibilityRole="button"
+        accessibilityLabel={`More ${name}`}
+      >
         <IconSymbol name="plus" size={24} color={colors.foreground} />
       </Pressable>
     </View>

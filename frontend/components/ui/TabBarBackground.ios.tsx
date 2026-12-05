@@ -8,19 +8,19 @@ import { useThemeColor } from '@/hooks/useThemeColor';
 export default function BlurTabBarBackground() {
   const colorScheme = useColorScheme();
   const grayBackground = useThemeColor({}, 'secondary');
-  
+
   return (
     <>
       {/* Light gray tint */}
-      <View 
+      <View
         style={[
           StyleSheet.absoluteFill,
           {
             backgroundColor: grayBackground + '20', // Very light gray tint
             borderRadius: 27.5,
             overflow: 'hidden',
-          }
-        ]} 
+          },
+        ]}
       />
       {/* Blur overlay */}
       <BlurView
@@ -31,7 +31,7 @@ export default function BlurTabBarBackground() {
           {
             borderRadius: 27.5,
             overflow: 'hidden',
-          }
+          },
         ]}
       />
     </>

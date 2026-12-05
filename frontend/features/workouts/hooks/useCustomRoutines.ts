@@ -33,15 +33,18 @@ export function useCustomRoutines() {
     loadCustomRoutines();
   }, [loadCustomRoutines]);
 
-  const saveCustomRoutines = useCallback(async (routines: CustomRoutine[]) => {
-    try {
-      await setItem(STORAGE_KEY, routines);
-      setCustomRoutines(routines);
-    } catch (error) {
-      console.error('Failed to save custom routines:', error);
-      throw error;
-    }
-  }, [setItem]);
+  const saveCustomRoutines = useCallback(
+    async (routines: CustomRoutine[]) => {
+      try {
+        await setItem(STORAGE_KEY, routines);
+        setCustomRoutines(routines);
+      } catch (error) {
+        console.error('Failed to save custom routines:', error);
+        throw error;
+      }
+    },
+    [setItem],
+  );
 
   const routines = useMemo(() => allRoutines(WORKOUT_ROUTINES, customRoutines), [customRoutines]);
 

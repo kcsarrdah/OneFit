@@ -44,4 +44,3 @@ none.
 - `style?: any` on the parts.
 - `SCREEN_HEIGHT` is read once at import; rotation or web resizes do not
   update it.
-- Lint: `useEffect` missing shared-value deps (harmless).

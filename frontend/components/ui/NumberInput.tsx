@@ -1,14 +1,14 @@
 import React, { useState, useCallback } from 'react';
-import { 
-  View, 
+import {
+  View,
   Text,
-  TextInput, 
+  TextInput,
   TouchableOpacity,
-  StyleSheet, 
-  ViewStyle, 
-  TextStyle, 
+  StyleSheet,
+  ViewStyle,
+  TextStyle,
   Platform,
-  TextInputProps
+  TextInputProps,
 } from 'react-native';
 import { useThemeColor } from '@/hooks/useThemeColor';
 
@@ -16,7 +16,7 @@ import { useThemeColor } from '@/hooks/useThemeColor';
  * @file NumberInput.tsx
  * @description A specialized number input component for weight, reps, and other numeric values.
  * Extends the base Input component with increment/decrement controls and number validation.
- * 
+ *
  * Key Props:
  *   - `value`: Current numeric value
  *   - `onValueChange`: Callback when value changes
@@ -25,10 +25,10 @@ import { useThemeColor } from '@/hooks/useThemeColor';
  *   - `step`: Increment/decrement step (default: 1)
  *   - `precision`: Decimal places (default: 0 for integers)
  *   - `showControls`: Whether to show +/- buttons (default: true)
- * 
+ *
  * Usage:
- *   <NumberInput 
- *     value={weight} 
+ *   <NumberInput
+ *     value={weight}
  *     onValueChange={setWeight}
  *     step={0.5}
  *     precision={1}
@@ -50,23 +50,32 @@ interface NumberInputProps extends Omit<TextInputProps, 'value' | 'onChangeText'
   suffix?: string; // e.g., "kg", "lbs", "reps"
 }
 
+// Blank for 0 so the placeholder shows; fixed decimals when precision > 0.
+function formatNumber(val: number, precision: number): string {
+  if (isNaN(val) || val === 0) return '';
+  return precision > 0 ? val.toFixed(precision) : val.toString();
+}
+
 export const NumberInput = React.forwardRef<TextInput, NumberInputProps>(
-  ({ 
-    value,
-    onValueChange,
-    min,
-    max,
-    step = 1,
-    precision = 0,
-    showControls = true,
-    containerStyle,
-    inputStyle,
-    error,
-    suffix,
-    placeholder,
-    editable = true,
-    ...props 
-  }, ref) => {
+  (
+    {
+      value,
+      onValueChange,
+      min,
+      max,
+      step = 1,
+      precision = 0,
+      showControls = true,
+      containerStyle,
+      inputStyle,
+      error,
+      suffix,
+      placeholder,
+      editable = true,
+      ...props
+    },
+    ref,
+  ) => {
     const backgroundColor = useThemeColor({}, 'background');
     const borderColor = useThemeColor({}, 'border');
     const textColor = useThemeColor({}, 'text');
@@ -75,66 +84,67 @@ export const NumberInput = React.forwardRef<TextInput, NumberInputProps>(
     const mutedColor = useThemeColor({}, 'mutedForeground');
     const accentColor = useThemeColor({}, 'accent');
 
+    const formatValue = useCallback((val: number) => formatNumber(val, precision), [precision]);
     const [inputValue, setInputValue] = useState(formatValue(value));
 
-    // Format value based on precision
-    function formatValue(val: number): string {
-      if (isNaN(val) || val === 0) return '';
-      return precision > 0 ? val.toFixed(precision) : val.toString();
-    }
-
     // Validate and constrain value
-    const constrainValue = useCallback((val: number): number => {
-      if (isNaN(val)) return 0;
-      
-      let constrainedValue = val;
-      if (min !== undefined) constrainedValue = Math.max(min, constrainedValue);
-      if (max !== undefined) constrainedValue = Math.min(max, constrainedValue);
-      
-      // Round to precision
-      if (precision > 0) {
-        constrainedValue = parseFloat(constrainedValue.toFixed(precision));
-      } else {
-        constrainedValue = Math.round(constrainedValue);
-      }
-      
-      return constrainedValue;
-    }, [min, max, precision]);
+    const constrainValue = useCallback(
+      (val: number): number => {
+        if (isNaN(val)) return 0;
+
+        let constrainedValue = val;
+        if (min !== undefined) constrainedValue = Math.max(min, constrainedValue);
+        if (max !== undefined) constrainedValue = Math.min(max, constrainedValue);
+
+        // Round to precision
+        if (precision > 0) {
+          constrainedValue = parseFloat(constrainedValue.toFixed(precision));
+        } else {
+          constrainedValue = Math.round(constrainedValue);
+        }
+
+        return constrainedValue;
+      },
+      [min, max, precision],
+    );
 
     // Handle text input changes
-    const handleTextChange = useCallback((text: string) => {
-      setInputValue(text);
-      
-      if (text === '') {
-        onValueChange(0);
-        return;
-      }
+    const handleTextChange = useCallback(
+      (text: string) => {
+        setInputValue(text);
 
-      const numericValue = parseFloat(text);
-      if (!isNaN(numericValue)) {
-        const constrainedValue = constrainValue(numericValue);
-        onValueChange(constrainedValue);
-      }
-    }, [constrainValue, onValueChange]);
+        if (text === '') {
+          onValueChange(0);
+          return;
+        }
+
+        const numericValue = parseFloat(text);
+        if (!isNaN(numericValue)) {
+          const constrainedValue = constrainValue(numericValue);
+          onValueChange(constrainedValue);
+        }
+      },
+      [constrainValue, onValueChange],
+    );
 
     // Handle increment
     const handleIncrement = useCallback(() => {
       const newValue = constrainValue(value + step);
       onValueChange(newValue);
       setInputValue(formatValue(newValue));
-    }, [value, step, constrainValue, onValueChange]);
+    }, [value, step, constrainValue, onValueChange, formatValue]);
 
     // Handle decrement
     const handleDecrement = useCallback(() => {
       const newValue = constrainValue(value - step);
       onValueChange(newValue);
       setInputValue(formatValue(newValue));
-    }, [value, step, constrainValue, onValueChange]);
+    }, [value, step, constrainValue, onValueChange, formatValue]);
 
     // Update input value when prop value changes
     React.useEffect(() => {
       setInputValue(formatValue(value));
-    }, [value, precision]);
+    }, [value, formatValue]);
 
     // Handle focus events to manage input display
     const handleFocus = useCallback(() => {
@@ -154,18 +164,20 @@ export const NumberInput = React.forwardRef<TextInput, NumberInputProps>(
           onValueChange(finalValue);
         }
       }
-    }, [inputValue, value, constrainValue, onValueChange]);
+    }, [inputValue, value, constrainValue, onValueChange, formatValue]);
 
     return (
       <View style={[styles.container, containerStyle]}>
-        <View style={[
-          styles.inputContainer,
-          {
-            backgroundColor,
-            borderColor: error ? destructiveColor : borderColor,
-          },
-          !editable && styles.disabled,
-        ]}>
+        <View
+          style={[
+            styles.inputContainer,
+            {
+              backgroundColor,
+              borderColor: error ? destructiveColor : borderColor,
+            },
+            !editable && styles.disabled,
+          ]}
+        >
           {/* Decrement Button */}
           {showControls && (
             <TouchableOpacity
@@ -174,28 +186,26 @@ export const NumberInput = React.forwardRef<TextInput, NumberInputProps>(
               style={[
                 styles.controlButton,
                 styles.decrementButton,
-                (!editable || (min !== undefined && value <= min)) && styles.disabledButton
+                (!editable || (min !== undefined && value <= min)) && styles.disabledButton,
               ]}
               activeOpacity={0.6}
             >
-<Text style={{ 
-  color: (!editable || (min !== undefined && value <= min)) ? mutedColor : accentColor,
-  fontSize: 16,
-  fontWeight: 'bold'
-}}>
-  −
-</Text>
+              <Text
+                style={{
+                  color: !editable || (min !== undefined && value <= min) ? mutedColor : accentColor,
+                  fontSize: 16,
+                  fontWeight: 'bold',
+                }}
+              >
+                −
+              </Text>
             </TouchableOpacity>
           )}
 
           {/* Text Input */}
           <TextInput
             ref={ref}
-            style={[
-              styles.textInput,
-              { color: textColor },
-              inputStyle,
-            ]}
+            style={[styles.textInput, { color: textColor }, inputStyle]}
             value={inputValue}
             onChangeText={handleTextChange}
             onFocus={handleFocus}
@@ -210,11 +220,7 @@ export const NumberInput = React.forwardRef<TextInput, NumberInputProps>(
           />
 
           {/* Suffix */}
-          {suffix && (
-            <Text style={[styles.suffix, { color: mutedColor }]}>
-              {suffix}
-            </Text>
-          )}
+          {suffix && <Text style={[styles.suffix, { color: mutedColor }]}>{suffix}</Text>}
 
           {/* Increment Button */}
           {showControls && (
@@ -224,23 +230,25 @@ export const NumberInput = React.forwardRef<TextInput, NumberInputProps>(
               style={[
                 styles.controlButton,
                 styles.incrementButton,
-                (!editable || (max !== undefined && value >= max)) && styles.disabledButton
+                (!editable || (max !== undefined && value >= max)) && styles.disabledButton,
               ]}
               activeOpacity={0.6}
             >
-<Text style={{ 
-  color: (!editable || (max !== undefined && value >= max)) ? mutedColor : accentColor,
-  fontSize: 16,
-  fontWeight: 'bold'
-}}>
-  +
-</Text>
+              <Text
+                style={{
+                  color: !editable || (max !== undefined && value >= max) ? mutedColor : accentColor,
+                  fontSize: 16,
+                  fontWeight: 'bold',
+                }}
+              >
+                +
+              </Text>
             </TouchableOpacity>
           )}
         </View>
       </View>
     );
-  }
+  },
 );
 
 NumberInput.displayName = 'NumberInput';

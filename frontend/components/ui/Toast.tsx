@@ -65,7 +65,7 @@ export function Toast({
         }),
       ]).start();
     }
-  }, [open, duration, onOpenChange]);
+  }, [open, duration, onOpenChange, opacity, translateY]);
 
   const backgroundColor = variant === 'destructive' ? colors.destructive : colors.background;
   const textColor = variant === 'destructive' ? colors.destructiveForeground : colors.foreground;
@@ -84,21 +84,11 @@ export function Toast({
     >
       <View style={styles.content}>
         {title && <Text style={[styles.title, { color: textColor }]}>{title}</Text>}
-        {description && (
-          <Text style={[styles.description, { color: textColor }]}>{description}</Text>
-        )}
+        {description && <Text style={[styles.description, { color: textColor }]}>{description}</Text>}
       </View>
-      <TouchableOpacity
-  onPress={() => onOpenChange?.(false)}
-  style={styles.closeButton}
->
-  <IconSymbol 
-    name="chevron.right" 
-    size={16} 
-    color={textColor}
-    style={{ transform: [{ rotate: '45deg' }] }}
-  />
-</TouchableOpacity>
+      <TouchableOpacity onPress={() => onOpenChange?.(false)} style={styles.closeButton}>
+        <IconSymbol name="chevron.right" size={16} color={textColor} style={{ transform: [{ rotate: '45deg' }] }} />
+      </TouchableOpacity>
     </Animated.View>
   );
 }

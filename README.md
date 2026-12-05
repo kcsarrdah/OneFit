@@ -43,7 +43,7 @@ Require the **CI OK** check in branch protection: it passes when every job that 
 | Job | Runs when | Commands (run them locally the same way) |
 |---|---|---|
 | Backend | `backend/**` | `cd backend && go vet ./... && go test ./...` |
-| App | `frontend/**` | `cd frontend && npm ci && npx tsc --noEmit && npx jest && npx eslint app components hooks constants contexts features` |
+| App | `frontend/**` | `cd frontend && npm ci && npx tsc --noEmit && npx jest && npm run format:check && npm run lint` |
 | Web | `web/**` | `npm --prefix web ci && npm --prefix web run lint && npm --prefix web test && npm --prefix web run build` |
 | E2E app | `frontend/**`, app specs | `cd e2e && npm ci && npx playwright install chromium && npm run test:app` |
 | E2E web | `web/**`, `backend/**`, web specs | `cd e2e && npm ci && npx playwright install chromium && npm run test:web` (needs Go) |
@@ -177,7 +177,8 @@ npm start
 cd frontend
 npx jest                 # unit tests
 npx tsc --noEmit         # type-check
-npx expo lint            # lint
+npm run lint             # eslint, fails on any warning
+npm run format:check     # prettier (npm run format writes)
 ```
 
 More on the app's structure (features, UI library, theme): [frontend/README.md](frontend/README.md).

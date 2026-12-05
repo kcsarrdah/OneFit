@@ -1,13 +1,5 @@
 import React from 'react';
-import { 
-  TextInput, 
-  StyleSheet, 
-  View, 
-  TextInputProps,
-  ViewStyle,
-  TextStyle,
-  Platform
-} from 'react-native';
+import { TextInput, StyleSheet, View, TextInputProps, ViewStyle, TextStyle, Platform } from 'react-native';
 import { useThemeColor } from '../../hooks/useThemeColor';
 
 interface TextareaProps extends Omit<TextInputProps, 'style'> {
@@ -18,15 +10,7 @@ interface TextareaProps extends Omit<TextInputProps, 'style'> {
 }
 
 export const Textarea = React.forwardRef<TextInput, TextareaProps>(
-  ({ 
-    containerStyle, 
-    inputStyle, 
-    error,
-    placeholder,
-    editable = true,
-    rows = 4,
-    ...props 
-  }, ref) => {
+  ({ containerStyle, inputStyle, error, placeholder, editable = true, rows = 4, ...props }, ref) => {
     const backgroundColor = useThemeColor({}, 'background');
     const borderColor = useThemeColor({}, 'border');
     const textColor = useThemeColor({}, 'text');
@@ -60,7 +44,7 @@ export const Textarea = React.forwardRef<TextInput, TextareaProps>(
         />
       </View>
     );
-  }
+  },
 );
 
 Textarea.displayName = 'Textarea';

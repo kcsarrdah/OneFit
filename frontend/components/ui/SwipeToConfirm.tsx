@@ -182,8 +182,12 @@ export function SwipeToConfirm({
               <IconSymbol name="chevron.up" size={28} color={colors.accentForeground} />
             </Animated.View>
             <View style={styles.labels}>
-              <Animated.Text style={[styles.label, { color: colors.accentForeground }, swipeLabelStyle]}>{label}</Animated.Text>
-              <Animated.Text style={[styles.label, styles.overlay, { color: colors.accentForeground }, releaseLabelStyle]}>
+              <Animated.Text style={[styles.label, { color: colors.accentForeground }, swipeLabelStyle]}>
+                {label}
+              </Animated.Text>
+              <Animated.Text
+                style={[styles.label, styles.overlay, { color: colors.accentForeground }, releaseLabelStyle]}
+              >
                 {releaseLabel}
               </Animated.Text>
             </View>

@@ -1,22 +1,22 @@
 // frontend/hooks/useAsyncStorage.ts
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 
 /**
  * @file useAsyncStorage.ts
  * @description A custom hook that provides a simple interface for working with AsyncStorage.
  * It includes TypeScript support and handles JSON serialization/deserialization automatically.
- * 
+ *
  * Usage:
  * ```typescript
  * const { getItem, setItem, removeItem } = useAsyncStorage();
- * 
+ *
  * // Store data
  * await setItem('key', { some: 'data' });
- * 
+ *
  * // Retrieve data
  * const data = await getItem('key');
- * 
+ *
  * // Remove data
  * await removeItem('key');
  * ```
@@ -91,10 +91,13 @@ export function useAsyncStorage() {
       setIsLoading(true);
       setError(null);
       const values = await AsyncStorage.multiGet(keys);
-      return values.reduce((acc, [key, value]) => {
-        acc[key] = value ? JSON.parse(value) : null;
-        return acc;
-      }, {} as Record<string, T | null>);
+      return values.reduce(
+        (acc, [key, value]) => {
+          acc[key] = value ? JSON.parse(value) : null;
+          return acc;
+        },
+        {} as Record<string, T | null>,
+      );
     } catch (err) {
       const error = err instanceof Error ? err : new Error('Failed to get multiple items from storage');
       setError(error);
@@ -110,10 +113,7 @@ export function useAsyncStorage() {
     try {
       setIsLoading(true);
       setError(null);
-      const entries = Object.entries(items).map(([key, value]) => [
-        key,
-        JSON.stringify(value),
-      ] as [string, string]); // Add type assertion here
+      const entries = Object.entries(items).map(([key, value]) => [key, JSON.stringify(value)] as [string, string]); // Add type assertion here
       await AsyncStorage.multiSet(entries);
     } catch (err) {
       const error = err instanceof Error ? err : new Error('Failed to set multiple items in storage');

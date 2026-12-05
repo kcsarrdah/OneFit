@@ -83,7 +83,7 @@ jobs:
       - run: go test ./...
 
   frontend:
-    name: App (tsc, jest, eslint)
+    name: App (tsc, jest, prettier, eslint)
     needs: changes
     if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
@@ -102,8 +102,10 @@ jobs:
         run: npx tsc --noEmit
       - name: Unit tests
         run: npx jest --ci
-      - name: Lint
-        run: npx eslint app components hooks constants contexts features
+      - name: Format (prettier)
+        run: npm run format:check
+      - name: Lint (no warnings allowed)
+        run: npm run lint
 
   web:
     name: Web (lint, test, build)

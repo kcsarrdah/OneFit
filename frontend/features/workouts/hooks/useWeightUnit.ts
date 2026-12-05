@@ -20,10 +20,13 @@ export function useWeightUnit() {
     });
   }, [getItem]);
 
-  const setWeightUnit = useCallback((unit: WeightUnit) => {
-    setWeightUnitState(unit);
-    setItem(STORAGE_KEY, unit);
-  }, [setItem]);
+  const setWeightUnit = useCallback(
+    (unit: WeightUnit) => {
+      setWeightUnitState(unit);
+      setItem(STORAGE_KEY, unit);
+    },
+    [setItem],
+  );
 
   return { weightUnit, setWeightUnit };
 }

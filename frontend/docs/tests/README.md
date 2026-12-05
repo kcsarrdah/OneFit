@@ -9,7 +9,8 @@ npx jest --watch               # watch mode (npm run test:watch)
 npx jest --coverage            # coverage for hooks/, components/, features/
 npx jest __tests__/features/water   # one folder or file
 npx tsc --noEmit               # type-check
-npx eslint app components hooks constants contexts features lib
+npm run lint                   # eslint, fails on any warning
+npm run format:check           # prettier (npm run format to fix)
 ```
 
 Config: [jest.config](../jest.config.md) (`react-native` preset, `node`
@@ -19,22 +20,14 @@ stubbed `setInterval`). Tests live in `__tests__/`, mirroring the source tree.
 
 ## Last run
 
-2026-11-16, on branch `feat/app-screen-pass` (the screen pass, stacked on the data-loss fixes):
+2026-12-04, on branch `chore/app-lint-format-gate`:
 
 | Check | Result |
 |---|---|
-| `npx jest` | **11 suites, 94 tests, all passed** (≈0.8 s). The two `useFastCompletion` error tests print expected `console.error` output; watchman may print a recrawl warning. |
+| `npx jest` | **12 suites, 98 tests, all passed**. The two `useFastCompletion` error tests print expected `console.error` output; watchman may print a recrawl warning. |
 | `npx tsc --noEmit` | no errors |
-| `npx eslint app components hooks constants contexts features lib` | **0 errors, 19 warnings**, all in shared files (below) |
-
-Lint warnings by file: `components/ui/Checkbox.tsx` 4 (unused `IconSymbol`,
-`foregroundColor`, `mutedColor`; hook deps), `Dialog.tsx` 1 (hook deps),
-`IconSymbol.tsx` 1 (unused `IconMapping`), `NumberInput.tsx` 4 (hook deps),
-`RadioGroup.tsx` 3 (unused imports), `SideBarLayout.tsx` 1 (unused `Platform`),
-`Toast.tsx` 1 (hook deps),
-`hooks/useAsyncStorage.ts` 1 (unused `useEffect`), `hooks/useToast.ts` 3
-(`actionTypes` type-only, `Array<T>`, `Toast` redeclared). No warnings in
-`app/` or `features/`.
+| `npm run lint` | **0 errors, 0 warnings** (`--max-warnings 0`) |
+| `npm run format:check` | all files formatted, except the `TODO(format)` block in [.prettierignore](../.prettierignore.md) |
 
 ## Suites
 

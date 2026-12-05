@@ -35,10 +35,10 @@ function RootLayoutContent() {
 
   return (
     <NavigationProvider>
-    <ThemeProvider value={ironNavigationTheme}>
-      <AppStack />
-      <StatusBar style="light" />
-    </ThemeProvider>
+      <ThemeProvider value={ironNavigationTheme}>
+        <AppStack />
+        <StatusBar style="light" />
+      </ThemeProvider>
     </NavigationProvider>
   );
 }
