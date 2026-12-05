@@ -12,8 +12,7 @@ export default function NotFoundScreen() {
       <ThemedView style={styles.container}>
         <ThemedText type="title">This screen does not exist.</ThemedText>
         <Link href="/" style={styles.link}>
-          <ThemedText type="link">Hello world!!
-          </ThemedText>
+          <ThemedText type="link">Hello world!!</ThemedText>
         </Link>
       </ThemedView>
     </>

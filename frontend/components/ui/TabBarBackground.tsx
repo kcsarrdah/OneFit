@@ -4,17 +4,17 @@ import { useThemeColor } from '@/hooks/useThemeColor';
 
 export default function TabBarBackground() {
   const backgroundColor = useThemeColor({}, 'secondary');
-  
+
   return (
-    <View 
+    <View
       style={[
         StyleSheet.absoluteFill,
         {
           backgroundColor: backgroundColor + 'F0', // Much higher opacity (75%) to hide text
           borderRadius: 27.5,
           overflow: 'hidden',
-        }
-      ]} 
+        },
+      ]}
     />
   );
 }

@@ -8,12 +8,7 @@ import {
   Dimensions,
   Platform,
 } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  withSpring,
-  withTiming,
-  useSharedValue,
-} from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, withSpring, withTiming, useSharedValue } from 'react-native-reanimated';
 import { useThemeColor } from '../../hooks/useThemeColor';
 import { IconSymbol } from './IconSymbol';
 
@@ -54,7 +49,7 @@ interface DialogDescriptionProps {
 export function Dialog({ visible, onDismiss, children, animationType = 'fade' }: DialogProps) {
   const backgroundColor = useThemeColor({}, 'background');
   const overlayColor = useThemeColor({}, 'overlay');
-  
+
   // Animation values
   const opacity = useSharedValue(0);
   const scale = useSharedValue(0.9);
@@ -77,15 +72,10 @@ export function Dialog({ visible, onDismiss, children, animationType = 'fade' }:
       opacity.value = withTiming(0, { duration: 200 });
       scale.value = withSpring(0.9);
     }
-  }, [visible]);
+  }, [visible, opacity, scale]);
 
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="none"
-      onRequestClose={onDismiss}
-    >
+    <Modal visible={visible} transparent animationType="none" onRequestClose={onDismiss}>
       <TouchableWithoutFeedback onPress={onDismiss}>
         <Animated.View style={[styles.overlay, { backgroundColor: overlayColor }, overlayStyle]}>
           <TouchableWithoutFeedback>
@@ -103,47 +93,27 @@ export function DialogContent({ children, style }: DialogContentProps) {
   const backgroundColor = useThemeColor({}, 'background');
   const borderColor = useThemeColor({}, 'border');
 
-  return (
-    <View style={[styles.content, { backgroundColor, borderColor }, style]}>
-      {children}
-    </View>
-  );
+  return <View style={[styles.content, { backgroundColor, borderColor }, style]}>{children}</View>;
 }
 
 export function DialogHeader({ children, style }: DialogHeaderProps) {
-  return (
-    <View style={[styles.header, style]}>
-      {children}
-    </View>
-  );
+  return <View style={[styles.header, style]}>{children}</View>;
 }
 
 export function DialogFooter({ children, style }: DialogFooterProps) {
-  return (
-    <View style={[styles.footer, style]}>
-      {children}
-    </View>
-  );
+  return <View style={[styles.footer, style]}>{children}</View>;
 }
 
 export function DialogTitle({ children, style }: DialogTitleProps) {
   const textColor = useThemeColor({}, 'text');
 
-  return (
-    <Animated.Text style={[styles.title, { color: textColor }, style]}>
-      {children}
-    </Animated.Text>
-  );
+  return <Animated.Text style={[styles.title, { color: textColor }, style]}>{children}</Animated.Text>;
 }
 
 export function DialogDescription({ children, style }: DialogDescriptionProps) {
   const textColor = useThemeColor({}, 'tabIconDefault');
 
-  return (
-    <Animated.Text style={[styles.description, { color: textColor }, style]}>
-      {children}
-    </Animated.Text>
-  );
+  return <Animated.Text style={[styles.description, { color: textColor }, style]}>{children}</Animated.Text>;
 }
 
 export function DialogClose({ onPress }: { onPress: () => void }) {
@@ -155,12 +125,7 @@ export function DialogClose({ onPress }: { onPress: () => void }) {
       style={styles.closeButton}
       hitSlop={{ top: 10, right: 10, bottom: 10, left: 10 }}
     >
-      <IconSymbol 
-        name="chevron.right" 
-        size={20} 
-        color={textColor}
-        style={{ transform: [{ rotate: '45deg' }] }}
-      />
+      <IconSymbol name="chevron.right" size={20} color={textColor} style={{ transform: [{ rotate: '45deg' }] }} />
     </TouchableOpacity>
   );
 }

@@ -44,4 +44,5 @@ none.
   Android/web show nothing. The type only protects callers that do not cast;
   [VerticalTabBar](VerticalTabBar.md) passes `as any`. `FASTING_SCHEDULES` icons (`clock.3`, `pencil`, ...) are not
   mapped (they are not rendered yet).
-- Lint: unused `IconMapping` type.
+- `MAPPING` `satisfies Record<string, MaterialIconName>`, so a misspelt
+  Material icon name fails the type-check.

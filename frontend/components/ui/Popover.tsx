@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  Modal,
-  View,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  StyleSheet,
-  ViewStyle,
-  Animated,
-} from 'react-native';
+import { Modal, View, TouchableOpacity, TouchableWithoutFeedback, StyleSheet, ViewStyle, Animated } from 'react-native';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Colors } from '@/constants/Colors';
 
@@ -66,17 +58,10 @@ export const Popover: React.FC<PopoverProps> = ({ children }) => {
     });
   }, [scaleAnim]);
 
-  return (
-    <PopoverContext.Provider value={{ isOpen, openPopover, closePopover }}>
-      {children}
-    </PopoverContext.Provider>
-  );
+  return <PopoverContext.Provider value={{ isOpen, openPopover, closePopover }}>{children}</PopoverContext.Provider>;
 };
 
-export const PopoverTrigger: React.FC<PopoverTriggerProps> = ({ 
-  children, 
-  asChild = false 
-}) => {
+export const PopoverTrigger: React.FC<PopoverTriggerProps> = ({ children, asChild = false }) => {
   const context = React.useContext(PopoverContext);
   if (!context) throw new Error('PopoverTrigger must be used within Popover');
 
@@ -95,12 +80,7 @@ export const PopoverTrigger: React.FC<PopoverTriggerProps> = ({
   );
 };
 
-export const PopoverContent: React.FC<PopoverContentProps> = ({ 
-  children, 
-  style,
-  side = 'top',
-  align = 'center'
-}) => {
+export const PopoverContent: React.FC<PopoverContentProps> = ({ children, style, side = 'top', align = 'center' }) => {
   const context = React.useContext(PopoverContext);
   if (!context) throw new Error('PopoverContent must be used within Popover');
 
@@ -123,12 +103,7 @@ export const PopoverContent: React.FC<PopoverContentProps> = ({
   if (!isOpen) return null;
 
   return (
-    <Modal
-      transparent
-      visible={isOpen}
-      animationType="fade"
-      onRequestClose={closePopover}
-    >
+    <Modal transparent visible={isOpen} animationType="fade" onRequestClose={closePopover}>
       <TouchableWithoutFeedback onPress={closePopover}>
         <View style={styles.overlay}>
           <TouchableWithoutFeedback>

@@ -1,11 +1,11 @@
 // Fallback for using MaterialIcons on Android and web.
 
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { SymbolWeight, SymbolViewProps } from 'expo-symbols';
+import { SymbolWeight } from 'expo-symbols';
 import { ComponentProps } from 'react';
 import { OpaqueColorValue, type StyleProp, type TextStyle } from 'react-native';
 
-type IconMapping = Record<SymbolViewProps['name'], ComponentProps<typeof MaterialIcons>['name']>;
+type MaterialIconName = ComponentProps<typeof MaterialIcons>['name'];
 type IconSymbolName = keyof typeof MAPPING;
 
 /**
@@ -19,18 +19,18 @@ const MAPPING = {
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
   'sun.max': 'wb-sunny',
-  'moon': 'nightlight-round',
+  moon: 'nightlight-round',
   'bolt.fill': 'flash-on',
   'drop.fill': 'water-drop',
   'heart.fill': 'favorite',
   'fork.knife': 'restaurant',
   'figure.run': 'directions-run',
   'chevron.down': 'keyboard-arrow-down',
-  'chevron.up': 'keyboard-arrow-up', 
+  'chevron.up': 'keyboard-arrow-up',
   'flame.fill': 'local-fire-department',
   'arrow.2.circlepath': 'refresh',
   'shield.fill': 'shield',
-  'gearshape': 'settings',
+  gearshape: 'settings',
   'play.fill': 'play-arrow',
   'stop.fill': 'stop',
   'arrow.counterclockwise': 'refresh',
@@ -38,9 +38,9 @@ const MAPPING = {
   'clock.fill': 'access-time',
   'gearshape.fill': 'settings',
   'rectangle.grid.1x2.fill': 'dashboard',
-  'target': 'my-location',
-  'timer': 'timer',
-  'calendar': 'calendar-today',
+  target: 'my-location',
+  timer: 'timer',
+  calendar: 'calendar-today',
   'chart.line.uptrend.xyaxis': 'trending-up',
   'lightbulb.fill': 'lightbulb',
   'plus.circle.fill': 'add-circle',
@@ -52,20 +52,20 @@ const MAPPING = {
   'square.grid.2x2.fill': 'apps',
   'folder.fill': 'folder',
   'book.fill': 'menu-book',
-  'magnifyingglass': 'search',
+  magnifyingglass: 'search',
   'list.bullet.rectangle': 'receipt',
   'chart.pie.fill': 'pie-chart',
   'star.fill': 'star',
   'person.3.fill': 'group',
   'flag.fill': 'flag',
   'chevron.left': 'chevron-left',
-  'checkmark': 'check',
-  'plus': 'add',
-  'minus': 'remove',
+  checkmark: 'check',
+  plus: 'add',
+  minus: 'remove',
   'arrow.uturn.backward': 'undo',
-  'xmark': 'close',
-  'ellipsis': 'more-horiz',
-} as const satisfies Record<string, string>;
+  xmark: 'close',
+  ellipsis: 'more-horiz',
+} as const satisfies Record<string, MaterialIconName>;
 
 /**
  * An icon component that uses native SF Symbols on iOS, and Material Icons on Android and web.

@@ -29,12 +29,16 @@ export function FastComplete({ fast, notes, onNotes, saving, onSave, onDiscard }
   const insets = useSafeAreaInsets();
   const ink = colors.accentForeground;
   const short = fast.goalDurationSeconds - fast.actualDurationSeconds;
-  const outcome = short <= 0
-    ? `Goal hit · ${formatFastLength(fast.goalDurationSeconds)}`
-    : `Ended ${formatFastLength(short)} early`;
+  const outcome =
+    short <= 0 ? `Goal hit · ${formatFastLength(fast.goalDurationSeconds)}` : `Ended ${formatFastLength(short)} early`;
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.accent, paddingTop: insets.top + 96, paddingBottom: insets.bottom + 24 }]}>
+    <View
+      style={[
+        styles.screen,
+        { backgroundColor: colors.accent, paddingTop: insets.top + 96, paddingBottom: insets.bottom + 24 },
+      ]}
+    >
       <View>
         <Text style={[styles.title, { color: ink }]} accessibilityRole="header">
           Fast done
@@ -66,7 +70,13 @@ export function FastComplete({ fast, notes, onNotes, saving, onSave, onDiscard }
 
 const styles = StyleSheet.create({
   screen: { ...StyleSheet.absoluteFillObject, paddingHorizontal: 24, justifyContent: 'space-between', zIndex: 2000 },
-  title: { fontFamily: Fonts.displayBold, fontSize: 44, lineHeight: 48, letterSpacing: 0.8, textTransform: 'uppercase' },
+  title: {
+    fontFamily: Fonts.displayBold,
+    fontSize: 44,
+    lineHeight: 48,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+  },
   length: {
     marginTop: 28,
     fontFamily: Fonts.displayBold,

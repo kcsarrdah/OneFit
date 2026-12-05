@@ -12,7 +12,8 @@ ESLint flat config: Expo's recommended rules, ignoring `dist/`.
 
 `eslint-config-expo/flat` brings React, React Hooks (`exhaustive-deps`),
 TypeScript (`no-unused-vars`, `array-type`, `no-redeclare`) and import rules.
-All findings are warnings, so `eslint` exits 0 even with warnings.
+Expo's rules report warnings, not errors; `npm run lint` passes
+`--max-warnings 0`, so any warning fails it (and CI).
 
 ## Depends on
 
@@ -20,8 +21,10 @@ All findings are warnings, so `eslint` exits 0 even with warnings.
 
 ## Used by
 
-`npx eslint app components hooks constants contexts features` (the check in
-`CLAUDE.md`) and `npm run lint` (`expo lint`).
+`npm run lint` (`eslint app components hooks constants contexts features lib
+--max-warnings 0`), run by the App job in `.github/workflows/ci.yml`.
+Formatting is Prettier's job, not ESLint's: `npm run format:check`, with the
+repo-root `.prettierrc` and [`.prettierignore`](.prettierignore.md).
 
 ## Tests
 
@@ -29,5 +32,4 @@ none.
 
 ## Gotchas / TODO
 
-The last run reported 26 warnings, 0 errors; see
-[tests/README](tests/README.md#last-run) for the list.
+none: the last run reported 0 warnings, 0 errors.

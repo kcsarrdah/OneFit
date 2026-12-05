@@ -117,9 +117,10 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 
 ### Root config
 
+- [.prettierignore.md](.prettierignore.md): what Prettier skips, incl. a temporary block of files to format later.
 - [app.json.md](app.json.md): Expo config: dark UI, plugins, typed routes, static web.
 - [babel.config.md](babel.config.md): Expo preset and the Reanimated plugin.
-- [eslint.config.md](eslint.config.md): Expo flat lint config.
+- [eslint.config.md](eslint.config.md): Expo flat lint config; `npm run lint` fails on any warning.
 - [jest.config.md](jest.config.md): Jest preset, alias, transforms.
 - [tsconfig.json.md](tsconfig.json.md): strict TS, `@/` alias.
 
@@ -153,7 +154,6 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [BigNumber.md](components/ui/BigNumber.md): huge tappable number (set logger).
 - [Button.md](components/ui/Button.md): variants, sizes, press scale.
 - [Card.md](components/ui/Card.md): card and its parts.
-- [Checkbox.md](components/ui/Checkbox.md): animated checkbox (unused).
 - [Dialog.md](components/ui/Dialog.md): modal dialog and parts.
 - [ConfirmDialog.md](components/ui/ConfirmDialog.md): "Are you sure?" for destructive actions (works on web).
 - [IconSymbol.md](components/ui/IconSymbol.md): SF Symbol names mapped to Material Icons (Android, web).

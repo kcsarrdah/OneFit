@@ -25,7 +25,15 @@ interface BigNumberProps {
   max?: number;
 }
 
-export function BigNumber({ value, caption, onChange, decimal = false, format = String, name, max = 999 }: BigNumberProps) {
+export function BigNumber({
+  value,
+  caption,
+  onChange,
+  decimal = false,
+  format = String,
+  name,
+  max = 999,
+}: BigNumberProps) {
   const colors = Colors.dark;
   const [draft, setDraft] = React.useState<string | null>(null);
 
@@ -52,7 +60,11 @@ export function BigNumber({ value, caption, onChange, decimal = false, format = 
             accessibilityLabel={`${name} ${shown} ${caption.toLowerCase()}`}
             accessibilityHint="Tap to type a value"
           >
-            <Text style={[styles.value, { fontSize, lineHeight: displayLineHeight(fontSize), color: colors.foreground }]}>{shown}</Text>
+            <Text
+              style={[styles.value, { fontSize, lineHeight: displayLineHeight(fontSize), color: colors.foreground }]}
+            >
+              {shown}
+            </Text>
           </Pressable>
         ) : (
           <TextInput

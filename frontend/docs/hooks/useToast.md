@@ -39,6 +39,5 @@ no tests of its own.
   mounted.
 - The subscribe effect depends on `[state]`, so it unsubscribes and
   resubscribes on every change (shadcn's original has the same quirk).
-- Lint: `actionTypes` only used as a type; `Array<T>` style; the
-  `import { Toast }` is shadowed by the local `type Toast` and is otherwise
-  unused (`no-redeclare`).
+- Action types are plain string literals; the argument type of `toast()` is
+  `ToastInput` (a `ToasterToast` without `id`).

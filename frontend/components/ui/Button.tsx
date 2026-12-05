@@ -1,14 +1,14 @@
 import React from 'react';
-import { 
-  TouchableOpacity, 
-  Text, 
-  StyleSheet, 
-  ViewStyle, 
-  TextStyle, 
+import {
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+  ViewStyle,
+  TextStyle,
   TouchableOpacityProps,
   Animated,
   View,
-  StyleProp
+  StyleProp,
 } from 'react-native';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Colors } from '@/constants/Colors';
@@ -17,13 +17,13 @@ import { Colors } from '@/constants/Colors';
  * @file Button.tsx
  * @description A customizable button component for React Native.
  * Converted from web version to maintain same API and functionality.
- * 
+ *
  * Key Props:
  *   - `variant`: 'default', 'destructive', 'outline', 'secondary', 'ghost', 'link'
  *   - `size`: 'default', 'sm', 'lg', 'icon'
  *   - `asChild`: Boolean. If true, renders children without button styling
  *   - Standard TouchableOpacityProps are also accepted
- * 
+ *
  * Usage:
  *   <Button onPress={() => console.log('pressed')}>Click Me</Button>
  *   <Button variant="destructive" size="lg">Delete</Button>
@@ -39,28 +39,31 @@ export interface ButtonProps extends Omit<TouchableOpacityProps, 'style'> {
   asChild?: boolean;
   children: React.ReactNode;
   style?: StyleProp<ViewStyle>;
-  textStyle?: StyleProp<TextStyle>; 
+  textStyle?: StyleProp<TextStyle>;
   /** Style for the outer (animated) wrapper, e.g. `{ flex: 1 }` to share a row. */
   containerStyle?: StyleProp<ViewStyle>;
 }
 
 export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>, ButtonProps>(
-  ({ 
-    variant = 'default', 
-    size = 'default', 
-    asChild = false, 
-    children, 
-    style, 
-    textStyle,
-    containerStyle,
-    disabled,
-    onPressIn,
-    onPressOut,
-    ...props 
-  }, ref) => {
+  (
+    {
+      variant = 'default',
+      size = 'default',
+      asChild = false,
+      children,
+      style,
+      textStyle,
+      containerStyle,
+      disabled,
+      onPressIn,
+      onPressOut,
+      ...props
+    },
+    ref,
+  ) => {
     const colorScheme = useColorScheme();
     const colors = Colors[colorScheme ?? 'light'];
-    
+
     // Animation for scale effect
     const scaleAnim = React.useRef(new Animated.Value(1)).current;
 
@@ -95,7 +98,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               color: colors.primaryForeground,
-            }
+            },
           };
         case 'destructive':
           return {
@@ -105,7 +108,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               color: colors.destructiveForeground,
-            }
+            },
           };
         case 'outline':
           return {
@@ -116,7 +119,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               color: colors.foreground,
-            }
+            },
           };
         case 'secondary':
           return {
@@ -126,7 +129,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               color: colors.secondaryForeground,
-            }
+            },
           };
         case 'ghost':
           return {
@@ -136,7 +139,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               color: colors.foreground,
-            }
+            },
           };
         case 'link':
           return {
@@ -150,7 +153,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             text: {
               color: colors.primary,
               textDecorationLine: 'underline',
-            }
+            },
           };
         default:
           return {
@@ -160,7 +163,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               color: colors.primaryForeground,
-            }
+            },
           };
       }
     };
@@ -177,7 +180,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               fontSize: 14,
-            }
+            },
           };
         case 'lg':
           return {
@@ -188,7 +191,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               fontSize: 16,
-            }
+            },
           };
         case 'icon':
           return {
@@ -200,7 +203,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               fontSize: 14,
-            }
+            },
           };
         default: // 'default'
           return {
@@ -212,7 +215,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             },
             text: {
               fontSize: 14,
-            }
+            },
           };
       }
     };
@@ -229,14 +232,8 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
     const renderContent = () => {
       if (typeof children === 'string') {
         return (
-          <Text 
-            style={[
-              styles.baseText,
-              sizeStyles.text,
-              variantStyles.text,
-              disabled && styles.disabledText,
-              textStyle
-            ]}
+          <Text
+            style={[styles.baseText, sizeStyles.text, variantStyles.text, disabled && styles.disabledText, textStyle]}
           >
             {children}
           </Text>
@@ -254,7 +251,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
             sizeStyles.container,
             variantStyles.container,
             disabled && styles.disabledContainer,
-            style
+            style,
           ]}
           disabled={disabled}
           onPressIn={handlePressIn}
@@ -267,7 +264,7 @@ export const Button = React.forwardRef<React.ElementRef<typeof TouchableOpacity>
         </TouchableOpacity>
       </Animated.View>
     );
-  }
+  },
 );
 
 Button.displayName = 'Button';

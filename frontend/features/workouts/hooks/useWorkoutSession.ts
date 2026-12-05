@@ -77,13 +77,16 @@ export function useWorkoutSession() {
    * session entry's id, reusing the entry if the exercise is already in this
    * workout.
    */
-  const startExercise = useCallback((exercise: Exercise): string => {
-    const existing = exercises.find((ex) => ex.exercise.id === exercise.id);
-    if (existing) return existing.id;
-    const id = `${Date.now()}_${Math.random()}`;
-    setExercises((prev) => [...prev, { id, exercise, sets: [], notes: '' }]);
-    return id;
-  }, [exercises]);
+  const startExercise = useCallback(
+    (exercise: Exercise): string => {
+      const existing = exercises.find((ex) => ex.exercise.id === exercise.id);
+      if (existing) return existing.id;
+      const id = `${Date.now()}_${Math.random()}`;
+      setExercises((prev) => [...prev, { id, exercise, sets: [], notes: '' }]);
+      return id;
+    },
+    [exercises],
+  );
 
   /** Records a finished set. */
   const logSet = useCallback((entryId: string, weight: number, reps: number) => {
