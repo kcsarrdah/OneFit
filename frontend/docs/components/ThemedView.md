@@ -21,7 +21,7 @@ Expo template `View` with the theme background colour.
 
 [WorkoutsTab](../features/workouts/screens/WorkoutsTab.md),
 [NutritionScreen](../features/nutrition/screens/NutritionScreen.md),
-[Collapsible](Collapsible.md), [ParallaxScrollView](ParallaxScrollView.md),
+
 the Habits, Home and Explore tabs, `+not-found`.
 
 ## Tests

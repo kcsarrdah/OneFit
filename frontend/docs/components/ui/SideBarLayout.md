@@ -2,18 +2,18 @@
 
 ## Purpose
 
-Wraps the tab navigator so the [VerticalTabBar](VerticalTabBar.md) sidebar
-floats over every tab.
+The tabs' frame: the "OneFit" header, then the screen with the section rail
+floating over it.
 
 ## Public API
 
-`SidebarLayout({ children: ReactNode, sidebarWidth?: number = 280 })`.
+`SidebarLayout({ children })`.
 
 ## How it works
 
-A full-size row with the iron background: `VerticalTabBar` (absolutely
-positioned, so it takes no width) and a `flex: 1` content view holding
-`children`.
+A column on the iron ground: [AppHeader](AppHeader.md) (left out in focus
+mode), then a row with [VerticalTabBar](VerticalTabBar.md) (absolutely
+positioned, so it takes no width) and a `flex: 1` view holding `children`.
 
 ## Depends on
 
@@ -30,7 +30,4 @@ none.
 
 ## Gotchas / TODO
 
-- The file is `SideBarLayout.tsx` but the export is `SidebarLayout`.
-- `sidebarWidth` is accepted and ignored; the rail floats over content, which
-  is not inset for it.
-- Lint: unused `Platform` import.
+The file is `SideBarLayout.tsx` but the export is `SidebarLayout`.

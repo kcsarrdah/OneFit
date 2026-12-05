@@ -29,7 +29,7 @@ arms the timer).
 [PickNext](../features/workouts/components/PickNext.md),
 [RoutinesScreen](../features/workouts/screens/RoutinesScreen.md),
 [HistoryScreen](../features/workouts/screens/HistoryScreen.md),
-[ParallaxScrollView](../components/ParallaxScrollView.md).
+[HomeScreen](../features/home/screens/HomeScreen.md).
 
 ## Tests
 

@@ -62,4 +62,16 @@ describe('useHydration', () => {
     expect(history.find((h: { date: string }) => h.date === '2026-11-12')?.intake).toBe(500);
     expect(history.find((h: { date: string }) => h.date === '2026-11-13')?.intake).toBe(250);
   });
+
+  it('keeps every copy in step: logging on Home updates the Water tab', async () => {
+    const home = renderHook(() => useHydration());
+    const tab = renderHook(() => useHydration());
+    await settle();
+
+    act(() => home.result.current.logWater());
+    await settle();
+
+    expect(home.result.current.intake).toBe(250);
+    expect(tab.result.current.intake).toBe(250);
+  });
 });

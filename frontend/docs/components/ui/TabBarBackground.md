@@ -21,7 +21,7 @@ The iOS build is [TabBarBackground.ios](TabBarBackground.ios.md).
 
 ## Used by
 
-Only `useBottomTabOverflow`, by [ParallaxScrollView](../ParallaxScrollView.md).
+Nothing since the starter ParallaxScrollView was removed: unused, a candidate for deletion.
 The background component itself is not rendered (the custom
 [ScrollableTabBar](ScrollableTabBar.md) draws its own glass).
 

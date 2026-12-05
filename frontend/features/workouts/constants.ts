@@ -136,3 +136,9 @@ export const WORKOUT_ROUTINES: WorkoutRoutine[] = [
     category: 'Strength'
   }
 ];
+
+/** AsyncStorage keys for workouts. Home reads the same keys to show today's workout. */
+export const WORKOUT_STORAGE_KEYS = {
+  history: 'workout_history',
+  currentSession: 'workout_current_session',
+} as const;
