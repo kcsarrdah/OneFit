@@ -26,7 +26,7 @@ Unexported: `withWorkoutDetails(db)`, the preload chain shared by `GetWorkoutWit
 - Ownership: every method filters by `user_id` (nested rows: see [workout_exercise_service.go](workout_exercise_service.md)). Not found → `gorm.ErrRecordNotFound`.
 - `GetUserWorkouts`: optional `started_at >= "<start> 00:00:00"` / `<= "<end> 23:59:59"` (string comparison against SQLite's stored text), `Count` for `total`, then preload `Template`, `Exercises.Exercise`, `Exercises.Sets` with `started_at DESC`, limit/offset. (Verified: limit and total behave correctly together.)
 - `GetWorkoutWithDetails` / `GetActiveWorkout` (`withWorkoutDetails`): preload exercises by `order_index`, sets by `set_number`. Active = `ended_at IS NULL`, first by primary key.
-- `StartWorkout`: template must be own or public; creates the session (`StartedAt = now`), copies template exercises (notes `"Target: N sets of R"`); if copying fails it deletes the session and returns `failed to copy template exercises: …` (wrapping the cause). Returns full details.
+- `StartWorkout`: template must be own or public; in one transaction, creates the session (`StartedAt = now`) and copies the template's exercises (notes `"Target: N sets of R"`); if copying fails nothing is kept and it returns `failed to copy template exercises: …` (wrapping the cause). Returns full details.
 - `UpdateWorkout`: non-blank name, notes; `endedAt` sets end + `DurationMinutes` (truncated minutes); else `isActive == false` ends now if not ended.
 - Errors ([errors.go](errors.md)): a blank name wraps `ErrInvalidInput`; a template that is missing or not the caller's (and not public) wraps `ErrNotFound`. Missing rows are `gorm.ErrRecordNotFound`.
 - `DeleteWorkout`: in one transaction, soft-delete the children first (sets, then session exercises), then the workout. Soft deletes never trigger `ON DELETE CASCADE`, so the service does it.
@@ -42,7 +42,7 @@ Unexported: `withWorkoutDetails(db)`, the preload chain shared by `GetWorkoutWit
 
 ## Tests
 
-[workout_service_test.go](workout_service_test.md): delete cascades and stats after deletes.
+[workout_service_test.go](workout_service_test.md): delete cascades, stats after deletes, and rollback when starting from a template fails.
 
 ## Gotchas / TODO
 
@@ -50,4 +50,4 @@ Unexported: `withWorkoutDetails(db)`, the preload chain shared by `GetWorkoutWit
 - `total_sets` also counts sets from unfinished workouts, while `total_workouts`/`total_minutes` only count finished ones.
 - `StartWorkout` does not block a second active workout; `GetActiveWorkout` then returns the oldest.
 - `UpdateWorkout` accepts an `ended_at` before `started_at` (negative duration) and lets a finished workout be re-ended.
-- Multi-step writes (start from template) use a manual delete instead of a transaction; the `total_minutes` scan ignores errors.
+- The `total_minutes` scan ignores errors.
