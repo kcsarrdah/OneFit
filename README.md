@@ -21,6 +21,8 @@ and the design system in [DESIGN.md](DESIGN.md).
 - `web/` — React + TypeScript web app (Muscle Explorer). See [web/README.md](web/README.md) and [web/docs](web/docs/README.md)
 - `e2e/` — Playwright end-to-end tests for the app and the web. Per-file docs and coverage: [e2e/docs](e2e/docs/README.md)
 
+Installing on your iPhone and hosting: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 Each `docs/` folder mirrors its source tree with one Markdown file per source and test file,
 updated in the same PR as the code.
 

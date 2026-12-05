@@ -121,11 +121,18 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [babel.config.md](babel.config.md): Expo preset and the Reanimated plugin.
 - [eslint.config.md](eslint.config.md): Expo flat lint config.
 - [jest.config.md](jest.config.md): Jest preset, alias, transforms.
+- [package.json.md](package.json.md): dependencies and scripts (`export:web`, `serve:web`).
 - [tsconfig.json.md](tsconfig.json.md): strict TS, `@/` alias.
+- [vercel.json.md](vercel.json.md): Vercel build and cache headers for the PWA.
+
+### `public/`
+
+- [manifest.json.md](public/manifest.json.md): web app manifest and Home Screen icons (PWA).
 
 ### `app/`
 
 - [_layout.md](app/_layout.md): providers, fonts, navigation theme, header hidden in focus mode.
+- [+html.md](app/+html.md): web export root HTML; PWA meta tags, manifest, touch icon.
 - [+not-found.md](app/+not-found.md): unknown-route screen.
 - [(tabs)/_layout.md](app/(tabs)/_layout.md): the seven tabs, glass tab bar, sidebar layout.
 - [(tabs)/index.md](app/(tabs)/index.md): Home, Expo template placeholder.
