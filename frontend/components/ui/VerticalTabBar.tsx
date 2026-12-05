@@ -1,5 +1,5 @@
 import React from 'react';
-import { useRouter } from 'expo-router';
+import { Href, useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { SectionRail } from './SectionRail';
 import { useNavigation, SidebarOption } from '@/contexts/NavigationContext';
@@ -36,7 +36,7 @@ export function VerticalTabBar() {
     if (process.env.EXPO_OS === 'ios') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setCurrentSidebarOption(option.id);
     // Global options (Analytics, Settings) are routes of their own.
-    if (isGlobal(option)) router.push(option.route as any);
+    if (isGlobal(option)) router.push(option.route as Href);
   };
 
   return (

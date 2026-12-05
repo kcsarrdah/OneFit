@@ -20,11 +20,11 @@ stubbed `setInterval`). Tests live in `__tests__/`, mirroring the source tree.
 
 ## Last run
 
-2026-12-04, on branch `chore/app-lint-format-gate`:
+2026-12-04, on branch `chore/app-cleanup` (stacked on `chore/app-lint-format-gate`):
 
 | Check | Result |
 |---|---|
-| `npx jest` | **12 suites, 98 tests, all passed**. The two `useFastCompletion` error tests print expected `console.error` output; watchman may print a recrawl warning. |
+| `npx jest` | **13 suites, 105 tests, all passed**. The two `useFastCompletion` error tests print expected `console.error` output; watchman may print a recrawl warning. |
 | `npx tsc --noEmit` | no errors |
 | `npm run lint` | **0 errors, 0 warnings** (`--max-warnings 0`) |
 | `npm run format:check` | all files formatted, except the `TODO(format)` block in [.prettierignore](../.prettierignore.md) |
@@ -33,7 +33,8 @@ stubbed `setInterval`). Tests live in `__tests__/`, mirroring the source tree.
 
 | Suite | Tests | Covers | Notably not covered |
 |---|---|---|---|
-| [setLogging.test](../__tests__/features/workouts/lib/setLogging.test.md) | 12 | Last performance, "what's next" order, starting numbers, steps and nudges, relative days, completed-only | `null` muscle group order, future dates |
+| [setLogging.test](../__tests__/features/workouts/lib/setLogging.test.md) | 17 | Last performance, "what's next" order, starting numbers, steps and nudges, relative days, completed-only, weight caption, sets line | `null` muscle group order, future dates |
+| [rest.test](../__tests__/features/workouts/lib/rest.test.md) | 3 | Rest seconds left, `m:ss` clock | The ticking `RestScreen` |
 | [routines.test](../__tests__/features/workouts/lib/routines.test.md) | 11 | Create, duplicate, list, filter, summary line, exercise search | `useCustomRoutines` storage |
 | [history.test](../__tests__/features/workouts/lib/history.test.md) | 8 | Totals, saved workout, sort, overall stats, compact numbers, summary line, relative day | Mixed units, `useWorkoutHistory` |
 | [session.test](../__tests__/features/workouts/lib/session.test.md) | 4 | Routine entries, log, undo, count | `useWorkoutSession` (storage, `startTime`) |

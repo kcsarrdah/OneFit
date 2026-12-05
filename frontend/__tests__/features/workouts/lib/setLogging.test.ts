@@ -6,7 +6,9 @@ import {
   nextOptions,
   nudge,
   relativeDay,
+  setsLine,
   startingSet,
+  weightCaption,
   weightStep,
 } from '@/features/workouts/lib/setLogging';
 import { EXERCISES } from '@/features/workouts/constants';
@@ -123,5 +125,30 @@ describe('completedOnly', () => {
     ]);
     expect(result).toHaveLength(1);
     expect(result[0].sets).toHaveLength(1);
+  });
+});
+
+describe('weightCaption', () => {
+  it('says "each" for dumbbells only', () => {
+    expect(weightCaption('Barbell', 'kg')).toBe('KG');
+    expect(weightCaption('Dumbbells', 'lbs')).toBe('LBS EACH');
+  });
+});
+
+describe('setsLine', () => {
+  const now = new Date(2026, 10, 16, 12);
+
+  it("shows today's sets first", () => {
+    const last = { sets: [set(60, 8)], date: new Date(2026, 10, 15).toISOString() };
+    expect(setsLine([set(80, 8), set(80, 6)], last, now)).toBe('Today: 80 × 8, 80 × 6');
+  });
+
+  it("falls back to last time's sets, capitalised", () => {
+    const last = { sets: [set(60, 8), set(62.5, 6)], date: new Date(2026, 10, 15).toISOString() };
+    expect(setsLine([], last, now)).toBe('Yesterday: 60 × 8, 62.5 × 6');
+  });
+
+  it('says so when there is no history', () => {
+    expect(setsLine([], null, now)).toBe('First time logging this one');
   });
 });
