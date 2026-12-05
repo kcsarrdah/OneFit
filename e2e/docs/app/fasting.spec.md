@@ -42,3 +42,7 @@ It is the test.
 ## Gotchas / TODO
 
 When the app gets a real API base URL for production, keep the route glob host-agnostic.
+
+Tabs stay in the page on web, so text from other tabs is in the DOM too:
+match exactly (`getByText('Started', { exact: true })`), since Home shows
+"Not started".

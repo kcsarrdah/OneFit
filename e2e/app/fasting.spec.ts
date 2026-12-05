@@ -15,7 +15,7 @@ test.describe('Fasting', () => {
 
     await page.getByRole('button', { name: 'Start fast' }).click();
     await expect(page.getByRole('button', { name: 'End fast' })).toBeVisible();
-    await expect(page.getByText('Started')).toBeVisible();
+    await expect(page.getByText('Started', { exact: true })).toBeVisible();
 
     // Ending early asks first; Cancel keeps the fast going.
     await page.getByRole('button', { name: 'End fast' }).click();
