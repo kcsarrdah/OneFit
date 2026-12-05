@@ -1,11 +1,8 @@
 package controllers
 
 import (
-	"fmt"
 	"net/http"
-	"strconv"
 
-	"onefit/backend/models"
 	"onefit/backend/services"
 
 	"github.com/gin-gonic/gin"
@@ -13,37 +10,19 @@ import (
 )
 
 type ExerciseController struct {
-	db              *gorm.DB
 	exerciseService *services.ExerciseService
 }
 
 func NewExerciseController(db *gorm.DB) *ExerciseController {
 	return &ExerciseController{
-		db:              db,
 		exerciseService: services.NewExerciseService(db),
 	}
 }
 
-// getUserFromContext safely extracts user from gin context
-func (ec *ExerciseController) getUserFromContext(c *gin.Context) (*models.User, error) {
-	user, exists := c.Get("user")
-	if !exists {
-		return nil, fmt.Errorf("user not found in context")
-	}
-
-	userModel, ok := user.(*models.User)
-	if !ok {
-		return nil, fmt.Errorf("invalid user type in context")
-	}
-
-	return userModel, nil
-}
-
 // GetExercises returns list of exercises with optional filters
 func (ec *ExerciseController) GetExercises(c *gin.Context) {
-	userModel, err := ec.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
@@ -67,13 +46,12 @@ func (ec *ExerciseController) GetExercises(c *gin.Context) {
 
 // GetExercise returns a single exercise by ID
 func (ec *ExerciseController) GetExercise(c *gin.Context) {
-	exerciseID, err := strconv.ParseUint(c.Param("id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid exercise ID"})
+	exerciseID, ok := uintParam(c, "id", "Invalid exercise ID")
+	if !ok {
 		return
 	}
 
-	exercise, err := ec.exerciseService.GetExerciseByID(uint(exerciseID))
+	exercise, err := ec.exerciseService.GetExerciseByID(exerciseID)
 	if err != nil {
 		respondError(c, err, "Exercise not found", "Failed to fetch exercise")
 		return
@@ -84,9 +62,8 @@ func (ec *ExerciseController) GetExercise(c *gin.Context) {
 
 // CreateExercise creates a new custom exercise
 func (ec *ExerciseController) CreateExercise(c *gin.Context) {
-	userModel, err := ec.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
@@ -117,15 +94,13 @@ func (ec *ExerciseController) CreateExercise(c *gin.Context) {
 
 // UpdateExercise updates an existing custom exercise
 func (ec *ExerciseController) UpdateExercise(c *gin.Context) {
-	userModel, err := ec.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
-	exerciseID, err := strconv.ParseUint(c.Param("id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid exercise ID"})
+	exerciseID, ok := uintParam(c, "id", "Invalid exercise ID")
+	if !ok {
 		return
 	}
 
@@ -142,7 +117,7 @@ func (ec *ExerciseController) UpdateExercise(c *gin.Context) {
 		return
 	}
 
-	exercise, err := ec.exerciseService.UpdateCustomExercise(userModel.ID, uint(exerciseID), input.Name, input.MuscleGroups, input.Equipment, input.Instructions)
+	exercise, err := ec.exerciseService.UpdateCustomExercise(userModel.ID, exerciseID, input.Name, input.MuscleGroups, input.Equipment, input.Instructions)
 	if err != nil {
 		respondError(c, err, "Exercise not found or not owned by user", "Failed to update exercise")
 		return
@@ -156,19 +131,17 @@ func (ec *ExerciseController) UpdateExercise(c *gin.Context) {
 
 // DeleteExercise deletes a custom exercise
 func (ec *ExerciseController) DeleteExercise(c *gin.Context) {
-	userModel, err := ec.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
-	exerciseID, err := strconv.ParseUint(c.Param("id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid exercise ID"})
+	exerciseID, ok := uintParam(c, "id", "Invalid exercise ID")
+	if !ok {
 		return
 	}
 
-	err = ec.exerciseService.DeleteCustomExercise(userModel.ID, uint(exerciseID))
+	err := ec.exerciseService.DeleteCustomExercise(userModel.ID, exerciseID)
 	if err != nil {
 		respondError(c, err, "Exercise not found or not owned by user", "Failed to delete exercise")
 		return

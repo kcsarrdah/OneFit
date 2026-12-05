@@ -28,4 +28,4 @@ Last run: see [tests/README.md](../tests/README.md).
 
 ## Gotchas / TODO
 
-Not covered: listing with public templates, updates, `DuplicateTemplate`, exercise reordering. Conflict errors are covered through the HTTP layer in [controllers/errors_test.go](../controllers/errors_test.md).
+Not covered: listing with public templates, updates, exercise reordering. Conflict errors are covered through the HTTP layer in [controllers/errors_test.go](../controllers/errors_test.md).

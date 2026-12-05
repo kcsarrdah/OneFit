@@ -1,10 +1,8 @@
 package controllers
 
 import (
-	"fmt"
 	"net/http"
 
-	"onefit/backend/models"
 	"onefit/backend/services"
 
 	"github.com/gin-gonic/gin"
@@ -12,30 +10,13 @@ import (
 )
 
 type UserController struct {
-	db          *gorm.DB
 	userService *services.UserService
 }
 
 func NewUserController(db *gorm.DB) *UserController {
 	return &UserController{
-		db:          db,
 		userService: services.NewUserService(db),
 	}
-}
-
-// getUserFromContext safely extracts user from gin context
-func (uc *UserController) getUserFromContext(c *gin.Context) (*models.User, error) {
-	user, exists := c.Get("user")
-	if !exists {
-		return nil, fmt.Errorf("user not found in context")
-	}
-
-	userModel, ok := user.(*models.User)
-	if !ok {
-		return nil, fmt.Errorf("invalid user type in context")
-	}
-
-	return userModel, nil
 }
 
 // TestFirebase tests Firebase connection (public endpoint)
@@ -49,9 +30,8 @@ func (uc *UserController) TestFirebase(c *gin.Context) {
 
 // GetProfile returns current user profile (protected endpoint)
 func (uc *UserController) GetProfile(c *gin.Context) {
-	userModel, err := uc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
@@ -60,9 +40,8 @@ func (uc *UserController) GetProfile(c *gin.Context) {
 
 // UpdateProfile updates user profile information (protected endpoint)
 func (uc *UserController) UpdateProfile(c *gin.Context) {
-	userModel, err := uc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
@@ -102,9 +81,8 @@ func (uc *UserController) UpdateProfile(c *gin.Context) {
 
 // UpdateSettings updates user settings (protected endpoint)
 func (uc *UserController) UpdateSettings(c *gin.Context) {
-	userModel, err := uc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
