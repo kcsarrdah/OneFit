@@ -29,7 +29,7 @@ golangci-lint fmt   # apply gofmt/goimports
 
 CI runs the same three checks in the Backend job (`.github/workflows/ci.yml`). Install golangci-lint v2 with `brew install golangci-lint`.
 
-Only the anatomy service has tests today. See [docs/tests/README.md](docs/tests/README.md) for coverage and the last result.
+Tests cover the anatomy, exercise, template and workout services, the controller error mapping, migrations and the dev test user. See [docs/tests/README.md](docs/tests/README.md) for coverage and the last result.
 
 ## Configuration
 

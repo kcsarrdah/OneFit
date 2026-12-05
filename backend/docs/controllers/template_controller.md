@@ -7,7 +7,7 @@ HTTP handlers for workout templates and the exercises inside them.
 ## Public API
 
 ```go
-type TemplateController struct { /* db, templateService */ }
+type TemplateController struct { /* templateService */ }
 func NewTemplateController(db *gorm.DB) *TemplateController
 func (tc *TemplateController) GetTemplates(c *gin.Context)
 func (tc *TemplateController) GetTemplate(c *gin.Context)
@@ -53,4 +53,3 @@ Parse ids, read the user from context, call `TemplateService`, and maps errors t
 ## Gotchas / TODO
 
 - `:exercise_id` means Exercise ID here but SessionExercise ID in the workout routes; easy to mix up in clients.
-- `DuplicateTemplate` and `GetTemplateCategories` exist in the service but have no endpoint.

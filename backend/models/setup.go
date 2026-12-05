@@ -5,11 +5,12 @@ import (
 	"gorm.io/gorm"
 )
 
+// SetupDB opens onefit.db in the working directory and migrates it. It panics
+// if either step fails.
 func SetupDB() *gorm.DB {
-	// Use SQLite for development
 	db, err := gorm.Open(sqlite.Open("onefit.db"), &gorm.Config{})
 	if err != nil {
-		panic("Failed to connect database")
+		panic("Failed to connect database: " + err.Error())
 	}
 
 	if err := Migrate(db); err != nil {

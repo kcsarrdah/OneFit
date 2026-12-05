@@ -20,7 +20,7 @@ Helpers (also used by [template_service_test.go](template_service_test.md)): `li
 
 ## Depends on
 
-[workout_service.go](workout_service.md), [exercise_service.go](exercise_service.md), [testutil/db.go](../testutil/db.md).
+[workout_service.go](workout_service.md), [workout_exercise_service.go](workout_exercise_service.md), [exercise_service.go](exercise_service.md), [testutil/db.go](../testutil/db.md).
 
 ## Used by
 

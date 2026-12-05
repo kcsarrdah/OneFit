@@ -15,8 +15,6 @@ func (es *ExerciseService) GetExerciseByID(exerciseID uint) (*models.Exercise, e
 func (es *ExerciseService) CreateCustomExercise(userID uint, name, muscleGroups, equipment, instructions string) (*models.Exercise, error)
 func (es *ExerciseService) UpdateCustomExercise(userID, exerciseID uint, name, muscleGroups, equipment, instructions *string) (*models.Exercise, error)
 func (es *ExerciseService) DeleteCustomExercise(userID, exerciseID uint) error
-func (es *ExerciseService) GetMuscleGroups() ([]string, error)   // unused
-func (es *ExerciseService) GetEquipmentTypes() ([]string, error) // unused
 func (es *ExerciseService) SeedDefaultExercises() error          // unused
 ```
 
@@ -29,7 +27,6 @@ func (es *ExerciseService) SeedDefaultExercises() error          // unused
 - `DeleteCustomExercise`: same ownership lookup; refuses (`cannot delete exercise: it is being used ...`) if any `template_exercises` or `session_exercises` row references it; then soft-deletes.
 - Errors ([errors.go](errors.md)): a blank name wraps `ErrInvalidInput`; a duplicate name and deleting an exercise still in use wrap `ErrConflict`. Missing rows are `gorm.ErrRecordNotFound`.
 - `SeedDefaultExercises`: if the table is empty, inserts 5 built-ins (Push-ups, Squats, Pull-ups, Plank, Deadlift).
-- `GetMuscleGroups` / `GetEquipmentTypes`: `DISTINCT` raw column values (comma-joined strings, not split).
 
 ## Depends on
 

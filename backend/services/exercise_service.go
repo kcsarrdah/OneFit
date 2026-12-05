@@ -171,31 +171,6 @@ func (es *ExerciseService) DeleteCustomExercise(userID, exerciseID uint) error {
 	return es.db.Delete(&exercise).Error
 }
 
-// GetMuscleGroups returns list of unique muscle groups
-func (es *ExerciseService) GetMuscleGroups() ([]string, error) {
-	var muscleGroups []string
-
-	// This is a simplified version - in a real app you might want to parse JSON muscle groups
-	err := es.db.Model(&models.Exercise{}).
-		Distinct("muscle_groups").
-		Where("muscle_groups != '' AND muscle_groups IS NOT NULL").
-		Pluck("muscle_groups", &muscleGroups).Error
-
-	return muscleGroups, err
-}
-
-// GetEquipmentTypes returns list of unique equipment types
-func (es *ExerciseService) GetEquipmentTypes() ([]string, error) {
-	var equipmentTypes []string
-
-	err := es.db.Model(&models.Exercise{}).
-		Distinct("equipment").
-		Where("equipment != '' AND equipment IS NOT NULL").
-		Pluck("equipment", &equipmentTypes).Error
-
-	return equipmentTypes, err
-}
-
 // SeedDefaultExercises creates default exercises if none exist
 func (es *ExerciseService) SeedDefaultExercises() error {
 	// Check if any exercises exist
