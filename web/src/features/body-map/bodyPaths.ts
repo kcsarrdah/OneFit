@@ -1,4 +1,4 @@
-import type { BodyView } from '../../api/anatomy'
+import type { BodyView } from '../../api/anatomy';
 
 /**
  * Hand-drawn SVG geometry for the body map, in a 200 × 440 viewBox.
@@ -8,20 +8,20 @@ import type { BodyView } from '../../api/anatomy'
  * served by GET /api/anatomy/muscles.
  */
 
-export const VIEWBOX = { width: 200, height: 440 } as const
+export const VIEWBOX = { width: 200, height: 440 } as const;
 
 export interface MuscleShape {
-  id: string
-  paths: string[]
+  id: string;
+  paths: string[];
 }
 
 export interface BodyFigure {
-  silhouette: string
+  silhouette: string;
   /** Head drawn separately so the front view can show a face outline. */
-  head: string
-  muscles: MuscleShape[]
+  head: string;
+  muscles: MuscleShape[];
   /** Non-interactive anatomical detail lines (separations, striations). */
-  details: string[]
+  details: string[];
 }
 
 const SILHOUETTE =
@@ -32,9 +32,9 @@ const SILHOUETTE =
   'C68 175 64 188 64 200 C63 225 65 255 68 280 C70 295 72 305 72 315 ' +
   'C72 335 74 360 77 385 C78 398 78 408 78 415 C76 420 70 425 72 429 ' +
   'L96 429 C97 420 95 412 95 405 C96 385 97 360 96 335 C96 318 95 305 96 295 ' +
-  'C97 270 98 245 99 225 L100 216 Z'
+  'C97 270 98 245 99 225 L100 216 Z';
 
-const HEAD = 'M100 10 C88 10 83 20 83 31 C83 41 88 50 94 53 L100 54 Z'
+const HEAD = 'M100 10 C88 10 83 20 83 31 C83 41 88 50 94 53 L100 54 Z';
 
 const FRONT: BodyFigure = {
   silhouette: SILHOUETTE,
@@ -50,9 +50,7 @@ const FRONT: BodyFigure = {
     },
     {
       id: 'chest',
-      paths: [
-        'M72 71 C67 77 63 86 62 96 C65 104 72 108 82 108 C90 108 96 106 99 104 L99 70 C90 69 80 69 72 71 Z',
-      ],
+      paths: ['M72 71 C67 77 63 86 62 96 C65 104 72 108 82 108 C90 108 96 106 99 104 L99 70 C90 69 80 69 72 71 Z'],
     },
     {
       id: 'biceps',
@@ -100,7 +98,7 @@ const FRONT: BodyFigure = {
     // knee cap
     'M80 304 C80 297 92 297 92 304 C92 311 80 311 80 304 Z',
   ],
-}
+};
 
 const BACK: BodyFigure = {
   silhouette: SILHOUETTE,
@@ -108,15 +106,11 @@ const BACK: BodyFigure = {
   muscles: [
     {
       id: 'traps',
-      paths: [
-        'M99 50 C96 56 92 60 86 63 C78 66 70 67 64 69 C72 74 82 80 89 92 C94 100 97 110 99 126 Z',
-      ],
+      paths: ['M99 50 C96 56 92 60 86 63 C78 66 70 67 64 69 C72 74 82 80 89 92 C94 100 97 110 99 126 Z'],
     },
     {
       id: 'delts',
-      paths: [
-        'M62 68 C52 70 46 78 45 90 C46 98 47 104 49 108 C53 100 58 90 63 82 C65 77 67 72 64 69 Z',
-      ],
+      paths: ['M62 68 C52 70 46 78 45 90 C46 98 47 104 49 108 C53 100 58 90 63 82 C65 77 67 72 64 69 Z'],
     },
     { id: 'upper-back', paths: ['M70 76 C66 84 66 92 70 100 C78 104 86 102 91 96 C87 88 80 80 70 76 Z'] },
     {
@@ -165,11 +159,11 @@ const BACK: BodyFigure = {
     // achilles
     'M85 372 L86 410',
   ],
-}
+};
 
-export const FIGURES: Record<BodyView, BodyFigure> = { front: FRONT, back: BACK }
+export const FIGURES: Record<BodyView, BodyFigure> = { front: FRONT, back: BACK };
 
 /** Muscle ids that can be selected on a given view. */
 export function musclesOnView(view: BodyView): Set<string> {
-  return new Set(FIGURES[view].muscles.map((m) => m.id))
+  return new Set(FIGURES[view].muscles.map((m) => m.id));
 }

@@ -7,7 +7,8 @@ cd web
 npm test              # vitest run (all suites once)
 npm run test:watch    # watch mode
 npx vitest run src/features/body-3d/profile.test.ts   # one file
-npm run lint          # oxlint
+npm run lint          # oxlint, fails on any warning
+npm run format:check  # prettier
 npm run build         # tsc -b type-check + production build
 ```
 
@@ -25,6 +26,7 @@ Two suites read files outside `src/`: `backend/data/muscles.json` and
 |---|---|
 | `npm test` | **11 files, 79 tests, all passed** (≈2.6 s) |
 | `npm run lint` | no findings |
+| `npm run format:check` | all files formatted |
 | `npx tsc -b` | no errors |
 | `npm run build` | OK; `index` chunk 292 kB (92 kB gzip), lazy `BodyViewer` chunk 1,249 kB (340 kB gzip), CSS 38 kB |
 

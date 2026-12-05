@@ -64,7 +64,7 @@ each frame ([`BodyViewer`](src/features/body-3d/BodyViewer.md)).
 
 - [index.html.md](index.html.md): HTML entry, default `data-theme="iron"`, fonts.
 - [vite.config.md](vite.config.md): dev proxy `/api` → `:3000`, chunk size limit, Vitest config.
-- [oxlintrc.md](oxlintrc.md): lint rules; immutability rule off in `body-3d/`.
+- [oxlintrc.md](oxlintrc.md): lint rules; immutability rule off in `body-3d/`; warnings fail the lint.
 
 ### `src/`
 
@@ -158,6 +158,19 @@ Not documented separately: `package.json` (scripts are listed in
 [`../README.md`](../README.md)), `tsconfig*.json` (standard Vite setup; the app
 config excludes tests, `tsconfig.test.json` adds Node types for them), and
 `public/` assets.
+
+## Formatting and lint gate
+
+Prettier formats every file in `web/` with the repository-wide config at the
+repo root: [`.prettierrc`](../../.prettierrc) (print width 120, single quotes,
+trailing commas everywhere) and [`.prettierignore`](../../.prettierignore)
+(dependencies, build output, `docs/`, Markdown, lockfiles, `backend/`, the
+binary model). The app's frontend uses the same two files. Prettier only reads
+`.prettierignore` from the working directory, so the `format` and
+`format:check` scripts pass it explicitly with `--ignore-path`, together with
+`web/.gitignore`. Run `npm run format` before committing; CI's Web job runs
+`format:check` and `lint` (oxlint with `--max-warnings 0`) on every push and
+pull request.
 
 ## Keeping docs up to date
 

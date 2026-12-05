@@ -1,18 +1,18 @@
-import { useMemo, useState, type ReactNode } from 'react'
-import type { Difficulty, FlexibilityExercise, Muscle, StrengthExercise } from '../../api/anatomy'
-import { useMuscle } from '../../api/queries'
-import { Badge, Panel, SegmentedControl } from '../../components/ui'
+import { useMemo, useState, type ReactNode } from 'react';
+import type { Difficulty, FlexibilityExercise, Muscle, StrengthExercise } from '../../api/anatomy';
+import { useMuscle } from '../../api/queries';
+import { Badge, Panel, SegmentedControl } from '../../components/ui';
 
-type Tab = 'overview' | 'strength' | 'flexibility'
+type Tab = 'overview' | 'strength' | 'flexibility';
 
 const TABS: { value: Tab; label: string }[] = [
   { value: 'overview', label: 'Overview' },
   { value: 'strength', label: 'Strength' },
   { value: 'flexibility', label: 'Flexibility' },
-]
+];
 
 export function MuscleDetail({ muscleId }: { muscleId: string | null }) {
-  const { data: muscle, isPending, isError, error, refetch } = useMuscle(muscleId)
+  const { data: muscle, isPending, isError, error, refetch } = useMuscle(muscleId);
 
   if (muscleId === null) {
     return (
@@ -22,7 +22,7 @@ export function MuscleDetail({ muscleId }: { muscleId: string | null }) {
           <p className="mt-2 text-sm text-ink-300">Tap any muscle on the body or pick one from the roster.</p>
         </div>
       </Panel>
-    )
+    );
   }
 
   if (isError) {
@@ -38,7 +38,7 @@ export function MuscleDetail({ muscleId }: { muscleId: string | null }) {
           Try again
         </button>
       </Panel>
-    )
+    );
   }
 
   if (isPending) {
@@ -48,15 +48,15 @@ export function MuscleDetail({ muscleId }: { muscleId: string | null }) {
         <div className="h-4 w-1/3 animate-pulse rounded bg-ink-800" />
         <div className="h-20 animate-pulse rounded bg-ink-800" />
       </Panel>
-    )
+    );
   }
 
   // Keyed so tab and filter state reset when the selection changes.
-  return <MuscleDetailContent key={muscle.id} muscle={muscle} />
+  return <MuscleDetailContent key={muscle.id} muscle={muscle} />;
 }
 
 function MuscleDetailContent({ muscle }: { muscle: Muscle }) {
-  const [tab, setTab] = useState<Tab>('overview')
+  const [tab, setTab] = useState<Tab>('overview');
 
   return (
     <Panel className="panel-enter flex min-h-0 flex-col lg:h-full">
@@ -81,7 +81,7 @@ function MuscleDetailContent({ muscle }: { muscle: Muscle }) {
         {tab === 'flexibility' && <FlexibilityList exercises={muscle.flexibility} />}
       </div>
     </Panel>
-  )
+  );
 }
 
 function Overview({ muscle }: { muscle: Muscle }) {
@@ -113,7 +113,7 @@ function Overview({ muscle }: { muscle: Muscle }) {
         <Stat label="Stretches & mobility" value={muscle.flexibility.length} />
       </section>
     </div>
-  )
+  );
 }
 
 function Stat({ label, value }: { label: string; value: number }) {
@@ -122,13 +122,13 @@ function Stat({ label, value }: { label: string; value: number }) {
       <p className="font-display text-3xl font-bold text-accent">{value}</p>
       <p className="text-xs text-ink-400">{label}</p>
     </div>
-  )
+  );
 }
 
 function StrengthList({ exercises }: { exercises: StrengthExercise[] }) {
-  const [equipment, setEquipment] = useState<string>('all')
-  const options = useMemo(() => [...new Set(exercises.map((e) => e.equipment))].sort(), [exercises])
-  const shown = equipment === 'all' ? exercises : exercises.filter((e) => e.equipment === equipment)
+  const [equipment, setEquipment] = useState<string>('all');
+  const options = useMemo(() => [...new Set(exercises.map((e) => e.equipment))].sort(), [exercises]);
+  const shown = equipment === 'all' ? exercises : exercises.filter((e) => e.equipment === equipment);
 
   return (
     <div>
@@ -168,10 +168,10 @@ function StrengthList({ exercises }: { exercises: StrengthExercise[] }) {
         ))}
       </ul>
     </div>
-  )
+  );
 }
 
-const FLEX_TONE = { static: 'accent', dynamic: 'warm', mobility: 'neutral' } as const
+const FLEX_TONE = { static: 'accent', dynamic: 'warm', mobility: 'neutral' } as const;
 
 function FlexibilityList({ exercises }: { exercises: FlexibilityExercise[] }) {
   return (
@@ -188,7 +188,7 @@ function FlexibilityList({ exercises }: { exercises: FlexibilityExercise[] }) {
         </li>
       ))}
     </ul>
-  )
+  );
 }
 
 function ExerciseCard({
@@ -198,11 +198,11 @@ function ExerciseCard({
   cues,
   videoUrl,
 }: {
-  title: string
-  meta: ReactNode
-  dose: string
-  cues: string[]
-  videoUrl?: string
+  title: string;
+  meta: ReactNode;
+  dose: string;
+  cues: string[];
+  videoUrl?: string;
 }) {
   return (
     <article className="rounded-xl border border-ink-700 bg-ink-800/50 p-4 transition-colors hover:border-ink-600">
@@ -232,15 +232,18 @@ function ExerciseCard({
         </a>
       )}
     </article>
-  )
+  );
 }
 
-const DIFFICULTY_LEVEL: Record<Difficulty, number> = { beginner: 1, intermediate: 2, advanced: 3 }
+const DIFFICULTY_LEVEL: Record<Difficulty, number> = { beginner: 1, intermediate: 2, advanced: 3 };
 
 function DifficultyMeter({ level }: { level: Difficulty }) {
-  const n = DIFFICULTY_LEVEL[level]
+  const n = DIFFICULTY_LEVEL[level];
   return (
-    <span className="inline-flex items-center gap-1.5 text-[11px] text-ink-400 capitalize" title={`Difficulty: ${level}`}>
+    <span
+      className="inline-flex items-center gap-1.5 text-[11px] text-ink-400 capitalize"
+      title={`Difficulty: ${level}`}
+    >
       <span className="flex gap-0.5" aria-hidden>
         {[1, 2, 3].map((i) => (
           <span key={i} className={`h-2.5 w-1.5 rounded-sm ${i <= n ? 'bg-warm' : 'bg-ink-600'}`} />
@@ -248,7 +251,7 @@ function DifficultyMeter({ level }: { level: Difficulty }) {
       </span>
       {level}
     </span>
-  )
+  );
 }
 
 function PlayIcon() {
@@ -257,5 +260,5 @@ function PlayIcon() {
       <rect width="20" height="14" rx="4" fill="#ff3d3d" />
       <path d="M8 4l5 3-5 3z" fill="white" />
     </svg>
-  )
+  );
 }

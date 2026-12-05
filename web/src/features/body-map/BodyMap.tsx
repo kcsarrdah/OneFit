@@ -1,32 +1,31 @@
-import { useId, type KeyboardEvent } from 'react'
-import type { BodyView } from '../../api/anatomy'
-import { FIGURES, VIEWBOX } from './bodyPaths'
+import { useId, type KeyboardEvent } from 'react';
+import type { BodyView } from '../../api/anatomy';
+import { FIGURES, VIEWBOX } from './bodyPaths';
 
 interface BodyMapProps {
-  view: BodyView
-  selectedId: string | null
-  hoveredId: string | null
+  view: BodyView;
+  selectedId: string | null;
+  hoveredId: string | null;
   /** Display names keyed by muscle id, used for accessible labels. */
-  names: Record<string, string>
-  onSelect: (id: string) => void
-  onHover: (id: string | null) => void
+  names: Record<string, string>;
+  onSelect: (id: string) => void;
+  onHover: (id: string | null) => void;
 }
 
-const MIRROR = `matrix(-1 0 0 1 ${VIEWBOX.width} 0)`
+const MIRROR = `matrix(-1 0 0 1 ${VIEWBOX.width} 0)`;
 
 export function BodyMap({ view, selectedId, hoveredId, names, onSelect, onHover }: BodyMapProps) {
-  const figure = FIGURES[view]
-  const glowId = useId()
+  const figure = FIGURES[view];
+  const glowId = useId();
 
-  const muscleState = (id: string) =>
-    id === selectedId ? 'selected' : id === hoveredId ? 'hovered' : 'idle'
+  const muscleState = (id: string) => (id === selectedId ? 'selected' : id === hoveredId ? 'hovered' : 'idle');
 
   const onKeyDown = (id: string) => (e: KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      onSelect(id)
+      e.preventDefault();
+      onSelect(id);
     }
-  }
+  };
 
   // Draws one half of the figure. The mirrored half is decorative for
   // assistive tech, so only the primary half is focusable.
@@ -35,8 +34,8 @@ export function BodyMap({ view, selectedId, hoveredId, names, onSelect, onHover 
       <path d={figure.silhouette} className="fill-body-skin" />
       <path d={figure.head} className="fill-body-skin" />
       {figure.muscles.map((m) => {
-        const state = muscleState(m.id)
-        const label = names[m.id] ?? m.id
+        const state = muscleState(m.id);
+        const label = names[m.id] ?? m.id;
         return (
           <g
             key={m.id}
@@ -59,7 +58,7 @@ export function BodyMap({ view, selectedId, hoveredId, names, onSelect, onHover 
               <path key={d} d={d} />
             ))}
           </g>
-        )
+        );
       })}
       <g className="pointer-events-none fill-none stroke-body-detail" strokeWidth={0.6} strokeLinecap="round">
         {figure.details.map((d) => (
@@ -67,7 +66,7 @@ export function BodyMap({ view, selectedId, hoveredId, names, onSelect, onHover 
         ))}
       </g>
     </g>
-  )
+  );
 
   return (
     <svg
@@ -88,5 +87,5 @@ export function BodyMap({ view, selectedId, hoveredId, names, onSelect, onHover 
       {half(false)}
       {half(true)}
     </svg>
-  )
+  );
 }
