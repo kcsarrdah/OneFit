@@ -54,7 +54,13 @@ export function WaterCard() {
 }
 
 const styles = StyleSheet.create({
-  log: { height: 44, paddingHorizontal: 16, borderRadius: 22, borderColor: colors.input, backgroundColor: 'transparent' },
+  log: {
+    height: 44,
+    paddingHorizontal: 16,
+    borderRadius: 22,
+    borderColor: colors.input,
+    backgroundColor: 'transparent',
+  },
   logLabel: { fontFamily: Fonts.display, fontSize: 16, letterSpacing: 1, color: colors.foreground },
   track: { height: 8, borderRadius: 4, backgroundColor: colors.secondary, overflow: 'hidden' },
   // The water stays blue, as on the Water tab: it is the water, not UI.

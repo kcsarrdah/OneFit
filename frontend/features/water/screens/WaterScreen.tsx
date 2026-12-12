@@ -30,7 +30,12 @@ export function WaterScreen() {
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <View style={styles.content}>
         <ScreenTitle>Water</ScreenTitle>
-        <Text style={[styles.intake, { color: colors.foreground }]} accessibilityLabel={`${intake} millilitres today`} numberOfLines={1} adjustsFontSizeToFit>
+        <Text
+          style={[styles.intake, { color: colors.foreground }]}
+          accessibilityLabel={`${intake} millilitres today`}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+        >
           {intake.toLocaleString()}
           <Text style={[styles.unit, { color: colors.mutedForeground }]}> ML</Text>
         </Text>

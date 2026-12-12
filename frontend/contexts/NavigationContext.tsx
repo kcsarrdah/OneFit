@@ -52,7 +52,7 @@ const NAVIGATION_CONFIG: NavigationConfig[] = [
       { id: 'overview', label: 'Overview', icon: 'rectangle.grid.1x2.fill', route: '/home' },
       { id: 'goals', label: 'Goals', icon: 'target', route: '/home/goals' },
       { id: 'streaks', label: 'Streaks', icon: 'flame.fill', route: '/home/streaks' },
-    ]
+    ],
   },
   {
     mode: 'fasting',
@@ -64,7 +64,7 @@ const NAVIGATION_CONFIG: NavigationConfig[] = [
       { id: 'schedules', label: 'Schedules', icon: 'calendar', route: '/fasting/schedules' },
       { id: 'progress', label: 'Progress', icon: 'chart.line.uptrend.xyaxis', route: '/fasting/progress' },
       { id: 'tips', label: 'Tips', icon: 'lightbulb.fill', route: '/fasting/tips' },
-    ]
+    ],
   },
   {
     mode: 'water',
@@ -75,7 +75,7 @@ const NAVIGATION_CONFIG: NavigationConfig[] = [
       { id: 'tracker', label: 'Tracker', icon: 'plus.circle.fill', route: '/water' },
       { id: 'goals', label: 'Goals', icon: 'target', route: '/water/goals' },
       { id: 'reminders', label: 'Reminders', icon: 'bell.fill', route: '/water/reminders' },
-    ]
+    ],
   },
   {
     mode: 'workouts',
@@ -87,7 +87,7 @@ const NAVIGATION_CONFIG: NavigationConfig[] = [
       { id: 'routines', label: 'Routines', icon: 'list.bullet', route: '/workouts/routines' },
       { id: 'exercises', label: 'Exercises', icon: 'dumbbell.fill', route: '/workouts/exercises' },
       { id: 'workout-history', label: 'History', icon: 'clock.fill', route: '/workouts/history' },
-    ]
+    ],
   },
   {
     mode: 'habits',
@@ -98,7 +98,7 @@ const NAVIGATION_CONFIG: NavigationConfig[] = [
       { id: 'dashboard', label: 'Dashboard', icon: 'square.grid.2x2.fill', route: '/habits' },
       { id: 'new-habit', label: 'New Habit', icon: 'plus.circle.fill', route: '/habits/new' },
       { id: 'categories', label: 'Categories', icon: 'folder.fill', route: '/habits/categories' },
-    ]
+    ],
   },
   {
     mode: 'nutrition',
@@ -110,7 +110,7 @@ const NAVIGATION_CONFIG: NavigationConfig[] = [
       { id: 'search', label: 'Search Foods', icon: 'magnifyingglass', route: '/nutrition/search' },
       { id: 'recipes', label: 'Recipes', icon: 'list.bullet.rectangle', route: '/nutrition/recipes' },
       { id: 'macros', label: 'Macros', icon: 'chart.pie.fill', route: '/nutrition/macros' },
-    ]
+    ],
   },
 ];
 
@@ -124,11 +124,11 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     if (segments.length > 0) {
       const firstSegment = segments[0];
-      const modeFromRoute = NAVIGATION_CONFIG.find(config => 
-        config.mode === firstSegment || 
-        (firstSegment === '(tabs)' && segments[1] && config.mode === segments[1])
+      const modeFromRoute = NAVIGATION_CONFIG.find(
+        (config) =>
+          config.mode === firstSegment || (firstSegment === '(tabs)' && segments[1] && config.mode === segments[1]),
       );
-      
+
       if (modeFromRoute && modeFromRoute.mode !== currentMode) {
         setCurrentModeState(modeFromRoute.mode);
         setCurrentSidebarOption(null); // Reset sidebar selection when mode changes via route
@@ -142,13 +142,13 @@ export function NavigationProvider({ children }: { children: React.ReactNode }) 
   };
 
   const getCurrentConfig = () => {
-    return NAVIGATION_CONFIG.find(config => config.mode === currentMode);
+    return NAVIGATION_CONFIG.find((config) => config.mode === currentMode);
   };
 
   const getSidebarOptions = (): SidebarOption[] => {
     const config = getCurrentConfig();
     if (!config) return [];
-    
+
     return [
       ...config.modeSpecificOptions,
       { id: 'separator', label: '', icon: '', route: '' }, // Visual separator

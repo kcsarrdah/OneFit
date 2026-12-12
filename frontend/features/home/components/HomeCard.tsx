@@ -27,7 +27,16 @@ interface HomeCardProps {
 
 const colors = Colors.dark;
 
-export function HomeCard({ title, badge, status, detail, onPress, action, accessibilityLabel, children }: HomeCardProps) {
+export function HomeCard({
+  title,
+  badge,
+  status,
+  detail,
+  onPress,
+  action,
+  accessibilityLabel,
+  children,
+}: HomeCardProps) {
   const body = (
     <>
       <View style={styles.text}>
@@ -68,7 +77,14 @@ export function HomeCard({ title, badge, status, detail, onPress, action, access
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 18, backgroundColor: colors.card, paddingHorizontal: 18, paddingTop: 16, paddingBottom: 16, gap: 10 },
+  card: {
+    borderRadius: 18,
+    backgroundColor: colors.card,
+    paddingHorizontal: 18,
+    paddingTop: 16,
+    paddingBottom: 16,
+    gap: 10,
+  },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 22 },
   title: {
     fontFamily: Fonts.display,

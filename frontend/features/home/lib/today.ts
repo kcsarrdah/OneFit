@@ -71,7 +71,11 @@ export function todayWorkout(
   }
   const sets = session ? loggedSets(session.exercises) : 0;
   if (session && sets > 0 && sameDay(new Date(session.startTime), now)) {
-    return { state: 'active', sets, exercises: session.exercises.filter((e) => e.sets.some((s) => s.completed)).length };
+    return {
+      state: 'active',
+      sets,
+      exercises: session.exercises.filter((e) => e.sets.some((s) => s.completed)).length,
+    };
   }
   const last = history[0];
   return { state: 'none', last: last ? { day: lastWorkoutDay(last.date, now), sets: last.completedSets } : null };

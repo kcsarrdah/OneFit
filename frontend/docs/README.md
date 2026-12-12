@@ -22,9 +22,9 @@ constants/               Colors (iron), Fonts (Oswald)
 ```
 
 **Routes are thin.** expo-router builds routes from `app/`. Each feature tab
-file is a one-line re-export of a screen in `features/` (`fasting`, `water`,
-`nutrition`, `workouts`). Home (`index`), Explore and Habits are still
-placeholders with their content inline.
+file is a one-line re-export of a screen in `features/` (`home`, `fasting`,
+`water`, `nutrition`, `workouts`). Habits is still a placeholder with its
+content inline.
 
 **Feature folders.** `features/<feature>/` owns everything for one product
 area: `screens/` (compose, little logic), `components/`, `hooks/` (state and

@@ -51,7 +51,12 @@ export function WorkoutCard({ today, onOpen }: WorkoutCardProps) {
       status="Not started"
       detail={today.last ? `Last: ${today.last.day} · ${plural(today.last.sets, 'set')}` : 'Your first one starts here'}
       action={
-        <Button onPress={onOpen} style={styles.start} textStyle={styles.startLabel} accessibilityLabel="Start a workout">
+        <Button
+          onPress={onOpen}
+          style={styles.start}
+          textStyle={styles.startLabel}
+          accessibilityLabel="Start a workout"
+        >
           Start
         </Button>
       }
