@@ -1,18 +1,18 @@
-import { useFrame } from '@react-three/fiber'
-import { useRef } from 'react'
-import { AdditiveBlending, DoubleSide, type Group } from 'three'
+import { useFrame } from '@react-three/fiber';
+import { useRef } from 'react';
+import { AdditiveBlending, DoubleSide, type Group } from 'three';
 
 /**
  * Character-select style pedestal. Its top surface sits exactly at y = 0,
  * which is where the model's feet are placed by the build script.
  */
 export function Platform({ accent }: { accent: string }) {
-  const rings = useRef<Group>(null)
+  const rings = useRef<Group>(null);
 
   useFrame((_, delta) => {
     // The group is laid flat (rotated on X), so its local Z is world up.
-    if (rings.current) rings.current.rotation.z += delta * 0.25
-  })
+    if (rings.current) rings.current.rotation.z += delta * 0.25;
+  });
 
   return (
     <group>
@@ -43,5 +43,5 @@ export function Platform({ accent }: { accent: string }) {
         <meshBasicMaterial color={accent} transparent opacity={0.06} blending={AdditiveBlending} depthWrite={false} />
       </mesh>
     </group>
-  )
+  );
 }

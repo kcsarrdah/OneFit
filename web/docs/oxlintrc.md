@@ -4,7 +4,9 @@
 
 ## Purpose
 
-Configuration for `npm run lint` (oxlint).
+Configuration for `npm run lint` (oxlint). The script runs
+`oxlint --max-warnings 0`, so a warning fails the lint just like an error;
+CI's Web job runs it on every push.
 
 ## Public API
 
@@ -29,11 +31,11 @@ that folder only.
 
 ## Used by
 
-`npm run lint`.
+`npm run lint`, and the Web job in `.github/workflows/ci.yml`.
 
 ## Tests
 
-none. `npm run lint` reported no findings on 2026-11-12.
+none. `npm run lint` reported no findings on 2026-12-04.
 
 ## Gotchas / TODO
 

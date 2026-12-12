@@ -77,7 +77,9 @@ set `VITE_API_BASE_URL` to the API origin.
 | `npm run build` | Typecheck (`tsc -b`) and production build to `dist/` |
 | `npm run preview` | Serve `dist/` (no API proxy) |
 | `npm test` | Run all tests once (`npm run test:watch` to watch) |
-| `npm run lint` | Lint with oxlint |
+| `npm run lint` | Lint with oxlint; any warning fails (`--max-warnings 0`) |
+| `npm run format` | Format with Prettier (repo-root `.prettierrc` and `.prettierignore`) |
+| `npm run format:check` | Fail if any file is not Prettier-formatted (CI runs this) |
 | `npm run build:model -- <pack>/package/public` | Regenerate `public/models/body.glb` (see below) |
 
 ## Layout
