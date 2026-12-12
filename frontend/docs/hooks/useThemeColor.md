@@ -24,7 +24,7 @@ always `Colors.dark[colorName]` on native.
 [Dialog](../components/ui/Dialog.md), [Input](../components/ui/Input.md),
 [Textarea](../components/ui/Textarea.md), [NumberInput](../components/ui/NumberInput.md),
 [RadioGroup](../components/ui/RadioGroup.md),
-[Label](../components/ui/Label.md), [TabBarBackground](../components/ui/TabBarBackground.md).
+[TabBarBackground](../components/ui/TabBarBackground.md).
 
 ## Tests
 

@@ -3,7 +3,7 @@
 ## Purpose
 
 Unit tests for [setLogging](../../../../features/workouts/lib/setLogging.md),
-the logic behind swipe-to-log. 12 tests.
+the logic behind swipe-to-log. 17 tests.
 
 ## Public API
 
@@ -15,6 +15,8 @@ the logic behind swipe-to-log. 12 tests.
 | `nudging` | 3 | `weightStep` by equipment and unit; `nudge` rounding (0.1 + 0.2 = 0.3) and clamping; `formatWeight` |
 | `relativeDay` | 1 | today, yesterday, weekday, last week, N weeks, last month, N months (local dates, fixed `now`) |
 | `completedOnly` | 1 | Drops unfinished sets and empty exercises |
+| `weightCaption` | 1 | `KG`; `LBS EACH` for Dumbbells |
+| `setsLine` | 3 | Today's sets first; else last time's with a capitalised day; else the first-time line |
 
 Fixtures: four saved workouts built from the real `EXERCISES` catalogue.
 
@@ -36,6 +38,6 @@ This is a test file.
 
 ## Gotchas / TODO
 
-Not covered: `formatSets` on its own (used indirectly), `nextOptions` with
+Not covered: `formatSets` on its own (used indirectly, e.g. by `setsLine`), `nextOptions` with
 `muscleGroup: null` ordering, ties on the same date, `lbs` steps for
 dumbbells, `relativeDay` for future dates.

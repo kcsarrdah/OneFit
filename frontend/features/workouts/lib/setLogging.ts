@@ -17,6 +17,12 @@ export interface LastPerformance {
   date: string;
 }
 
+/** The two numbers being entered for the next set. */
+export interface SetNumbers {
+  weight: number;
+  reps: number;
+}
+
 export interface NextOption {
   exercise: Exercise;
   last: LastPerformance | null;
@@ -86,7 +92,7 @@ export function startingSet(
   equipment: Exercise['equipment'],
   today: WorkoutSet[],
   last: LastPerformance | null,
-): { weight: number; reps: number } {
+): SetNumbers {
   const loggedToday = done(today);
   const from = loggedToday[loggedToday.length - 1] ?? last?.sets[0];
   if (from) return { weight: from.weight, reps: from.reps };
@@ -107,6 +113,19 @@ export function formatWeight(weight: number): string {
 /** "32 × 10, 32 × 10, 32 × 9". */
 export function formatSets(sets: WorkoutSet[]): string {
   return sets.map((s) => `${formatWeight(s.weight)} × ${s.reps}`).join(', ');
+}
+
+/** The caption under the weight: "KG", or "LBS EACH" for dumbbells. */
+export function weightCaption(equipment: Exercise['equipment'], unit: WeightUnit): string {
+  return (equipment === 'Dumbbells' ? `${unit} each` : unit).toUpperCase();
+}
+
+/** The line under the exercise name: today's sets, else last time's, else a first-time note. */
+export function setsLine(today: WorkoutSet[], last: LastPerformance | null, now: Date = new Date()): string {
+  if (today.length) return `Today: ${formatSets(today)}`;
+  if (!last) return 'First time logging this one';
+  const day = relativeDay(last.date, now);
+  return `${day.charAt(0).toUpperCase()}${day.slice(1)}: ${formatSets(last.sets)}`;
 }
 
 const DAY = 24 * 60 * 60 * 1000;
