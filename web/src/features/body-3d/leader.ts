@@ -41,3 +41,20 @@ export function leaderPoints(anchor: Point, panel: Rect, opts: { elbow?: number;
 export function toSvgPoints(points: Point[]): string {
   return points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 }
+
+/**
+ * Client (page) position of a point already projected to normalised device
+ * coordinates, given the canvas rect. Null when it is behind the camera or
+ * outside the canvas.
+ */
+export function ndcToClient(ndc: { x: number; y: number; z: number }, canvas: Rect): Point | null {
+  const x = canvas.left + ((ndc.x + 1) / 2) * canvas.width;
+  const y = canvas.top + ((1 - ndc.y) / 2) * canvas.height;
+  const inView =
+    ndc.z < 1 &&
+    x >= canvas.left &&
+    x <= canvas.left + canvas.width &&
+    y >= canvas.top &&
+    y <= canvas.top + canvas.height;
+  return inView ? { x, y } : null;
+}

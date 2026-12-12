@@ -18,11 +18,14 @@ when focusing a muscle.
 | `shortestAzimuth(current, target)` | `current + normalizeAzimuth(target - current)`: never spins the long way, keeps accumulated turns |
 | `viewForMuscle(views, current)` | Stay on `current` if the muscle is visible there (or has no views), else `views[0]` |
 | `focusTargetY(y)` | Look-at height moved 12% of the way from the centre toward `y`, clamped to [0.5, 1.31] |
+| `IDLE_SWAY` | `{ afterMs: 6000, amplitude: 0.32, speed: 0.22, rampSeconds: 2.5 }` |
+| `idleSwayOffset(t)` | Azimuth offset `t` s into an idle sway: `sin(t × speed × π/2) × amplitude × ramp²`, ramp = `min(1, t / rampSeconds)` |
 
 ## How it works
 
 All in an unscaled figure; [BodyViewer](BodyViewer.md) divides by `scaleY`
-before calling `focusTargetY` and multiplies after.
+before calling `focusTargetY` and multiplies after. The idle sway is applied
+by [useIdleSway](useIdleSway.md) as the change in `idleSwayOffset` per frame.
 
 ## Depends on
 
@@ -30,7 +33,8 @@ before calling `focusTargetY` and multiplies after.
 
 ## Used by
 
-[BodyViewer](BodyViewer.md), [BodyModel](BodyModel.md) (`VIEW_AZIMUTH`),
+[BodyViewer](BodyViewer.md), [figure](figure.md) (`VIEW_AZIMUTH`),
+[InitialFraming](InitialFraming.md), [useIdleSway](useIdleSway.md),
 [App](../../App.md) (`viewForMuscle`).
 
 ## Tests

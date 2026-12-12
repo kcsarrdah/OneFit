@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { leaderPoints, toSvgPoints } from './leader';
+import { leaderPoints, ndcToClient, toSvgPoints } from './leader';
 
 const panelRight = { left: 800, top: 100, width: 400, height: 600 };
 
@@ -40,5 +40,21 @@ describe('toSvgPoints', () => {
         { x: 3, y: 4 },
       ]),
     ).toBe('1.0,2.3 3.0,4.0');
+  });
+});
+
+describe('ndcToClient', () => {
+  const canvas = { left: 100, top: 50, width: 800, height: 600 };
+
+  it('maps the centre and corners of clip space onto the canvas', () => {
+    expect(ndcToClient({ x: 0, y: 0, z: 0.5 }, canvas)).toEqual({ x: 500, y: 350 });
+    expect(ndcToClient({ x: -1, y: 1, z: 0.5 }, canvas)).toEqual({ x: 100, y: 50 });
+    expect(ndcToClient({ x: 1, y: -1, z: 0.5 }, canvas)).toEqual({ x: 900, y: 650 });
+  });
+
+  it('is null behind the camera or off the canvas', () => {
+    expect(ndcToClient({ x: 0, y: 0, z: 1.2 }, canvas)).toBeNull();
+    expect(ndcToClient({ x: 1.1, y: 0, z: 0.5 }, canvas)).toBeNull();
+    expect(ndcToClient({ x: 0, y: -1.1, z: 0.5 }, canvas)).toBeNull();
   });
 });

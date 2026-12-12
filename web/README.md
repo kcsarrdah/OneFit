@@ -88,15 +88,17 @@ set `VITE_API_BASE_URL` to the API origin.
 src/
   api/                 typed API client (anatomy.ts) + React Query hooks (queries.ts)
   components/ui.tsx    shared primitives (Panel, Badge, SegmentedControl)
-  hooks/               useStoredState (localStorage-backed state)
+  hooks/               useStoredState (localStorage-backed state), useOnScreen
   theme/themes.ts      theme colours for the 3D scene, daily motivation
   features/
-    body-3d/           3D viewer (lazy chunk): BodyViewer (canvas, camera, lights,
-                       leader line), BodyModel (figure, fat layer, animation, picking,
-                       posing), bodyMaterials (shader patches), picking (posed BVH
-                       picking, surface anchors), Platform; three-free helpers:
-                       profile.ts (body maths), camera.ts, leader.ts, modelNodes.ts,
-                       pose.ts / posePresets.ts, styles.ts, webgl.ts
+    body-3d/           3D viewer (lazy chunk): BodyViewer (canvas, camera, scene) with
+                       CameraRig, InitialFraming, useIdleSway, useLeaderLine +
+                       LeaderOverlay, LoadingOverlay; BodyModel (the figure) with
+                       figure.ts, useFatLayer, useJointHandles, jointDrag;
+                       bodyMaterials (shader patches), picking (posed BVH picking,
+                       surface anchors), Platform; three-free helpers: profile.ts
+                       (body maths), figureMotion.ts, camera.ts, leader.ts,
+                       modelNodes.ts, pose.ts / posePresets.ts, styles.ts, webgl.ts
     body-map/          2D SVG fallback: bodyPaths.ts (geometry) + BodyMap.tsx
     profile/           "Your body" panel (sliders, stats, fat map, range guide)
     roster/            searchable muscle list
@@ -104,7 +106,7 @@ src/
   App.tsx              page layout and shared state
 scripts/
   build-body-model.mjs model build pipeline
-  lib/                 synthesize, rig, ao, fatLayer (+ rig.test.mjs)
+  lib/                 synthesize, rig, ao, fatLayer, meshing, muscleGroups (+ tests)
 docs/                  one doc per file (see docs/README.md)
 ```
 

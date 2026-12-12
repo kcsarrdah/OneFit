@@ -21,8 +21,7 @@ Types: `BodyProfile { heightCm, weightKg, age, bodyFatPct }`, `BodyShape`,
 | `bmi(p)`, `bmiCategory(bmi)` | kg/m²; < 18.5 / < 25 / < 30 / else |
 | `fatStores(p)` | `{ essentialKg, subcutaneousL, visceralL }` |
 | `bodySurfaceArea(p)` | m² (Du Bois) |
-| `FAT_SITES` | 8 sites with relative thickness factors |
-| `fatSiteThickness(p)` | `{ meanMm, sites: (FatSite & { mm })[] }` |
+| `fatSiteThickness(p)` | `{ meanMm, sites: (FatSite & { mm })[] }` over 8 sites with relative thickness factors (`FAT_SITES`, module-private) |
 | `bodyShape(p)` | `BodyShape` (below) |
 | `clampProfile(partial)` | Full, rounded, clamped `BodyProfile` |
 | `BODY_FAT_BANDS`, `bodyFatBand(pct)` | 7 male appearance bands: Stage lean (0), Shredded (6), Athletic (10), Fit (14), Average (18), Above average (25), High (32) |
@@ -86,7 +85,8 @@ none.
 
 [App](../../App.md) (`bodyShape`, `clampProfile`, limits),
 [BodyProfilePanel](../profile/BodyProfilePanel.md) (everything displayed),
-[BodyModel](BodyModel.md) / [BodyViewer](BodyViewer.md) (`BodyShape` type).
+[BodyModel](BodyModel.md) / [BodyViewer](BodyViewer.md) (`BodyShape` type),
+[figureMotion](figureMotion.md) (the fat stores, structurally).
 
 ## Tests
 
