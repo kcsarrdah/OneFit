@@ -7,28 +7,28 @@ cd backend
 go test ./...            # all packages
 go test -v ./controllers/ ./services/
 go vet ./...
+golangci-lint run       # lint gate, same as CI
 ```
 
 Go tests live next to the code (`*_test.go` in the same package), so their docs live next to that code's docs. `backend/tests/` holds no Go tests, only [`test_plan_doc.md`](../../tests/test_plan_doc.md), a planning document.
 
 ## Last recorded result
 
-2026-11-16, Go 1.24.5 (darwin/arm64), branch `fix/backend-dev-test-user` (top of the backend bug-fix stack):
+2026-12-04, Go 1.24.5 (darwin/arm64), branch `chore/backend-cleanup`:
 
 ```
-ok  onefit/backend               1.198s
-ok  onefit/backend/controllers   0.545s
+ok  onefit/backend               0.593s
+ok  onefit/backend/controllers   0.246s
 ?   onefit/backend/data          [no test files]
 ?   onefit/backend/middleware    [no test files]
-ok  onefit/backend/models        1.690s
-?   onefit/backend/queries       [no test files]
+ok  onefit/backend/models        0.906s
 ?   onefit/backend/routes        [no test files]
-ok  onefit/backend/services      2.239s
+ok  onefit/backend/services      0.757s
 ?   onefit/backend/testutil      [no test files]
 ?   onefit/backend/utils         [no test files]
 ```
 
-17 tests, 28 subtests, all pass. `go vet ./...` is clean.
+17 tests, 28 subtests, all pass. `go vet ./...` and `golangci-lint run` are clean.
 
 ## Test files
 

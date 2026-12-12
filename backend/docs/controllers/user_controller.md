@@ -7,7 +7,7 @@ HTTP handlers for the signed-in user's profile and settings, plus a public Fireb
 ## Public API
 
 ```go
-type UserController struct { /* db, userService */ }
+type UserController struct { /* userService */ }
 func NewUserController(db *gorm.DB) *UserController
 func (uc *UserController) TestFirebase(c *gin.Context)
 func (uc *UserController) GetProfile(c *gin.Context)
@@ -26,11 +26,11 @@ Errors: 400 binding; 500 `Failed to update profile` / `Failed to update settings
 
 ## How it works
 
-Reads `*models.User` from the `user` context key (set by the middleware), applies the non-nil input fields and saves via `UserService.UpdateUser`.
+Reads `*models.User` with [`currentUser`](context.md) (the `user` context key set by the middleware), applies the non-nil input fields and saves via `UserService.UpdateUser`.
 
 ## Depends on
 
-[services/user_service.go](../services/user_service.md), [models/user.go](../models/user.md), `gin`.
+[services/user_service.go](../services/user_service.md), [context.go](context.md), `gin`.
 
 ## Used by
 
@@ -45,4 +45,3 @@ none
 - `User` has no JSON tags, so responses use `ID`, `FirebaseUID`, `Email`, `Name`, `Height`, ... (Go case) and expose the Firebase UID.
 - `goals`/`settings` must be strings; a JSON object is a 400. No validation of `height`/`weight` (negative allowed).
 - `TestFirebase` does not test Firebase.
-- `getUserFromContext` is copied in four controllers.

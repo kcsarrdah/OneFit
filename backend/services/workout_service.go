@@ -1,6 +1,7 @@
 package services
 
 import (
+	"errors"
 	"fmt"
 	"time"
 
@@ -15,6 +16,19 @@ type WorkoutService struct {
 
 func NewWorkoutService(db *gorm.DB) *WorkoutService {
 	return &WorkoutService{db: db}
+}
+
+// withWorkoutDetails preloads a workout's template, exercises (by order_index)
+// and their sets (by set_number).
+func withWorkoutDetails(db *gorm.DB) *gorm.DB {
+	return db.Preload("Template").
+		Preload("Exercises.Exercise").
+		Preload("Exercises.Sets", func(db *gorm.DB) *gorm.DB {
+			return db.Order("set_number ASC")
+		}).
+		Preload("Exercises", func(db *gorm.DB) *gorm.DB {
+			return db.Order("order_index ASC")
+		})
 }
 
 // GetUserWorkouts returns user's workout history with pagination and date filtering
@@ -51,15 +65,7 @@ func (ws *WorkoutService) GetUserWorkouts(userID uint, limit, offset int, startD
 func (ws *WorkoutService) GetWorkoutWithDetails(userID, workoutID uint) (*models.WorkoutSession, error) {
 	var workout models.WorkoutSession
 
-	err := ws.db.Where("id = ? AND user_id = ?", workoutID, userID).
-		Preload("Template").
-		Preload("Exercises.Exercise").
-		Preload("Exercises.Sets", func(db *gorm.DB) *gorm.DB {
-			return db.Order("set_number ASC")
-		}).
-		Preload("Exercises", func(db *gorm.DB) *gorm.DB {
-			return db.Order("order_index ASC")
-		}).
+	err := withWorkoutDetails(ws.db).Where("id = ? AND user_id = ?", workoutID, userID).
 		First(&workout).Error
 
 	return &workout, err
@@ -97,11 +103,11 @@ func (ws *WorkoutService) StartWorkout(userID uint, name string, templateID *uin
 
 	// If starting from template, copy template exercises to session
 	if templateID != nil {
-		err = ws.copyTemplateExercisesToSession(uint(workout.ID), *templateID)
+		err = ws.copyTemplateExercisesToSession(workout.ID, *templateID)
 		if err != nil {
 			// Rollback workout creation if copying exercises fails
 			ws.db.Delete(&workout)
-			return nil, fmt.Errorf("failed to copy template exercises: %v", err)
+			return nil, fmt.Errorf("failed to copy template exercises: %w", err)
 		}
 	}
 
@@ -199,205 +205,14 @@ func (ws *WorkoutService) DeleteWorkout(userID, workoutID uint) error {
 	})
 }
 
-// AddExerciseToWorkout adds an exercise to a workout session
-func (ws *WorkoutService) AddExerciseToWorkout(userID, workoutID, exerciseID uint, orderIndex int, notes string) (*models.SessionExercise, error) {
-	// Verify workout ownership
-	var workout models.WorkoutSession
-	err := ws.db.Where("id = ? AND user_id = ?", workoutID, userID).First(&workout).Error
-	if err != nil {
-		return nil, err
-	}
-
-	// Verify exercise exists
-	var exercise models.Exercise
-	err = ws.db.First(&exercise, exerciseID).Error
-	if err != nil {
-		return nil, err
-	}
-
-	// If orderIndex is 0, set it to the next available position
-	if orderIndex == 0 {
-		var maxOrder int
-		ws.db.Model(&models.SessionExercise{}).Where("session_id = ?", workoutID).Select("COALESCE(MAX(order_index), 0)").Scan(&maxOrder)
-		orderIndex = maxOrder + 1
-	}
-
-	// Create session exercise
-	sessionExercise := models.SessionExercise{
-		SessionID:  workoutID,
-		ExerciseID: exerciseID,
-		OrderIndex: orderIndex,
-		Notes:      notes,
-	}
-
-	err = ws.db.Create(&sessionExercise).Error
-	if err != nil {
-		return nil, err
-	}
-
-	// Load with exercise data
-	err = ws.db.Preload("Exercise").First(&sessionExercise, sessionExercise.ID).Error
-	if err != nil {
-		return nil, err
-	}
-
-	return &sessionExercise, nil
-}
-
-// UpdateSessionExercise updates exercise details within a workout
-func (ws *WorkoutService) UpdateSessionExercise(userID, workoutID, sessionExerciseID uint, orderIndex *int, notes *string, completedAt *time.Time) (*models.SessionExercise, error) {
-	// Verify workout ownership through session exercise
-	var sessionExercise models.SessionExercise
-	err := ws.db.Joins("JOIN workout_sessions ON session_exercises.session_id = workout_sessions.id").
-		Where("session_exercises.id = ? AND session_exercises.session_id = ? AND workout_sessions.user_id = ?", sessionExerciseID, workoutID, userID).
-		First(&sessionExercise).Error
-	if err != nil {
-		return nil, err
-	}
-
-	// Update fields if provided
-	if orderIndex != nil {
-		sessionExercise.OrderIndex = *orderIndex
-	}
-
-	if notes != nil {
-		sessionExercise.Notes = *notes
-	}
-
-	if completedAt != nil {
-		sessionExercise.CompletedAt = completedAt
-	}
-
-	// Save updates
-	err = ws.db.Save(&sessionExercise).Error
-	if err != nil {
-		return nil, err
-	}
-
-	// Load with exercise data
-	err = ws.db.Preload("Exercise").First(&sessionExercise, sessionExercise.ID).Error
-	if err != nil {
-		return nil, err
-	}
-
-	return &sessionExercise, nil
-}
-
-// LogSet adds a set to an exercise in the workout
-func (ws *WorkoutService) LogSet(userID, workoutID, sessionExerciseID uint, reps *int, weight *float64, durationSeconds *int, distanceMeters *float64, rpe *int) (*models.ExerciseSet, error) {
-	// Verify session exercise ownership
-	var sessionExercise models.SessionExercise
-	err := ws.db.Joins("JOIN workout_sessions ON session_exercises.session_id = workout_sessions.id").
-		Where("session_exercises.id = ? AND session_exercises.session_id = ? AND workout_sessions.user_id = ?", sessionExerciseID, workoutID, userID).
-		First(&sessionExercise).Error
-	if err != nil {
-		return nil, err
-	}
-
-	// Validate that at least one metric is provided
-	if reps == nil && weight == nil && durationSeconds == nil && distanceMeters == nil {
-		return nil, newError(ErrInvalidInput, "at least one set metric (reps, weight, duration, or distance) must be provided")
-	}
-
-	// Get next set number
-	var maxSetNumber int
-	ws.db.Model(&models.ExerciseSet{}).Where("session_exercise_id = ?", sessionExerciseID).Select("COALESCE(MAX(set_number), 0)").Scan(&maxSetNumber)
-	setNumber := maxSetNumber + 1
-
-	// Create exercise set
-	exerciseSet := models.ExerciseSet{
-		SessionExerciseID: sessionExerciseID,
-		SetNumber:         setNumber,
-		Reps:              reps,
-		Weight:            weight,
-		DurationSeconds:   durationSeconds,
-		DistanceMeters:    distanceMeters,
-		RPE:               rpe,
-		CompletedAt:       time.Now(),
-	}
-
-	err = ws.db.Create(&exerciseSet).Error
-	if err != nil {
-		return nil, err
-	}
-
-	return &exerciseSet, nil
-}
-
-// UpdateSet updates a logged set
-func (ws *WorkoutService) UpdateSet(userID, workoutID, setID uint, reps *int, weight *float64, durationSeconds *int, distanceMeters *float64, rpe *int) (*models.ExerciseSet, error) {
-	// Verify set ownership through workout session
-	var exerciseSet models.ExerciseSet
-	err := ws.db.Joins("JOIN session_exercises ON exercise_sets.session_exercise_id = session_exercises.id").
-		Joins("JOIN workout_sessions ON session_exercises.session_id = workout_sessions.id").
-		Where("exercise_sets.id = ? AND workout_sessions.id = ? AND workout_sessions.user_id = ?", setID, workoutID, userID).
-		First(&exerciseSet).Error
-	if err != nil {
-		return nil, err
-	}
-
-	// Update fields if provided
-	if reps != nil {
-		exerciseSet.Reps = reps
-	}
-
-	if weight != nil {
-		exerciseSet.Weight = weight
-	}
-
-	if durationSeconds != nil {
-		exerciseSet.DurationSeconds = durationSeconds
-	}
-
-	if distanceMeters != nil {
-		exerciseSet.DistanceMeters = distanceMeters
-	}
-
-	if rpe != nil {
-		exerciseSet.RPE = rpe
-	}
-
-	// Save updates
-	err = ws.db.Save(&exerciseSet).Error
-	if err != nil {
-		return nil, err
-	}
-
-	return &exerciseSet, nil
-}
-
-// DeleteSet removes a logged set
-func (ws *WorkoutService) DeleteSet(userID, workoutID, setID uint) error {
-	// Verify set ownership through workout session
-	var exerciseSet models.ExerciseSet
-	err := ws.db.Joins("JOIN session_exercises ON exercise_sets.session_exercise_id = session_exercises.id").
-		Joins("JOIN workout_sessions ON session_exercises.session_id = workout_sessions.id").
-		Where("exercise_sets.id = ? AND workout_sessions.id = ? AND workout_sessions.user_id = ?", setID, workoutID, userID).
-		First(&exerciseSet).Error
-	if err != nil {
-		return err
-	}
-
-	// Delete the set
-	return ws.db.Delete(&exerciseSet).Error
-}
-
 // GetActiveWorkout returns user's currently active workout (if any)
 func (ws *WorkoutService) GetActiveWorkout(userID uint) (*models.WorkoutSession, error) {
 	var workout models.WorkoutSession
 
-	err := ws.db.Where("user_id = ? AND ended_at IS NULL", userID).
-		Preload("Template").
-		Preload("Exercises.Exercise").
-		Preload("Exercises.Sets", func(db *gorm.DB) *gorm.DB {
-			return db.Order("set_number ASC")
-		}).
-		Preload("Exercises", func(db *gorm.DB) *gorm.DB {
-			return db.Order("order_index ASC")
-		}).
+	err := withWorkoutDetails(ws.db).Where("user_id = ? AND ended_at IS NULL", userID).
 		First(&workout).Error
 
-	if err == gorm.ErrRecordNotFound {
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, nil // No active workout is not an error
 	}
 
@@ -454,23 +269,4 @@ func (ws *WorkoutService) GetWorkoutStats(userID uint, days int) (map[string]int
 	stats["period_days"] = days
 
 	return stats, nil
-}
-
-func (ws *WorkoutService) RemoveExerciseFromWorkout(userID, workoutID, sessionExerciseID uint) error {
-	// Verify session exercise ownership
-	var sessionExercise models.SessionExercise
-	err := ws.db.Joins("JOIN workout_sessions ON session_exercises.session_id = workout_sessions.id").
-		Where("session_exercises.id = ? AND session_exercises.session_id = ? AND workout_sessions.user_id = ?", sessionExerciseID, workoutID, userID).
-		First(&sessionExercise).Error
-	if err != nil {
-		return err
-	}
-
-	// Deletes are soft, so ON DELETE CASCADE never fires: delete the sets too
-	return ws.db.Transaction(func(tx *gorm.DB) error {
-		if err := tx.Where("session_exercise_id = ?", sessionExercise.ID).Delete(&models.ExerciseSet{}).Error; err != nil {
-			return err
-		}
-		return tx.Delete(&sessionExercise).Error
-	})
 }

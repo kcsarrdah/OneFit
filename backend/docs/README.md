@@ -68,12 +68,13 @@ Secrets: `backend/.env` and the Firebase service-account JSON are git-ignored.
 ### Controllers
 
 - [controllers/user_controller.md](controllers/user_controller.md): profile and settings handlers.
-- [controllers/auth.md](controllers/auth.md): unused pre-Firebase auth types (dead code).
 - [controllers/fasting_controller.md](controllers/fasting_controller.md): save fast, fasting history.
 - [controllers/water_controller.md](controllers/water_controller.md): water log CRUD.
 - [controllers/exercise_controller.md](controllers/exercise_controller.md): exercise library and custom exercises.
 - [controllers/template_controller.md](controllers/template_controller.md): templates and template exercises.
-- [controllers/workout_controller.md](controllers/workout_controller.md): workouts, session exercises, sets, stats.
+- [controllers/workout_controller.md](controllers/workout_controller.md): workout lifecycle, active workout, stats.
+- [controllers/workout_exercise_controller.md](controllers/workout_exercise_controller.md): exercises in a workout and set logging.
+- [controllers/context.md](controllers/context.md): `currentUser` and `uintParam` handler helpers.
 - [controllers/anatomy_controller.md](controllers/anatomy_controller.md): muscle list and detail.
 - [controllers/errors.md](controllers/errors.md): `respondError`, service error → HTTP status.
 - [controllers/errors_test.md](controllers/errors_test.md): 400/404/409 status-code tests.
@@ -87,7 +88,8 @@ Secrets: `backend/.env` and the Firebase service-account JSON are git-ignored.
 - [services/exercise_service_test.md](services/exercise_service_test.md): tests for exercise filters, search and custom names.
 - [services/template_service.md](services/template_service.md): template CRUD, template exercises, duplicate.
 - [services/template_service_test.md](services/template_service_test.md): tests for template delete cascading.
-- [services/workout_service.md](services/workout_service.md): workout lifecycle, sets, active workout, stats.
+- [services/workout_service.md](services/workout_service.md): workout lifecycle, active workout, stats.
+- [services/workout_exercise_service.md](services/workout_exercise_service.md): exercises in a workout and sets, with ownership checks.
 - [services/workout_service_test.md](services/workout_service_test.md): tests for workout delete cascading and stats.
 - [services/anatomy_service.md](services/anatomy_service.md): in-memory muscle list/filter/lookup.
 - [services/anatomy_service_test.md](services/anatomy_service_test.md): tests for the anatomy service and content.
@@ -110,10 +112,6 @@ Secrets: `backend/.env` and the Firebase service-account JSON are git-ignored.
 
 - [data/anatomy.md](data/anatomy.md): embeds and parses `muscles.json`.
 - [data/muscles.md](data/muscles.md): schema and contents of `muscles.json`.
-
-### Queries
-
-- [queries/user_queries.md](queries/user_queries.md): raw SQL constants (unused).
 
 ### Utils
 

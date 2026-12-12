@@ -27,7 +27,7 @@ Written and read by [water_controller.go](../controllers/water_controller.md).
 
 ## Used by
 
-[controllers/water_controller.go](../controllers/water_controller.md), [setup.go](setup.md), SQL in [queries/user_queries.go](../queries/user_queries.md).
+[controllers/water_controller.go](../controllers/water_controller.md), [setup.go](setup.md).
 
 ## Tests
 

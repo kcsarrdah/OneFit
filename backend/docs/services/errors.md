@@ -24,7 +24,7 @@ Standard `errors`, `fmt`.
 
 ## Used by
 
-[exercise_service.go](exercise_service.md), [template_service.go](template_service.md), [workout_service.go](workout_service.md); checked by [controllers/errors.go](../controllers/errors.md).
+[exercise_service.go](exercise_service.md), [template_service.go](template_service.md), [workout_service.go](workout_service.md), [workout_exercise_service.go](workout_exercise_service.md); checked by [controllers/errors.go](../controllers/errors.md).
 
 ## Tests
 

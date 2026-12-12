@@ -412,7 +412,7 @@ Owner only. `exercise_id` = Exercise ID. Remaining rows are not renumbered.
 
 ## Workouts `/api/workouts`
 
-Routes: [routes/workout_routes.go](routes/workout_routes.md). Controller: [controllers/workout_controller.go](controllers/workout_controller.md). Service: [services/workout_service.go](services/workout_service.md). Auth: Firebase on all. All operations are scoped to the caller's workouts.
+Routes: [routes/workout_routes.go](routes/workout_routes.md). Controllers: [controllers/workout_controller.go](controllers/workout_controller.md), [controllers/workout_exercise_controller.go](controllers/workout_exercise_controller.md). Services: [services/workout_service.go](services/workout_service.md), [services/workout_exercise_service.go](services/workout_exercise_service.md). Auth: Firebase on all. All operations are scoped to the caller's workouts.
 
 In `/:id/exercises/:exercise_id...`, `exercise_id` is the **SessionExercise** ID (`session_exercises.ID`, the `exercises[].ID` in a workout), not the Exercise ID.
 

@@ -1,11 +1,8 @@
 package controllers
 
 import (
-	"fmt"
 	"net/http"
-	"strconv"
 
-	"onefit/backend/models"
 	"onefit/backend/services"
 
 	"github.com/gin-gonic/gin"
@@ -13,37 +10,19 @@ import (
 )
 
 type TemplateController struct {
-	db              *gorm.DB
 	templateService *services.TemplateService
 }
 
 func NewTemplateController(db *gorm.DB) *TemplateController {
 	return &TemplateController{
-		db:              db,
 		templateService: services.NewTemplateService(db),
 	}
 }
 
-// getUserFromContext safely extracts user from gin context
-func (tc *TemplateController) getUserFromContext(c *gin.Context) (*models.User, error) {
-	user, exists := c.Get("user")
-	if !exists {
-		return nil, fmt.Errorf("user not found in context")
-	}
-
-	userModel, ok := user.(*models.User)
-	if !ok {
-		return nil, fmt.Errorf("invalid user type in context")
-	}
-
-	return userModel, nil
-}
-
 // GetTemplates returns user's workout templates
 func (tc *TemplateController) GetTemplates(c *gin.Context) {
-	userModel, err := tc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
@@ -65,19 +44,17 @@ func (tc *TemplateController) GetTemplates(c *gin.Context) {
 
 // GetTemplate returns a single template with exercises
 func (tc *TemplateController) GetTemplate(c *gin.Context) {
-	userModel, err := tc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
-	templateID, err := strconv.ParseUint(c.Param("id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid template ID"})
+	templateID, ok := uintParam(c, "id", "Invalid template ID")
+	if !ok {
 		return
 	}
 
-	template, err := tc.templateService.GetTemplateWithExercises(userModel.ID, uint(templateID))
+	template, err := tc.templateService.GetTemplateWithExercises(userModel.ID, templateID)
 	if err != nil {
 		respondError(c, err, "Template not found", "Failed to fetch template")
 		return
@@ -88,9 +65,8 @@ func (tc *TemplateController) GetTemplate(c *gin.Context) {
 
 // CreateTemplate creates a new workout template
 func (tc *TemplateController) CreateTemplate(c *gin.Context) {
-	userModel, err := tc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
@@ -121,15 +97,13 @@ func (tc *TemplateController) CreateTemplate(c *gin.Context) {
 
 // UpdateTemplate updates an existing template
 func (tc *TemplateController) UpdateTemplate(c *gin.Context) {
-	userModel, err := tc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
-	templateID, err := strconv.ParseUint(c.Param("id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid template ID"})
+	templateID, ok := uintParam(c, "id", "Invalid template ID")
+	if !ok {
 		return
 	}
 
@@ -146,7 +120,7 @@ func (tc *TemplateController) UpdateTemplate(c *gin.Context) {
 		return
 	}
 
-	template, err := tc.templateService.UpdateTemplate(userModel.ID, uint(templateID), input.Name, input.Description, input.Category, input.IsPublic)
+	template, err := tc.templateService.UpdateTemplate(userModel.ID, templateID, input.Name, input.Description, input.Category, input.IsPublic)
 	if err != nil {
 		respondError(c, err, "Template not found or not owned by user", "Failed to update template")
 		return
@@ -160,19 +134,17 @@ func (tc *TemplateController) UpdateTemplate(c *gin.Context) {
 
 // DeleteTemplate deletes a template
 func (tc *TemplateController) DeleteTemplate(c *gin.Context) {
-	userModel, err := tc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
-	templateID, err := strconv.ParseUint(c.Param("id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid template ID"})
+	templateID, ok := uintParam(c, "id", "Invalid template ID")
+	if !ok {
 		return
 	}
 
-	err = tc.templateService.DeleteTemplate(userModel.ID, uint(templateID))
+	err := tc.templateService.DeleteTemplate(userModel.ID, templateID)
 	if err != nil {
 		respondError(c, err, "Template not found or not owned by user", "Failed to delete template")
 		return
@@ -183,15 +155,13 @@ func (tc *TemplateController) DeleteTemplate(c *gin.Context) {
 
 // AddExerciseToTemplate adds an exercise to a template
 func (tc *TemplateController) AddExerciseToTemplate(c *gin.Context) {
-	userModel, err := tc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
-	templateID, err := strconv.ParseUint(c.Param("id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid template ID"})
+	templateID, ok := uintParam(c, "id", "Invalid template ID")
+	if !ok {
 		return
 	}
 
@@ -212,7 +182,7 @@ func (tc *TemplateController) AddExerciseToTemplate(c *gin.Context) {
 
 	templateExercise, err := tc.templateService.AddExerciseToTemplate(
 		userModel.ID,
-		uint(templateID),
+		templateID,
 		input.ExerciseID,
 		input.OrderIndex,
 		input.TargetSets,
@@ -233,25 +203,22 @@ func (tc *TemplateController) AddExerciseToTemplate(c *gin.Context) {
 
 // RemoveExerciseFromTemplate removes an exercise from a template
 func (tc *TemplateController) RemoveExerciseFromTemplate(c *gin.Context) {
-	userModel, err := tc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
-	templateID, err := strconv.ParseUint(c.Param("id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid template ID"})
+	templateID, ok := uintParam(c, "id", "Invalid template ID")
+	if !ok {
 		return
 	}
 
-	exerciseID, err := strconv.ParseUint(c.Param("exercise_id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid exercise ID"})
+	exerciseID, ok := uintParam(c, "exercise_id", "Invalid exercise ID")
+	if !ok {
 		return
 	}
 
-	err = tc.templateService.RemoveExerciseFromTemplate(userModel.ID, uint(templateID), uint(exerciseID))
+	err := tc.templateService.RemoveExerciseFromTemplate(userModel.ID, templateID, exerciseID)
 	if err != nil {
 		respondError(c, err, "Template exercise not found", "Failed to remove exercise from template")
 		return
@@ -262,21 +229,18 @@ func (tc *TemplateController) RemoveExerciseFromTemplate(c *gin.Context) {
 
 // UpdateTemplateExercise updates exercise details within a template
 func (tc *TemplateController) UpdateTemplateExercise(c *gin.Context) {
-	userModel, err := tc.getUserFromContext(c)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	userModel, ok := currentUser(c)
+	if !ok {
 		return
 	}
 
-	templateID, err := strconv.ParseUint(c.Param("id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid template ID"})
+	templateID, ok := uintParam(c, "id", "Invalid template ID")
+	if !ok {
 		return
 	}
 
-	exerciseID, err := strconv.ParseUint(c.Param("exercise_id"), 10, 32)
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid exercise ID"})
+	exerciseID, ok := uintParam(c, "exercise_id", "Invalid exercise ID")
+	if !ok {
 		return
 	}
 
@@ -296,8 +260,8 @@ func (tc *TemplateController) UpdateTemplateExercise(c *gin.Context) {
 
 	templateExercise, err := tc.templateService.UpdateTemplateExercise(
 		userModel.ID,
-		uint(templateID),
-		uint(exerciseID),
+		templateID,
+		exerciseID,
 		input.OrderIndex,
 		input.TargetSets,
 		input.TargetReps,

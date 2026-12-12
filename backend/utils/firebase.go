@@ -2,6 +2,7 @@ package utils
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -12,6 +13,8 @@ import (
 )
 
 var authClient *auth.Client
+
+var errFirebaseNotInitialized = errors.New("firebase not initialized")
 
 // InitFirebase initializes the Firebase Admin SDK
 func InitFirebase() error {
@@ -26,12 +29,12 @@ func InitFirebase() error {
 
 	app, err := firebase.NewApp(ctx, nil, opt)
 	if err != nil {
-		return fmt.Errorf("error initializing firebase app: %v", err)
+		return fmt.Errorf("error initializing firebase app: %w", err)
 	}
 
 	client, err := app.Auth(ctx)
 	if err != nil {
-		return fmt.Errorf("error getting firebase auth client: %v", err)
+		return fmt.Errorf("error getting firebase auth client: %w", err)
 	}
 
 	authClient = client
@@ -44,29 +47,13 @@ func VerifyFirebaseToken(idToken string) (*auth.Token, error) {
 	ctx := context.Background()
 
 	if authClient == nil {
-		return nil, fmt.Errorf("firebase not initialized")
+		return nil, errFirebaseNotInitialized
 	}
 
 	token, err := authClient.VerifyIDToken(ctx, idToken)
 	if err != nil {
-		return nil, fmt.Errorf("error verifying ID token: %v", err)
+		return nil, fmt.Errorf("error verifying ID token: %w", err)
 	}
 
 	return token, nil
-}
-
-// GetFirebaseUser gets user info from Firebase by UID
-func GetFirebaseUser(uid string) (*auth.UserRecord, error) {
-	ctx := context.Background()
-
-	if authClient == nil {
-		return nil, fmt.Errorf("firebase not initialized")
-	}
-
-	user, err := authClient.GetUser(ctx, uid)
-	if err != nil {
-		return nil, fmt.Errorf("error getting user: %v", err)
-	}
-
-	return user, nil
 }

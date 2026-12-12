@@ -30,7 +30,7 @@ A `switch` on `errors.Is`. Only typed service errors expose their message; raw d
 
 ## Used by
 
-[exercise_controller.go](exercise_controller.md), [template_controller.go](template_controller.md), [workout_controller.go](workout_controller.md). The fasting, water, user and anatomy controllers still map errors inline.
+[exercise_controller.go](exercise_controller.md), [template_controller.go](template_controller.md), [workout_controller.go](workout_controller.md), [workout_exercise_controller.go](workout_exercise_controller.md). The fasting, water, user and anatomy controllers still map errors inline.
 
 ## Tests
 

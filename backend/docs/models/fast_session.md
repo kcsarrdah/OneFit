@@ -31,7 +31,7 @@ Rows are built by [fasting_controller.go](../controllers/fasting_controller.md),
 
 ## Used by
 
-[controllers/fasting_controller.go](../controllers/fasting_controller.md), [setup.go](setup.md), SQL in [queries/user_queries.go](../queries/user_queries.md).
+[controllers/fasting_controller.go](../controllers/fasting_controller.md), [setup.go](setup.md).
 
 ## Tests
 
