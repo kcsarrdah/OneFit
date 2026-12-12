@@ -80,7 +80,8 @@ loaded in `app/_layout`); body text is the platform sans. Newer screens use
 
 **Backend.** The app does not use the Go backend yet, with one exception:
 saving a completed fast POSTs to `http://localhost:3000/api/fasts` in
-development ([useFastCompletion](features/fasting/hooks/useFastCompletion.md)).
+development, or to `EXPO_PUBLIC_API_URL` in a build
+([useFastCompletion](features/fasting/hooks/useFastCompletion.md)).
 That call cannot succeed today: the endpoint requires a Firebase token the
 app does not have, and the path lacks the trailing slash. There is no auth,
 sync or API client in the app.
@@ -122,11 +123,18 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [babel.config.md](babel.config.md): Expo preset and the Reanimated plugin.
 - [eslint.config.md](eslint.config.md): Expo flat lint config; `npm run lint` fails on any warning.
 - [jest.config.md](jest.config.md): Jest preset, alias, transforms.
+- [package.json.md](package.json.md): dependencies and scripts (`export:web`, `serve:web`).
 - [tsconfig.json.md](tsconfig.json.md): strict TS, `@/` alias.
+- [vercel.json.md](vercel.json.md): Vercel build and cache headers for the PWA.
+
+### `public/`
+
+- [manifest.json.md](public/manifest.json.md): web app manifest and Home Screen icons (PWA).
 
 ### `app/`
 
 - [_layout.md](app/_layout.md): providers, fonts, navigation theme, header hidden in focus mode.
+- [+html.md](app/+html.md): web export root HTML; PWA meta tags, manifest, touch icon.
 - [+not-found.md](app/+not-found.md): unknown-route screen.
 - [(tabs)/_layout.md](app/(tabs)/_layout.md): the seven tabs, glass tab bar, sidebar layout.
 - [(tabs)/index.md](app/(tabs)/index.md): Home, Expo template placeholder.

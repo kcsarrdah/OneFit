@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+# Vercel (project link, created by `vercel`)
+.vercel/
+
 # Native
 .kotlin/
 *.orig.*

@@ -14,8 +14,8 @@ interface FastToSave extends CompletedFastData {
   notes?: string;
 }
 
-// TODO: Move to config file
-const API_BASE = __DEV__ ? 'http://localhost:3000' : 'https://your-api.com';
+// In a build with no EXPO_PUBLIC_API_URL the path is relative, so a fast only ever goes to the app's own site.
+const API_BASE = __DEV__ ? 'http://localhost:3000' : (process.env.EXPO_PUBLIC_API_URL ?? '');
 
 export function useFastCompletion() {
   const [showModal, setShowModal] = useState(false);
