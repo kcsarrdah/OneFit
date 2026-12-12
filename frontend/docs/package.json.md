@@ -15,9 +15,9 @@ Scripts:
 | `android`, `ios`, `web` | `expo start --<platform>` | Dev server and open a platform |
 | `export:web` | `expo export --platform web` | Static web build in `dist/` (used by Vercel, CI and the e2e) |
 | `serve:web` | `expo serve --port 8099` | Serve `dist/` locally (launch config `app-export`) |
-| `lint` | `expo lint` | ESLint |
+| `lint` | `eslint … --max-warnings 0` | ESLint; any warning fails |
+| `format`, `format:check` | `prettier --write .`, `prettier --check .` | Format, or check formatting (CI) |
 | `test`, `test:watch`, `test:coverage` | `jest` | Unit tests |
-| `reset-project` | `scripts/reset-project.js` | Expo template reset (do not run) |
 
 ## How it works
 
@@ -37,4 +37,4 @@ None.
 
 ## Gotchas / TODO
 
-`reset-project` would move `app/` away; it is left from the template.
+none.
