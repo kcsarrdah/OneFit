@@ -3,9 +3,10 @@ package controllers
 import (
 	"fmt"
 	"net/http"
+	"strconv"
+
 	"onefit/backend/models"
 	"onefit/backend/services"
-	"strconv"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"

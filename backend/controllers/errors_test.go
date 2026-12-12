@@ -3,8 +3,9 @@ package controllers
 import (
 	"fmt"
 	"net/http"
-	"onefit/backend/testutil"
 	"testing"
+
+	"onefit/backend/testutil"
 )
 
 func TestRespondErrorStatusCodes(t *testing.T) {

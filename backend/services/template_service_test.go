@@ -1,9 +1,10 @@
 package services
 
 import (
+	"testing"
+
 	"onefit/backend/models"
 	"onefit/backend/testutil"
-	"testing"
 )
 
 func TestDeleteTemplateSoftDeletesExercises(t *testing.T) {

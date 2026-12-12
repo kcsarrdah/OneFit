@@ -2,8 +2,9 @@ package services
 
 import (
 	"fmt"
-	"onefit/backend/models"
 	"time"
+
+	"onefit/backend/models"
 
 	"gorm.io/gorm"
 )

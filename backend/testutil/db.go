@@ -3,8 +3,9 @@ package testutil
 
 import (
 	"fmt"
-	"onefit/backend/models"
 	"testing"
+
+	"onefit/backend/models"
 
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"

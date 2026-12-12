@@ -2,9 +2,10 @@ package controllers
 
 import (
 	"net/http"
-	"onefit/backend/models"
 	"strconv"
 	"time"
+
+	"onefit/backend/models"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -26,7 +27,7 @@ type LogWaterInput struct {
 
 // LogWater saves a new water intake entry
 func (wc *WaterController) LogWater(c *gin.Context) {
-	userId := c.GetUint("userId") // From auth middleware
+	userID := c.GetUint("userId") // From auth middleware
 
 	var input LogWaterInput
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -50,7 +51,7 @@ func (wc *WaterController) LogWater(c *gin.Context) {
 
 	// Create water log record
 	waterLog := models.WaterLog{
-		UserID:   userId,
+		UserID:   userID,
 		Amount:   input.Amount,
 		LoggedAt: loggedAt,
 	}
@@ -69,12 +70,12 @@ func (wc *WaterController) LogWater(c *gin.Context) {
 
 // GetWaterLogs returns the user's water intake history
 func (wc *WaterController) GetWaterLogs(c *gin.Context) {
-	userId := c.GetUint("userId") // From auth middleware
+	userID := c.GetUint("userId") // From auth middleware
 
 	// Optional query parameters for filtering
 	date := c.Query("date") // Format: YYYY-MM-DD
 
-	query := wc.db.Where("user_id = ?", userId)
+	query := wc.db.Where("user_id = ?", userID)
 
 	// Filter by date if provided
 	if date != "" {
@@ -108,11 +109,11 @@ func (wc *WaterController) GetWaterLogs(c *gin.Context) {
 }
 
 func (wc *WaterController) DeleteLatestWaterLog(c *gin.Context) {
-	userId := c.GetUint("userId") // From auth middleware
+	userID := c.GetUint("userId") // From auth middleware
 
 	// Find the most recent water log for this user
 	var waterLog models.WaterLog
-	result := wc.db.Where("user_id = ?", userId).Order("logged_at desc, created_at desc").First(&waterLog)
+	result := wc.db.Where("user_id = ?", userID).Order("logged_at desc, created_at desc").First(&waterLog)
 	if result.Error != nil {
 		if result.Error == gorm.ErrRecordNotFound {
 			c.JSON(http.StatusNotFound, gin.H{"error": "No water logs found to delete"})
@@ -136,11 +137,11 @@ func (wc *WaterController) DeleteLatestWaterLog(c *gin.Context) {
 
 // DeleteWaterLog removes a water log entry
 func (wc *WaterController) DeleteWaterLog(c *gin.Context) {
-	userId := c.GetUint("userId") // From auth middleware
-	logId := c.Param("id")
+	userID := c.GetUint("userId") // From auth middleware
+	logID := c.Param("id")
 
-	// Convert logId to uint
-	id, err := strconv.ParseUint(logId, 10, 32)
+	// Convert logID to uint
+	id, err := strconv.ParseUint(logID, 10, 32)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid log ID"})
 		return
@@ -148,7 +149,7 @@ func (wc *WaterController) DeleteWaterLog(c *gin.Context) {
 
 	// Check if the log exists and belongs to the user
 	var waterLog models.WaterLog
-	result := wc.db.Where("id = ? AND user_id = ?", uint(id), userId).First(&waterLog)
+	result := wc.db.Where("id = ? AND user_id = ?", uint(id), userID).First(&waterLog)
 	if result.Error != nil {
 		if result.Error == gorm.ErrRecordNotFound {
 			c.JSON(http.StatusNotFound, gin.H{"error": "Water log not found"})

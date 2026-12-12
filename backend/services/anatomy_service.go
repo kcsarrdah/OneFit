@@ -4,10 +4,11 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
-	"onefit/backend/data"
-	"onefit/backend/models"
 	"slices"
 	"strings"
+
+	"onefit/backend/data"
+	"onefit/backend/models"
 )
 
 var ErrMuscleNotFound = errors.New("muscle not found")

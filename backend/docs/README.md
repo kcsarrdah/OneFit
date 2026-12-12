@@ -6,6 +6,7 @@ Per-file documentation for the OneFit Go backend. `backend/docs/` mirrors the so
 - [_TEMPLATE.md](_TEMPLATE.md): the template every doc follows.
 - [tests/README.md](tests/README.md): test coverage and how to run tests.
 - [../README.md](../README.md): what the backend is and how to run it.
+- [`../.golangci.yml`](../.golangci.yml): golangci-lint v2 config (govet, staticcheck, errcheck, ineffassign, unused, revive, misspell; gofmt + goimports). CI's Backend job runs it on every push and PR; `golangci-lint run` locally.
 
 ## Architecture
 
@@ -62,7 +63,7 @@ Secrets: `backend/.env` and the Firebase service-account JSON are git-ignored.
 
 ### Middleware
 
-- [middleware/auth.md](middleware/auth.md): Firebase token check and user loading; `DEV_MODE` bypass.
+- [middleware/auth.md](middleware/auth.md): Firebase token check and user loading; `devMode` bypass.
 
 ### Controllers
 

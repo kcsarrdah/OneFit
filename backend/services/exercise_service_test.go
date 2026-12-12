@@ -2,10 +2,11 @@ package services
 
 import (
 	"errors"
-	"onefit/backend/models"
-	"onefit/backend/testutil"
 	"reflect"
 	"testing"
+
+	"onefit/backend/models"
+	"onefit/backend/testutil"
 )
 
 func exerciseNames(exercises []models.Exercise) []string {

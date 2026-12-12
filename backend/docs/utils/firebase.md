@@ -14,7 +14,7 @@ func GetFirebaseUser(uid string) (*auth.UserRecord, error)
 
 ## How it works
 
-- `InitFirebase` reads the service-account file path from `FIREBASE_CREDENTIALS_PATH` (default `serviceAccountKey.json`, relative to the working directory), creates the app and auth client, and stores them in package globals.
+- `InitFirebase` reads the service-account file path from `FIREBASE_CREDENTIALS_PATH` (default `serviceAccountKey.json`, relative to the working directory), creates the app and auth client, and keeps the auth client in a package global.
 - `VerifyFirebaseToken` calls `authClient.VerifyIDToken` (signature, expiry, audience; no revocation check). Returns `"firebase not initialized"` if init failed.
 - `GetFirebaseUser` fetches a user record by UID.
 
