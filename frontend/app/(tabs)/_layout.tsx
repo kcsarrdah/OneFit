@@ -10,56 +10,51 @@ export default function TabLayout() {
 
   return (
     <SidebarLayout>
-    <Tabs
-      tabBar={(props) => <ScrollableTabBar {...props} />}
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].foreground,
-        tabBarInactiveTintColor: Colors[colorScheme ?? 'light'].tabIconDefault,
-        headerShown: false,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
+      <Tabs
+        tabBar={(props) => <ScrollableTabBar {...props} />}
+        screenOptions={{
+          tabBarActiveTintColor: Colors[colorScheme ?? 'light'].foreground,
+          tabBarInactiveTintColor: Colors[colorScheme ?? 'light'].tabIconDefault,
+          headerShown: false,
         }}
-      />
-      <Tabs.Screen
-        name="fasting"
-        options={{
-          title: 'Fasting',
-        }}
-      />
-      <Tabs.Screen
-        name="water"
-        options={{
-          title: 'Water',
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-        }}
-      />
-      <Tabs.Screen
-        name="habits"
-        options={{
-          title: 'Habits',
-        }}
-      />
-      <Tabs.Screen
-        name="nutrition"
-        options={{
-          title: 'Nutrition',
-        }}
-      />
-      <Tabs.Screen
-        name="workouts"
-        options={{
-          title: 'Workouts',
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: 'Home',
+          }}
+        />
+        <Tabs.Screen
+          name="fasting"
+          options={{
+            title: 'Fasting',
+          }}
+        />
+        <Tabs.Screen
+          name="water"
+          options={{
+            title: 'Water',
+          }}
+        />
+        <Tabs.Screen
+          name="habits"
+          options={{
+            title: 'Habits',
+          }}
+        />
+        <Tabs.Screen
+          name="nutrition"
+          options={{
+            title: 'Nutrition',
+          }}
+        />
+        <Tabs.Screen
+          name="workouts"
+          options={{
+            title: 'Workouts',
+          }}
+        />
+      </Tabs>
     </SidebarLayout>
   );
 }

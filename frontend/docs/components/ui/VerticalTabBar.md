@@ -43,5 +43,5 @@ none.
   [+not-found](../../app/+not-found.md). The route strings are cast
   `as Href` because typed routes do not know them.
 - Only Workouts reads `currentSidebarOption`. On Fasting, Water, Nutrition,
-  Home, Habits and Explore the items highlight but change nothing.
+  Home and Habits the items highlight but change nothing.
 - The name is historical: it is no longer a full sidebar but the rail.

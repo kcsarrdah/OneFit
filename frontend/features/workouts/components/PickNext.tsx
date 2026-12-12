@@ -30,14 +30,27 @@ interface PickNextProps {
   onFinish: () => void;
 }
 
-export function PickNext({ options, muscleGroup, onMuscleGroup, query, onQuery, onPick, setsLogged, onFinish }: PickNextProps) {
+export function PickNext({
+  options,
+  muscleGroup,
+  onMuscleGroup,
+  query,
+  onQuery,
+  onPick,
+  setsLogged,
+  onFinish,
+}: PickNextProps) {
   const colors = Colors.dark;
   const insets = useSafeAreaInsets();
   const searching = query.trim().length > 0;
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 160 }]} keyboardShouldPersistTaps="handled" onScrollBeginDrag={tuckRail}>
+      <ScrollView
+        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 160 }]}
+        keyboardShouldPersistTaps="handled"
+        onScrollBeginDrag={tuckRail}
+      >
         <Text style={[styles.title, { color: colors.foreground }]} accessibilityRole="header">
           What&apos;s next?
         </Text>
@@ -56,12 +69,12 @@ export function PickNext({ options, muscleGroup, onMuscleGroup, query, onQuery, 
                 accessibilityState={{ selected: active }}
                 style={[
                   styles.chip,
-                  active
-                    ? { backgroundColor: colors.foreground }
-                    : { borderColor: colors.input, borderWidth: 1 },
+                  active ? { backgroundColor: colors.foreground } : { borderColor: colors.input, borderWidth: 1 },
                 ]}
               >
-                <Text style={[styles.chipText, { color: active ? colors.background : colors.foreground }]}>{group ?? 'All'}</Text>
+                <Text style={[styles.chipText, { color: active ? colors.background : colors.foreground }]}>
+                  {group ?? 'All'}
+                </Text>
               </Pressable>
             );
           })}
@@ -79,7 +92,9 @@ export function PickNext({ options, muscleGroup, onMuscleGroup, query, onQuery, 
               <View style={styles.rowText}>
                 <Text style={[styles.rowTitle, { color: colors.foreground }]}>{exercise.name}</Text>
                 <Text style={[styles.rowSub, { color: colors.mutedForeground }]} numberOfLines={1}>
-                  {last ? `Last: ${formatSets(last.sets.slice(0, 1))} · ${relativeDay(last.date)}` : `New · ${exercise.equipment ?? exercise.muscleGroup}`}
+                  {last
+                    ? `Last: ${formatSets(last.sets.slice(0, 1))} · ${relativeDay(last.date)}`
+                    : `New · ${exercise.equipment ?? exercise.muscleGroup}`}
                 </Text>
               </View>
               {setsToday > 0 ? (

@@ -7,7 +7,7 @@ sidebar option is selected, the sidebar's options per mode, and focus mode.
 
 ## Public API
 
-Types: `NavigationMode` (`'home' | 'fasting' | 'water' | 'workouts' | 'habits' | 'nutrition' | 'explore'`),
+Types: `NavigationMode` (`'home' | 'fasting' | 'water' | 'workouts' | 'habits' | 'nutrition'`),
 `SidebarOption { id, label, icon, route, badge? }`,
 `NavigationConfig { mode, title, icon, globalOptions, modeSpecificOptions }`.
 
@@ -36,7 +36,6 @@ Sidebar options per mode (ids):
 | workouts | workout, routines, exercises, workout-history |
 | habits | dashboard, new-habit, categories |
 | nutrition | log, search, recipes, macros |
-| explore | discover, community, challenges |
 | all (global) | analytics (`/analytics`), settings (`/settings`) |
 
 ## How it works

@@ -14,6 +14,7 @@ the workout screens filter by.
 | `ROUTINE_CATEGORIES` | Full Body, Upper Body, Lower Body, Strength, Cardio, HIIT (form order) |
 | `ROUTINE_FILTERS` | `'All'` + `ROUTINE_CATEGORIES` (Routines screen chips) |
 | `EXERCISES` | 22 exercises: Chest 5, Back 4, Shoulders 3, Arms 3, Legs 4, Core 3, with ids such as `bench-press`, `squat`, `plank` and their equipment |
+| `WORKOUT_STORAGE_KEYS` | AsyncStorage keys `history` (`workout_history`) and `currentSession` (`workout_current_session`); Home reads them too |
 | `WORKOUT_ROUTINES` | 5 starters: Beginner Full Body (45 min), Upper Body Strength (60), Leg Day Crusher (50), Quick HIIT (20), Chest Focus (40) |
 
 ## How it works

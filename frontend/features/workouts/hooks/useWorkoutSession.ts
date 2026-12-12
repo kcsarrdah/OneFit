@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAsyncStorage } from '@/hooks/useAsyncStorage';
 import { routineEntries, withLoggedSet, withoutLastSet } from '../lib/session';
 import type { Exercise, WorkoutExercise } from '../types';
+import { WORKOUT_STORAGE_KEYS } from '../constants';
 
 /**
  * @file useWorkoutSession.ts
@@ -9,7 +10,7 @@ import type { Exercise, WorkoutExercise } from '../types';
  * device after every change so nothing is lost if the app closes.
  */
 
-const STORAGE_KEY = 'workout_current_session';
+const STORAGE_KEY = WORKOUT_STORAGE_KEYS.currentSession;
 
 interface WorkoutSessionState {
   exercises: WorkoutExercise[];

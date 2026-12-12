@@ -6,7 +6,7 @@ import 'react-native-reanimated';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ThemeProvider as CustomThemeProvider } from '@/contexts/ThemeContext';
-import { NavigationProvider, useNavigation } from '@/contexts/NavigationContext';
+import { NavigationProvider } from '@/contexts/NavigationContext';
 import { Oswald_600SemiBold, Oswald_700Bold } from '@expo-google-fonts/oswald';
 import { Colors } from '@/constants/Colors';
 
@@ -43,18 +43,11 @@ function RootLayoutContent() {
   );
 }
 
-/** The header steps aside in focus mode (e.g. while logging a set). */
+/** The tabs draw their own header (AppHeader), which steps aside in focus mode. */
 function AppStack() {
-  const { focusMode } = useNavigation();
   return (
     <Stack>
-      <Stack.Screen
-        name="(tabs)"
-        options={{
-          headerShown: !focusMode,
-          title: 'OneFit',
-        }}
-      />
+      <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'OneFit' }} />
       <Stack.Screen name="+not-found" />
     </Stack>
   );

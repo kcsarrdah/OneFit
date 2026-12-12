@@ -22,9 +22,9 @@ constants/               Colors (iron), Fonts (Oswald)
 ```
 
 **Routes are thin.** expo-router builds routes from `app/`. Each feature tab
-file is a one-line re-export of a screen in `features/` (`fasting`, `water`,
-`nutrition`, `workouts`). Home (`index`), Explore and Habits are still
-placeholders with their content inline.
+file is a one-line re-export of a screen in `features/` (`home`, `fasting`,
+`water`, `nutrition`, `workouts`). Habits is still a placeholder with its
+content inline.
 
 **Feature folders.** `features/<feature>/` owns everything for one product
 area: `screens/` (compose, little logic), `components/`, `hooks/` (state and
@@ -35,9 +35,10 @@ Code shared by several features goes to `components/ui`, `hooks/`,
 
 **Navigation.** Three layers, all floating:
 
-- The **stack header** ("OneFit") from [app/_layout](app/_layout.md).
+- The **"OneFit" header** ([AppHeader](components/ui/AppHeader.md)), drawn by
+  [SideBarLayout](components/ui/SideBarLayout.md) and left out in focus mode.
 - The **liquid glass tab bar** ([ScrollableTabBar](components/ui/ScrollableTabBar.md))
-  along the bottom: seven tabs, horizontally scrollable; it scrolls the
+  along the bottom: six tabs (Home, Fasting, Water, Habits, Nutrition, Workouts), horizontally scrollable; it scrolls the
   active tab into view.
 - The **section rail** ([VerticalTabBar](components/ui/VerticalTabBar.md) →
   [SectionRail](components/ui/SectionRail.md)): slim liquid-glass icons on
@@ -75,7 +76,7 @@ loaded in `app/_layout`); body text is the platform sans. Newer screens use
 |---|---|---|
 | Workouts | `workout_current_session`, `workout_history`, `custom-routines`, `workout_weight_unit` | [useWorkoutSession](features/workouts/hooks/useWorkoutSession.md), [useWorkoutHistory](features/workouts/hooks/useWorkoutHistory.md), [useCustomRoutines](features/workouts/hooks/useCustomRoutines.md), [useWeightUnit](features/workouts/hooks/useWeightUnit.md) |
 | Fasting | `fastingTimerState` | [useFastingTimer](features/fasting/hooks/useFastingTimer.md) |
-| Water | `aquaViz_dailyGoal`, `aquaViz_defaultLogAmount`, `aquaViz_currentIntake`, `aquaViz_intakeDate`, `aquaViz_hydrationHistory`, `aquaViz_dayKeys` | [useHydration](features/water/hooks/useHydration.md) |
+| Water | `aquaViz_dailyGoal`, `aquaViz_defaultLogAmount`, `aquaViz_currentIntake`, `aquaViz_intakeDate`, `aquaViz_hydrationHistory`, `aquaViz_dayKeys` | [hydrationStore](features/water/lib/hydrationStore.md) |
 | Theme | `theme-preference` (stored, not applied) | [ThemeContext](contexts/ThemeContext.md) |
 
 **Backend.** The app does not use the Go backend yet, with one exception:
@@ -136,9 +137,8 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [_layout.md](app/_layout.md): providers, fonts, navigation theme, header hidden in focus mode.
 - [+html.md](app/+html.md): web export root HTML; PWA meta tags, manifest, touch icon.
 - [+not-found.md](app/+not-found.md): unknown-route screen.
-- [(tabs)/_layout.md](app/(tabs)/_layout.md): the seven tabs, glass tab bar, sidebar layout.
-- [(tabs)/index.md](app/(tabs)/index.md): Home, Expo template placeholder.
-- [(tabs)/explore.md](app/(tabs)/explore.md): Explore, Expo template placeholder.
+- [(tabs)/_layout.md](app/(tabs)/_layout.md): the six tabs, glass tab bar, header and section rail.
+- [(tabs)/index.md](app/(tabs)/index.md): Home route (re-exports HomeScreen).
 - [(tabs)/habits.md](app/(tabs)/habits.md): Habits placeholder.
 - [(tabs)/fasting.md](app/(tabs)/fasting.md): re-exports `FastingScreen`.
 - [(tabs)/water.md](app/(tabs)/water.md): re-exports `WaterScreen`.
@@ -147,10 +147,6 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 
 ### `components/`
 
-- [Collapsible.md](components/Collapsible.md): template toggle section (Explore only).
-- [ExternalLink.md](components/ExternalLink.md): template in-app browser link (Explore only).
-- [HelloWave.md](components/HelloWave.md): template waving hand (Home).
-- [ParallaxScrollView.md](components/ParallaxScrollView.md): template parallax header (Home, Explore).
 - [ThemedText.md](components/ThemedText.md): `Text` with theme colour and five types.
 - [ThemedView.md](components/ThemedView.md): `View` with theme background.
 
@@ -170,7 +166,8 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [RadioGroup.md](components/ui/RadioGroup.md): radio buttons via context.
 - [ScreenTitle.md](components/ui/ScreenTitle.md): Oswald screen title.
 - [ScrollableTabBar.md](components/ui/ScrollableTabBar.md): floating glass tab bar, scrolls to the active tab.
-- [SideBarLayout.md](components/ui/SideBarLayout.md): wraps tabs with the sidebar.
+- [SideBarLayout.md](components/ui/SideBarLayout.md): the tabs' frame: header, then content with the rail.
+- [AppHeader.md](components/ui/AppHeader.md): the "OneFit" bar (replaces the native header).
 - [Stepper.md](components/ui/Stepper.md): minus/plus pill.
 - [SwipeToConfirm.md](components/ui/SwipeToConfirm.md): Robinhood-style swipe up to confirm.
 - [TabBarBackground.md](components/ui/TabBarBackground.md): template tab background; `useBottomTabOverflow` (0).
@@ -248,6 +245,15 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [lib/format.md](features/fasting/lib/format.md): time formats and progress.
 - [lib/restore.md](features/fasting/lib/restore.md): resume or complete a stored fast at launch.
 
+### `features/home/`
+
+- [screens/HomeScreen.md](features/home/screens/HomeScreen.md): greeting, date, Workout / Nutrition / Water cards.
+- [components/HomeCard.md](features/home/components/HomeCard.md): one tracker card (label, status, detail, link or action).
+- [components/WorkoutCard.md](features/home/components/WorkoutCard.md): not started + Start, in progress, done.
+- [components/WaterCard.md](features/home/components/WaterCard.md): intake of goal, bar, + 250.
+- [hooks/useTodayWorkout.md](features/home/hooks/useTodayWorkout.md): reads Workouts' storage on focus and on return to the app.
+- [lib/today.md](features/home/lib/today.md): greeting, date line, today's workout state.
+
 ### `features/water/`
 
 - [constants.md](features/water/constants.md): defaults and storage keys.
@@ -256,6 +262,7 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [components/ResetIntake.md](features/water/components/ResetIntake.md): quiet Reset with confirmation.
 - [hooks/useHydration.md](features/water/hooks/useHydration.md): intake, local-day rollover, history.
 - [lib/hydration.md](features/water/lib/hydration.md): local day key and migration, rollover, fill fraction, history.
+- [lib/hydrationStore.md](features/water/lib/hydrationStore.md): the one shared copy of today's water; loads and saves it.
 
 ### `features/nutrition/`
 
@@ -276,7 +283,9 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [features/fasting/hooks/useFastingTimer.test.md](__tests__/features/fasting/hooks/useFastingTimer.test.md): timer hook.
 - [features/fasting/hooks/useFastCompletion.test.md](__tests__/features/fasting/hooks/useFastCompletion.test.md): completion hook, mocked fetch.
 - [features/water/lib/hydration.test.md](__tests__/features/water/lib/hydration.test.md): hydration helpers.
-- [features/water/hooks/useHydration.test.md](__tests__/features/water/hooks/useHydration.test.md): water hook, rollover past midnight.
+- [features/water/hooks/useHydration.test.md](__tests__/features/water/hooks/useHydration.test.md): water hook, rollover past midnight, copies in step.
+- [features/home/hooks/useTodayWorkout.test.md](__tests__/features/home/hooks/useTodayWorkout.test.md): Home starts the new day on return to the app.
+- [features/home/lib/today.test.md](__tests__/features/home/lib/today.test.md): greeting, date line, today's workout.
 
 ### Other
 
