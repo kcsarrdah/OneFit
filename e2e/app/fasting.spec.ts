@@ -5,8 +5,10 @@ test.describe('Fasting', () => {
   test('start, end early after confirming, and save the fast', async ({ page }) => {
     // Saving posts to the API; stub it and keep what the app sent.
     const saved: unknown[] = [];
+    const origins: string[] = [];
     await page.route('**/api/fasts', async (route) => {
       saved.push(route.request().postDataJSON());
+      origins.push(new URL(route.request().url()).origin);
       await route.fulfill({ status: 201, json: { id: 1 } });
     });
 
@@ -36,6 +38,8 @@ test.describe('Fasting', () => {
     await expect(page.getByRole('heading', { name: 'Fast done' })).toBeHidden();
     await expect(page.getByRole('button', { name: 'Start fast' })).toBeVisible();
     expect(saved).toHaveLength(1);
+    // A build with no API configured must not send the fast to another server.
+    expect(origins).toEqual([new URL(page.url()).origin]);
     expect(saved[0]).toMatchObject({ goalDurationSeconds: 16 * 3600, notes: 'e2e fast' });
   });
 

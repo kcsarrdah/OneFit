@@ -41,5 +41,5 @@ None. Checked by hand: `/manifest.json` and `/apple-touch-icon.png` return
 
 - The icon is not on the OneFit Design canvas yet; replace it when a real
   app icon is designed (and update `assets/images/icon.png` to match).
-- No service worker: the app needs the network on first open, then the
-  browser cache. Data does not need the network (it is in localStorage).
+- No service worker: opening the app needs the network every time. Data does
+  not (it is in localStorage).

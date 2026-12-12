@@ -86,9 +86,9 @@ surviving a reload. The app e2e suite (8 tests) passes against it.
 | All tabs, swipe to log, steppers, water, fasting timer, history | **Haptics**: no vibration API in iOS Safari; the app skips haptics on web |
 | Liquid glass panels (CSS `backdrop-filter`) | **Notifications** from `expo-notifications` (fasting reminders) do not fire on web |
 | Oswald display type, dark theme, safe areas (`viewport-fit=cover`) | **SF Symbols**: web uses the Material icon fallbacks (`IconSymbol`) |
-| Offline use after the first load, as long as the browser cache holds | **No service worker** yet: the very first open needs the network |
+| Logged data is kept on the phone, so it needs no server | **No offline start**: there is no service worker, so opening the app needs a connection |
 | | No widgets, Live Activities, HealthKit, or background tasks |
-| | Saving a finished fast POSTs to `localhost:3000`; it fails on the phone, as it does today in development |
+| | **Saving a finished fast fails**: no API is deployed, and no error message shows. Use Discard to close the screen. The fast is not kept |
 
 The production build logs React error #419 (a Suspense boundary falls back to
 client rendering) once on load. It was there before these changes and the app

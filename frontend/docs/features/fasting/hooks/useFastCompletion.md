@@ -31,7 +31,9 @@ Content-Type: application/json
 ```
 
 with a 10 s `AbortSignal.timeout`. `API_BASE` is `http://localhost:3000` in
-development (`__DEV__`) and the placeholder `https://your-api.com` otherwise.
+development (`__DEV__`). In a build it is `EXPO_PUBLIC_API_URL`, read when the
+app is built. If that is not set, the path is relative, so the request goes to
+the site the app is served from and nowhere else.
 On 2xx: toast "Fast Saved!" with [formatFastLength](../lib/format.md), close.
 On error or timeout: destructive toast "Save Failed", the dialog stays open.
 
@@ -62,7 +64,6 @@ on-device.
 - The toasts are invisible because no [Toaster](../../../components/ui/Toaster.md)
   is mounted; the user sees no success or failure message.
 - `localhost` is unreachable from a physical device or the Android emulator
-  (`10.0.2.2`). `API_BASE` should come from config (`EXPO_PUBLIC_*`), as the
-  TODO says.
+  (`10.0.2.2`).
 - `AbortSignal.timeout` is missing on some React Native engines; if absent,
   `saveFast` throws before `fetch` and reports a failed save.

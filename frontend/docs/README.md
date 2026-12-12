@@ -80,7 +80,8 @@ loaded in `app/_layout`); body text is the platform sans. Newer screens use
 
 **Backend.** The app does not use the Go backend yet, with one exception:
 saving a completed fast POSTs to `http://localhost:3000/api/fasts` in
-development ([useFastCompletion](features/fasting/hooks/useFastCompletion.md)).
+development, or to `EXPO_PUBLIC_API_URL` in a build
+([useFastCompletion](features/fasting/hooks/useFastCompletion.md)).
 That call cannot succeed today: the endpoint requires a Firebase token the
 app does not have, and the path lacks the trailing slash. There is no auth,
 sync or API client in the app.
