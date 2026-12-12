@@ -1,4 +1,3 @@
-
 /**
  * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
  * Based on a comprehensive design system with semantic color naming.
@@ -9,18 +8,18 @@
 const ironAccent = '#ff6a1f';
 export const WaterColors = {
   // Core water colors (same in light and dark)
-  primary: '#1E88E5',      // Main water blue
-  secondary: '#42A5F5',    // Medium water blue  
-  light: '#64B5F6',        // Light water blue
-  surface: '#90CAF9',      // Water surface
-  drop: '#0D47A1',         // Water droplet
-  
+  primary: '#1E88E5', // Main water blue
+  secondary: '#42A5F5', // Medium water blue
+  light: '#64B5F6', // Light water blue
+  surface: '#90CAF9', // Water surface
+  drop: '#0D47A1', // Water droplet
+
   // Progress states (same in both modes)
-  empty: '#E0E0E0',        // Empty/no water
-  low: '#FF9800',          // Warning orange
-  medium: '#2196F3',       // Progress blue
-  high: '#1976D2',         // Good blue
-  full: '#0D47A1',         // Complete deep blue
+  empty: '#E0E0E0', // Empty/no water
+  low: '#FF9800', // Warning orange
+  medium: '#2196F3', // Progress blue
+  high: '#1976D2', // Good blue
+  full: '#0D47A1', // Complete deep blue
 };
 
 const iron = {

@@ -32,19 +32,25 @@ export function useWorkoutHistory() {
     loadWorkoutHistory();
   }, [loadWorkoutHistory]);
 
-  const saveWorkout = useCallback(async (exercises: WorkoutExercise[], duration: number, weightUnit: WeightUnit) => {
-    const saved = buildSavedWorkout(exercises, duration, weightUnit);
-    const updated = [saved, ...workoutHistory];
-    await setItem(STORAGE_KEY, updated);
-    setWorkoutHistory(updated);
-    return saved;
-  }, [workoutHistory, setItem]);
+  const saveWorkout = useCallback(
+    async (exercises: WorkoutExercise[], duration: number, weightUnit: WeightUnit) => {
+      const saved = buildSavedWorkout(exercises, duration, weightUnit);
+      const updated = [saved, ...workoutHistory];
+      await setItem(STORAGE_KEY, updated);
+      setWorkoutHistory(updated);
+      return saved;
+    },
+    [workoutHistory, setItem],
+  );
 
-  const deleteWorkout = useCallback(async (workoutId: string) => {
-    const updated = workoutHistory.filter((workout) => workout.id !== workoutId);
-    await setItem(STORAGE_KEY, updated);
-    setWorkoutHistory(updated);
-  }, [workoutHistory, setItem]);
+  const deleteWorkout = useCallback(
+    async (workoutId: string) => {
+      const updated = workoutHistory.filter((workout) => workout.id !== workoutId);
+      await setItem(STORAGE_KEY, updated);
+      setWorkoutHistory(updated);
+    },
+    [workoutHistory, setItem],
+  );
 
   const stats = useMemo(() => overallStats(workoutHistory), [workoutHistory]);
 

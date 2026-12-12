@@ -19,20 +19,8 @@ export const Label = React.forwardRef<Text, LabelProps>(
     // If onPress is provided, wrap in TouchableOpacity
     if (onPress) {
       return (
-        <TouchableOpacity
-          onPress={onPress}
-          disabled={disabled}
-          style={[styles.container, style]}
-          {...props}
-        >
-          <Text
-            ref={ref}
-            style={[
-              styles.text,
-              { color: disabled ? disabledColor : textColor },
-              textStyle,
-            ]}
-          >
+        <TouchableOpacity onPress={onPress} disabled={disabled} style={[styles.container, style]} {...props}>
+          <Text ref={ref} style={[styles.text, { color: disabled ? disabledColor : textColor }, textStyle]}>
             {children}
           </Text>
         </TouchableOpacity>
@@ -41,19 +29,11 @@ export const Label = React.forwardRef<Text, LabelProps>(
 
     // Otherwise, just render Text
     return (
-      <Text
-        ref={ref}
-        style={[
-          styles.text,
-          { color: disabled ? disabledColor : textColor },
-          textStyle,
-        ]}
-        {...props}
-      >
+      <Text ref={ref} style={[styles.text, { color: disabled ? disabledColor : textColor }, textStyle]} {...props}>
         {children}
       </Text>
     );
-  }
+  },
 );
 
 Label.displayName = 'Label';

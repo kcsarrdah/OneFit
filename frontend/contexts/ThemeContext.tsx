@@ -17,7 +17,7 @@ const THEME_STORAGE_KEY = 'theme-preference';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [themePreference, setThemePreferenceState] = useState<ThemePreference>('system');
-  
+
   // Determine actual color scheme based on preference
   // Dark only: the stored preference is kept for later, but not applied.
   const colorScheme = 'dark' as ColorScheme;
@@ -34,7 +34,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         console.log('Error loading theme preference:', error);
       }
     };
-    
+
     loadThemePreference();
   }, []);
 
@@ -55,12 +55,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <ThemeContext.Provider 
-      value={{ 
-        colorScheme, 
-        themePreference, 
-        setThemePreference, 
-        toggleTheme 
+    <ThemeContext.Provider
+      value={{
+        colorScheme,
+        themePreference,
+        setThemePreference,
+        toggleTheme,
       }}
     >
       {children}

@@ -1,13 +1,5 @@
 import React from 'react';
-import { 
-  TextInput, 
-  StyleSheet, 
-  View, 
-  TextInputProps,
-  ViewStyle,
-  TextStyle,
-  Platform
-} from 'react-native';
+import { TextInput, StyleSheet, View, TextInputProps, ViewStyle, TextStyle, Platform } from 'react-native';
 import { useThemeColor } from '../../hooks/useThemeColor';
 
 interface InputProps extends Omit<TextInputProps, 'style'> {
@@ -17,14 +9,7 @@ interface InputProps extends Omit<TextInputProps, 'style'> {
 }
 
 export const Input = React.forwardRef<TextInput, InputProps>(
-  ({ 
-    containerStyle, 
-    inputStyle, 
-    error,
-    placeholder,
-    editable = true,
-    ...props 
-  }, ref) => {
+  ({ containerStyle, inputStyle, error, placeholder, editable = true, ...props }, ref) => {
     const backgroundColor = useThemeColor({}, 'background');
     const borderColor = useThemeColor({}, 'border');
     const textColor = useThemeColor({}, 'text');
@@ -52,7 +37,7 @@ export const Input = React.forwardRef<TextInput, InputProps>(
         />
       </View>
     );
-  }
+  },
 );
 
 Input.displayName = 'Input';

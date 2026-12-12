@@ -24,9 +24,7 @@ interface RoutineDetailsStepProps {
 
 export function RoutineDetailsStep({ details, onChange }: RoutineDetailsStepProps) {
   const colors = Colors.dark;
-  const label = (text: string) => (
-    <ThemedText style={[styles.label, { color: colors.foreground }]}>{text}</ThemedText>
-  );
+  const label = (text: string) => <ThemedText style={[styles.label, { color: colors.foreground }]}>{text}</ThemedText>;
   const radios = (options: readonly string[]) =>
     options.map((option) => (
       <View key={option} style={styles.radioRow}>

@@ -118,7 +118,12 @@ export function CreateCustomRoutineModal({ visible, onClose, onCreateRoutine }: 
             ) : (
               <View style={styles.footerButtons}>
                 {footerButton('Back', () => setCurrentStep(1), false)}
-                {footerButton(isLoading ? 'Creating...' : 'Create Routine', handleSubmit, true, !isFormValid || isLoading)}
+                {footerButton(
+                  isLoading ? 'Creating...' : 'Create Routine',
+                  handleSubmit,
+                  true,
+                  !isFormValid || isLoading,
+                )}
               </View>
             )}
           </View>

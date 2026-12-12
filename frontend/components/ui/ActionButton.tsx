@@ -20,7 +20,14 @@ interface ActionButtonProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function ActionButton({ label, onPress, inverted = false, disabled = false, accessibilityLabel, style }: ActionButtonProps) {
+export function ActionButton({
+  label,
+  onPress,
+  inverted = false,
+  disabled = false,
+  accessibilityLabel,
+  style,
+}: ActionButtonProps) {
   const colors = Colors.dark;
   const fill = inverted ? colors.background : colors.accent;
   const ink = inverted ? colors.accent : colors.accentForeground;

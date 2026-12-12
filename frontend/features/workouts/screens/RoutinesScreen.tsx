@@ -48,7 +48,11 @@ export function RoutinesScreen({ onStartRoutine }: RoutinesScreenProps) {
           onPress={() => setShowCreateModal(true)}
           accessibilityRole="button"
           accessibilityLabel="New routine"
-          style={({ pressed }) => [styles.pill, { borderColor: colors.input }, pressed && { backgroundColor: colors.secondary }]}
+          style={({ pressed }) => [
+            styles.pill,
+            { borderColor: colors.input },
+            pressed && { backgroundColor: colors.secondary },
+          ]}
         >
           <Text style={[styles.pillText, { color: colors.foreground }]}>+ New</Text>
         </Pressable>
@@ -70,10 +74,14 @@ export function RoutinesScreen({ onStartRoutine }: RoutinesScreenProps) {
               accessibilityState={{ selected }}
               style={[
                 styles.pill,
-                selected ? { backgroundColor: colors.foreground, borderColor: colors.foreground } : { borderColor: colors.input },
+                selected
+                  ? { backgroundColor: colors.foreground, borderColor: colors.foreground }
+                  : { borderColor: colors.input },
               ]}
             >
-              <Text style={[styles.pillText, { color: selected ? colors.background : colors.foreground }]}>{option}</Text>
+              <Text style={[styles.pillText, { color: selected ? colors.background : colors.foreground }]}>
+                {option}
+              </Text>
             </Pressable>
           );
         })}

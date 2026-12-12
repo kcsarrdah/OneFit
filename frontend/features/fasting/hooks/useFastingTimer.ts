@@ -25,7 +25,7 @@ export function useFastingTimer({ goalDurationSeconds, onComplete }: UseFastingT
   const [isActive, setIsActive] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [startTime, setStartTime] = useState<number | null>(null);
-  
+
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const appStateRef = useRef(AppState.currentState);
   // The load effect must not re-run when the parent passes a new callback.
@@ -77,21 +77,24 @@ export function useFastingTimer({ goalDurationSeconds, onComplete }: UseFastingT
 
   // Hand the finished fast to onComplete and clear the timer, so the screen
   // goes back to "Not started" whether it is then saved or discarded.
-  const completeState = useCallback((endTime: number) => {
-    if (!startTime) return;
-    
-    const actualDuration = Math.floor((endTime - startTime) / 1000);
-    setIsActive(false);
-    setStartTime(null);
-    setElapsedSeconds(0);
-    
-    onComplete({
-      startTime,
-      endTime,
-      actualDurationSeconds: actualDuration,
-      goalDurationSeconds
-    });
-  }, [startTime, goalDurationSeconds, onComplete]);
+  const completeState = useCallback(
+    (endTime: number) => {
+      if (!startTime) return;
+
+      const actualDuration = Math.floor((endTime - startTime) / 1000);
+      setIsActive(false);
+      setStartTime(null);
+      setElapsedSeconds(0);
+
+      onComplete({
+        startTime,
+        endTime,
+        actualDurationSeconds: actualDuration,
+        goalDurationSeconds,
+      });
+    },
+    [startTime, goalDurationSeconds, onComplete],
+  );
 
   // Timer interval
   useEffect(() => {
@@ -135,7 +138,7 @@ export function useFastingTimer({ goalDurationSeconds, onComplete }: UseFastingT
 
   const startFast = useCallback(() => {
     if (isActive) return;
-    
+
     const now = Date.now();
     setStartTime(now);
     setElapsedSeconds(0);
@@ -144,7 +147,7 @@ export function useFastingTimer({ goalDurationSeconds, onComplete }: UseFastingT
 
   const stopFast = useCallback(() => {
     if (!isActive || !startTime) return;
-    
+
     const now = Date.now();
     completeState(now);
   }, [isActive, startTime, completeState]);
@@ -153,7 +156,7 @@ export function useFastingTimer({ goalDurationSeconds, onComplete }: UseFastingT
     setIsActive(false);
     setStartTime(null);
     setElapsedSeconds(0);
-    
+
     try {
       await AsyncStorage.removeItem(TIMER_STORAGE_KEY);
     } catch (error) {
@@ -171,6 +174,6 @@ export function useFastingTimer({ goalDurationSeconds, onComplete }: UseFastingT
     startTime,
     startFast,
     stopFast,
-    resetTimer
+    resetTimer,
   };
 }

@@ -47,4 +47,3 @@ none directly.
   storage failure (e.g. `useCustomRoutines.saveCustomRoutines` updates state
   even when the write failed, and its `throw` path is unreachable).
 - A falsy stored string (`""`) reads back as `null`.
-- Lint: unused `useEffect` import.

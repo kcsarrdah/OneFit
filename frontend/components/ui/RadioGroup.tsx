@@ -1,14 +1,6 @@
 import React from 'react';
-import {
-  View,
-  TouchableOpacity,
-  StyleSheet,
-  ViewStyle,
-  TextStyle,
-  Platform,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ViewStyle } from 'react-native';
 import { useThemeColor } from '../../hooks/useThemeColor';
-import { IconSymbol } from './IconSymbol';
 
 interface RadioGroupProps {
   value?: string;
@@ -41,7 +33,7 @@ export const RadioGroup = React.forwardRef<View, RadioGroupProps>(
         </View>
       </RadioGroupContext.Provider>
     );
-  }
+  },
 );
 
 RadioGroup.displayName = 'RadioGroup';
@@ -79,24 +71,12 @@ export const RadioGroupItem = React.forwardRef<View, RadioGroupItemProps>(
         accessibilityRole="radio"
         accessibilityState={{ checked: isSelected, disabled }}
       >
-        <View
-          style={[
-            styles.radioCircle,
-            { borderColor: isSelected ? primaryColor : borderColor },
-          ]}
-        >
-          {isSelected && (
-            <View
-              style={[
-                styles.radioSelected,
-                { backgroundColor: primaryColor },
-              ]}
-            />
-          )}
+        <View style={[styles.radioCircle, { borderColor: isSelected ? primaryColor : borderColor }]}>
+          {isSelected && <View style={[styles.radioSelected, { backgroundColor: primaryColor }]} />}
         </View>
       </TouchableOpacity>
     );
-  }
+  },
 );
 
 RadioGroupItem.displayName = 'RadioGroupItem';

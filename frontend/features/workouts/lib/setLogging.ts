@@ -128,7 +128,5 @@ export function relativeDay(iso: string, now: Date = new Date()): string {
 
 /** Only the sets that were actually done, for saving a finished workout. */
 export function completedOnly(exercises: WorkoutExercise[]): WorkoutExercise[] {
-  return exercises
-    .map((ex) => ({ ...ex, sets: done(ex.sets) }))
-    .filter((ex) => ex.sets.length > 0);
+  return exercises.map((ex) => ({ ...ex, sets: done(ex.sets) })).filter((ex) => ex.sets.length > 0);
 }

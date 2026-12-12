@@ -1,0 +1,22 @@
+# Prettier skips these (it also reads .gitignore). Config: ../.prettierrc.
+docs
+*.md
+package-lock.json
+assets
+
+# TODO(format): files the Home-screen work was editing when the formatter landed.
+# Format them (`npm run format`) and delete this block once that work merges.
+app/(tabs)/index.tsx
+app/(tabs)/explore.tsx
+app/(tabs)/_layout.tsx
+contexts/NavigationContext.tsx
+features/home/
+features/workouts/components/PickNext.tsx
+components/ui/SectionRail.tsx
+lib/railVisibility.ts
+features/water/
+components/ui/ScrollableTabBar.tsx
+components/ParallaxScrollView.tsx
+components/HelloWave.tsx
+components/Collapsible.tsx
+components/ExternalLink.tsx

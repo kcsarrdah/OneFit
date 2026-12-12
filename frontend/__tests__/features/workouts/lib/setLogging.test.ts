@@ -117,7 +117,10 @@ describe('relativeDay', () => {
 
 describe('completedOnly', () => {
   it('drops unfinished sets and exercises left empty', () => {
-    const result = completedOnly([entry('squat', [set(100, 5), set(100, 5, false)]), entry('plank', [set(0, 60, false)])]);
+    const result = completedOnly([
+      entry('squat', [set(100, 5), set(100, 5, false)]),
+      entry('plank', [set(0, 60, false)]),
+    ]);
     expect(result).toHaveLength(1);
     expect(result[0].sets).toHaveLength(1);
   });

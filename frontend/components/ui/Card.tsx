@@ -1,14 +1,5 @@
 import React from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ViewStyle, 
-  TextStyle, 
-  ViewProps,
-  TextProps,
-  StyleProp
-} from 'react-native';
+import { View, Text, StyleSheet, ViewStyle, TextStyle, ViewProps, TextProps, StyleProp } from 'react-native';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Colors } from '@/constants/Colors';
 
@@ -41,7 +32,7 @@ import { Colors } from '@/constants/Colors';
  */
 
 interface CardProps extends ViewProps {
-  style?: StyleProp<ViewStyle>; 
+  style?: StyleProp<ViewStyle>;
 }
 
 interface CardTextProps extends Omit<TextProps, 'style'> {
@@ -49,104 +40,64 @@ interface CardTextProps extends Omit<TextProps, 'style'> {
   style?: StyleProp<TextStyle>;
 }
 
-export const Card = React.forwardRef<View, CardProps>(
-  ({ style, ...props }, ref) => {
-    const colorScheme = useColorScheme();
-    const colors = Colors[colorScheme ?? 'light'];
+export const Card = React.forwardRef<View, CardProps>(({ style, ...props }, ref) => {
+  const colorScheme = useColorScheme();
+  const colors = Colors[colorScheme ?? 'light'];
 
-    return (
-      <View
-        ref={ref}
-        style={[
-          styles.card,
-          {
-            backgroundColor: colors.card,
-            borderColor: colors.border,
-          },
-          style
-        ]}
-        {...props}
-      />
-    );
-  }
-);
+  return (
+    <View
+      ref={ref}
+      style={[
+        styles.card,
+        {
+          backgroundColor: colors.card,
+          borderColor: colors.border,
+        },
+        style,
+      ]}
+      {...props}
+    />
+  );
+});
 Card.displayName = 'Card';
 
-export const CardHeader = React.forwardRef<View, CardProps>(
-  ({ style, ...props }, ref) => (
-    <View
-      ref={ref}
-      style={[styles.cardHeader, style]}
-      {...props}
-    />
-  )
-);
+export const CardHeader = React.forwardRef<View, CardProps>(({ style, ...props }, ref) => (
+  <View ref={ref} style={[styles.cardHeader, style]} {...props} />
+));
 CardHeader.displayName = 'CardHeader';
 
-export const CardTitle = React.forwardRef<Text, CardTextProps>(
-  ({ style, children, ...props }, ref) => {
-    const colorScheme = useColorScheme();
-    const colors = Colors[colorScheme ?? 'light'];
+export const CardTitle = React.forwardRef<Text, CardTextProps>(({ style, children, ...props }, ref) => {
+  const colorScheme = useColorScheme();
+  const colors = Colors[colorScheme ?? 'light'];
 
-    return (
-      <Text
-        ref={ref}
-        style={[
-          styles.cardTitle,
-          { color: colors.cardForeground },
-          style
-        ]}
-        {...props}
-      >
-        {children}
-      </Text>
-    );
-  }
-);
+  return (
+    <Text ref={ref} style={[styles.cardTitle, { color: colors.cardForeground }, style]} {...props}>
+      {children}
+    </Text>
+  );
+});
 CardTitle.displayName = 'CardTitle';
 
-export const CardDescription = React.forwardRef<Text, CardTextProps>(
-  ({ style, children, ...props }, ref) => {
-    const colorScheme = useColorScheme();
-    const colors = Colors[colorScheme ?? 'light'];
+export const CardDescription = React.forwardRef<Text, CardTextProps>(({ style, children, ...props }, ref) => {
+  const colorScheme = useColorScheme();
+  const colors = Colors[colorScheme ?? 'light'];
 
-    return (
-      <Text
-        ref={ref}
-        style={[
-          styles.cardDescription,
-          { color: colors.mutedForeground },
-          style
-        ]}
-        {...props}
-      >
-        {children}
-      </Text>
-    );
-  }
-);
+  return (
+    <Text ref={ref} style={[styles.cardDescription, { color: colors.mutedForeground }, style]} {...props}>
+      {children}
+    </Text>
+  );
+});
 CardDescription.displayName = 'CardDescription';
 
-export const CardContent = React.forwardRef<View, CardProps>(
-  ({ style, ...props }, ref) => (
-    <View
-      ref={ref}
-      style={[styles.cardContent, style]}
-      {...props}
-    />
-  )
-);
+export const CardContent = React.forwardRef<View, CardProps>(({ style, ...props }, ref) => (
+  <View ref={ref} style={[styles.cardContent, style]} {...props} />
+));
 CardContent.displayName = 'CardContent';
 
-export const CardFooter = React.forwardRef<View, CardProps>(
-  ({ style, ...props }, ref) => (
-    <View
-      ref={ref}
-      style={[styles.cardFooter, style]}
-      {...props}
-    />
-  )
-);
+export const CardFooter = React.forwardRef<View, CardProps>(({ style, ...props }, ref) => (
+  <View ref={ref} style={[styles.cardFooter, style]} {...props} />
+));
 CardFooter.displayName = 'CardFooter';
 
 const styles = StyleSheet.create({

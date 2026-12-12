@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, Platform } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { VerticalTabBar } from '@/components/ui/VerticalTabBar';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Colors } from '@/constants/Colors';
@@ -17,13 +17,10 @@ export function SidebarLayout({ children, sidebarWidth = 280 }: SidebarLayoutPro
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={[styles.content]}>
         {/* Vertical Sidebar */}
-        <VerticalTabBar 
-        />
-        
+        <VerticalTabBar />
+
         {/* Main Content */}
-        <View style={styles.mainContent}>
-          {children}
-        </View>
+        <View style={styles.mainContent}>{children}</View>
       </View>
     </View>
   );

@@ -22,7 +22,12 @@ export function formatHoursClock(totalSeconds: number): string {
 /** A timestamp as weekday and time, "Tue 12:30 PM"; "Now" when there is none. */
 export function formatDayTime(timestamp: number | null): string {
   if (!timestamp) return 'Now';
-  return new Date(timestamp).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+  return new Date(timestamp).toLocaleString('en-US', {
+    weekday: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
 }
 
 /** When a fast started at `startTime` reaches its goal; null if not started. */

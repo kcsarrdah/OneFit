@@ -1,35 +1,36 @@
 import React from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  ViewStyle, 
-  TextStyle, 
-  StyleProp
-} from 'react-native';
+import { View, Text, StyleSheet, ViewStyle, TextStyle, StyleProp } from 'react-native';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { Colors } from '@/constants/Colors';
 
 /**
  * @file Badge.tsx
  * @description A badge component for displaying categorized labels like muscle groups.
- * 
+ *
  * Key Props:
  *   - `variant`: Muscle group variants or standard color variants
  *   - `size`: 'sm', 'default', 'lg'
  *   - `children`: Badge text content
- * 
+ *
  * Usage:
  *   <Badge variant="chest">Chest</Badge>
  *   <Badge variant="back" size="sm">Back</Badge>
  *   <Badge variant="destructive">Error</Badge>
  */
 
-type BadgeVariant = 
+type BadgeVariant =
   // Muscle group variants
-  | 'chest' | 'back' | 'shoulders' | 'arms' | 'legs' | 'core'
+  | 'chest'
+  | 'back'
+  | 'shoulders'
+  | 'arms'
+  | 'legs'
+  | 'core'
   // Standard variants
-  | 'default' | 'secondary' | 'destructive' | 'outline';
+  | 'default'
+  | 'secondary'
+  | 'destructive'
+  | 'outline';
 
 type BadgeSize = 'sm' | 'default' | 'lg';
 
@@ -42,14 +43,7 @@ export interface BadgeProps {
 }
 
 export const Badge = React.forwardRef<View, BadgeProps>(
-  ({ 
-    variant = 'default', 
-    size = 'default', 
-    children, 
-    style, 
-    textStyle,
-    ...props 
-  }, ref) => {
+  ({ variant = 'default', size = 'default', children, style, textStyle, ...props }, ref) => {
     const colorScheme = useColorScheme();
     const colors = Colors[colorScheme ?? 'light'];
 
@@ -63,7 +57,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: '#FFFFFF',
-            }
+            },
           };
         case 'back':
           return {
@@ -72,7 +66,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: '#FFFFFF',
-            }
+            },
           };
         case 'shoulders':
           return {
@@ -81,7 +75,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: '#FFFFFF',
-            }
+            },
           };
         case 'arms':
           return {
@@ -90,7 +84,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: '#FFFFFF',
-            }
+            },
           };
         case 'legs':
           return {
@@ -99,7 +93,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: '#FFFFFF',
-            }
+            },
           };
         case 'core':
           return {
@@ -108,7 +102,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: '#FFFFFF',
-            }
+            },
           };
         case 'secondary':
           return {
@@ -117,7 +111,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: colors.secondaryForeground,
-            }
+            },
           };
         case 'destructive':
           return {
@@ -126,7 +120,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: colors.destructiveForeground,
-            }
+            },
           };
         case 'outline':
           return {
@@ -137,7 +131,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: colors.foreground,
-            }
+            },
           };
         default: // 'default'
           return {
@@ -146,7 +140,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             },
             text: {
               color: colors.primaryForeground,
-            }
+            },
           };
       }
     };
@@ -164,7 +158,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             text: {
               fontSize: 12,
               fontWeight: '600',
-            }
+            },
           };
         case 'lg':
           return {
@@ -176,7 +170,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             text: {
               fontSize: 16,
               fontWeight: '700',
-            }
+            },
           };
         default: // 'default'
           return {
@@ -188,7 +182,7 @@ export const Badge = React.forwardRef<View, BadgeProps>(
             text: {
               fontSize: 14,
               fontWeight: '600',
-            }
+            },
           };
       }
     };
@@ -197,29 +191,11 @@ export const Badge = React.forwardRef<View, BadgeProps>(
     const sizeStyles = getSizeStyles();
 
     return (
-      <View
-        ref={ref}
-        style={[
-          styles.baseContainer,
-          sizeStyles.container,
-          variantStyles.container,
-          style
-        ]}
-        {...props}
-      >
-        <Text 
-          style={[
-            styles.baseText,
-            sizeStyles.text,
-            variantStyles.text,
-            textStyle
-          ]}
-        >
-          {children}
-        </Text>
+      <View ref={ref} style={[styles.baseContainer, sizeStyles.container, variantStyles.container, style]} {...props}>
+        <Text style={[styles.baseText, sizeStyles.text, variantStyles.text, textStyle]}>{children}</Text>
       </View>
     );
-  }
+  },
 );
 
 Badge.displayName = 'Badge';

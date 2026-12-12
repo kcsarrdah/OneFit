@@ -46,4 +46,5 @@ none.
   sends 5 after the "3", and the sync effect rewrites the field to "5". Clamp
   on blur instead.
 - A value of 0 displays as empty, so 0 cannot be shown.
-- Lint: `formatValue` missing from four hook dependency arrays.
+- `formatValue` wraps the module-level `formatNumber(val, precision)` in a
+  `useCallback` keyed on `precision`, so the hooks that call it list it as a dependency.

@@ -50,7 +50,7 @@ describe('useFastCompletion', () => {
     expect(result.current.notes).toBe('');
   });
 
-  // ✅ closeModal functionality  
+  // ✅ closeModal functionality
   it('should close modal and clear state', () => {
     const { result } = renderHook(() => useFastCompletion());
 
@@ -205,7 +205,7 @@ describe('useFastCompletion', () => {
 
     // Mock delayed response
     let resolvePromise: (value: any) => void;
-    const delayedPromise = new Promise(resolve => {
+    const delayedPromise = new Promise((resolve) => {
       resolvePromise = resolve;
     });
     mockFetch.mockReturnValueOnce(delayedPromise as any);

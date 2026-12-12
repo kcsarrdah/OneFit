@@ -115,14 +115,25 @@ function EntryScreen({
   return (
     <View style={[styles.entry, { paddingTop: insets.top + 4 }]}>
       <View style={styles.header}>
-        <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to exercises" style={styles.headerButton} hitSlop={8}>
+        <Pressable
+          onPress={onBack}
+          accessibilityRole="button"
+          accessibilityLabel="Back to exercises"
+          style={styles.headerButton}
+          hitSlop={8}
+        >
           <IconSymbol name="chevron.left" size={28} color={colors.foreground} />
         </Pressable>
         <Text style={[styles.headerText, { color: colors.mutedForeground }]}>Set {today.length + 1}</Text>
         <View style={styles.headerButton} />
       </View>
 
-      <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={`${exercise.name}, change exercise`} style={styles.titleWrap}>
+      <Pressable
+        onPress={onBack}
+        accessibilityRole="button"
+        accessibilityLabel={`${exercise.name}, change exercise`}
+        style={styles.titleWrap}
+      >
         <Text style={[styles.title, { color: colors.foreground }]} numberOfLines={2}>
           {exercise.name}
         </Text>
@@ -215,15 +226,32 @@ function RestScreen({
   const clock = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
 
   return (
-    <View style={[styles.rest, { backgroundColor: colors.accent, paddingTop: insets.top + 4, paddingBottom: insets.bottom + 16 }]}>
+    <View
+      style={[
+        styles.rest,
+        { backgroundColor: colors.accent, paddingTop: insets.top + 4, paddingBottom: insets.bottom + 16 },
+      ]}
+    >
       {/* Dark status bar icons on the orange; the previous style returns on unmount. */}
       <StatusBar style="dark" />
       <View style={styles.header}>
-        <Pressable onPress={onNextExercise} accessibilityRole="button" accessibilityLabel="Back to exercises" style={styles.headerButton} hitSlop={8}>
+        <Pressable
+          onPress={onNextExercise}
+          accessibilityRole="button"
+          accessibilityLabel="Back to exercises"
+          style={styles.headerButton}
+          hitSlop={8}
+        >
           <IconSymbol name="chevron.left" size={28} color={ink} />
         </Pressable>
         <Text style={[styles.headerText, { color: ink }]}>{exerciseName}</Text>
-        <Pressable onPress={onUndo} accessibilityRole="button" accessibilityLabel="Undo this set" style={styles.headerButton} hitSlop={8}>
+        <Pressable
+          onPress={onUndo}
+          accessibilityRole="button"
+          accessibilityLabel="Undo this set"
+          style={styles.headerButton}
+          hitSlop={8}
+        >
           <Text style={[styles.undo, { color: ink }]}>Undo</Text>
         </Pressable>
       </View>
@@ -331,7 +359,12 @@ const styles = StyleSheet.create({
   loggedSub: { marginTop: 2, fontSize: 18, fontWeight: '600', fontVariant: ['tabular-nums'] },
   clockBlock: { alignItems: 'center', marginTop: 48, width: '100%' },
   clockLabel: { fontSize: 13, fontWeight: '800', letterSpacing: 2.4, textTransform: 'uppercase' },
-  clock: { fontFamily: Fonts.displayBold, fontSize: 128, lineHeight: displayLineHeight(128), fontVariant: ['tabular-nums'] },
+  clock: {
+    fontFamily: Fonts.displayBold,
+    fontSize: 128,
+    lineHeight: displayLineHeight(128),
+    fontVariant: ['tabular-nums'],
+  },
   track: { width: '72%', height: 6, borderRadius: 3, overflow: 'hidden', marginTop: 8 },
   trackFill: { height: '100%', borderRadius: 3 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 40 },

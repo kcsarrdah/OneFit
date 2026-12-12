@@ -4,9 +4,10 @@ import { useHydration } from '@/features/water/hooks/useHydration';
 import { WATER_STORAGE_KEYS as KEYS } from '@/features/water/constants';
 import { dayKey } from '@/features/water/lib/hydration';
 
-const settle = () => act(async () => {
-  await new Promise((resolve) => setTimeout(resolve, 10));
-});
+const settle = () =>
+  act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  });
 
 describe('useHydration', () => {
   beforeEach(async () => {

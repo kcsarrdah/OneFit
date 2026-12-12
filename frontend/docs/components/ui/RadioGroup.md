@@ -34,4 +34,4 @@ none.
 
 - The label is a separate `ThemedText`, so tapping the label does not select
   and screen readers announce an unnamed radio. Accept a `label` prop.
-- `id` is unused. Lint: unused `TextStyle`, `Platform`, `IconSymbol`.
+- `id` is unused.

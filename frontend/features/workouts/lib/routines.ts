@@ -16,7 +16,11 @@ export function isCustomRoutine(routine: AnyRoutine): routine is CustomRoutine {
 /** A routine's one-line summary: "45 min · 5 exercises · Full Body", led by "Custom · " for the user's own. */
 export function routineSummary(routine: AnyRoutine): string {
   const count = routine.exercises.length;
-  const parts = [`${routine.estimatedDuration} min`, `${count} ${count === 1 ? 'exercise' : 'exercises'}`, routine.category];
+  const parts = [
+    `${routine.estimatedDuration} min`,
+    `${count} ${count === 1 ? 'exercise' : 'exercises'}`,
+    routine.category,
+  ];
   return (isCustomRoutine(routine) ? ['Custom', ...parts] : parts).join(' · ');
 }
 

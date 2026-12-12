@@ -33,4 +33,3 @@ none.
 - The file is `SideBarLayout.tsx` but the export is `SidebarLayout`.
 - `sidebarWidth` is accepted and ignored; the rail floats over content, which
   is not inset for it.
-- Lint: unused `Platform` import.

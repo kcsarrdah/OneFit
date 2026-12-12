@@ -1,4 +1,3 @@
-
 import { useState, useCallback } from 'react';
 import { useToast } from '@/hooks/useToast';
 import { formatFastLength } from '../lib/format';
@@ -23,7 +22,7 @@ export function useFastCompletion() {
   const [completedFast, setCompletedFast] = useState<CompletedFastData | null>(null);
   const [notes, setNotes] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const { toast } = useToast();
 
   const openModal = useCallback((fastData: CompletedFastData) => {
@@ -39,59 +38,62 @@ export function useFastCompletion() {
     setIsLoading(false);
   }, []);
 
-  const saveFast = useCallback(async (userNotes?: string) => {
-    if (!completedFast) return;
-    
-    setIsLoading(true);
-    
-    try {
-      const fastToSave: FastToSave = {
-        ...completedFast,
-        notes: userNotes || notes
-      };
+  const saveFast = useCallback(
+    async (userNotes?: string) => {
+      if (!completedFast) return;
 
-      const response = await fetch(`${API_BASE}/api/fasts`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(fastToSave),
-        // Add timeout for better error handling
-        signal: AbortSignal.timeout(10000), // 10 second timeout
-      });
+      setIsLoading(true);
 
-      if (!response.ok) {
-        throw new Error(`Failed to save fast: ${response.status}`);
+      try {
+        const fastToSave: FastToSave = {
+          ...completedFast,
+          notes: userNotes || notes,
+        };
+
+        const response = await fetch(`${API_BASE}/api/fasts`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(fastToSave),
+          // Add timeout for better error handling
+          signal: AbortSignal.timeout(10000), // 10 second timeout
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to save fast: ${response.status}`);
+        }
+
+        toast({
+          title: 'Fast Saved!',
+          description: `Your ${formatFastLength(completedFast.actualDurationSeconds)} fast has been logged.`,
+        });
+
+        closeModal();
+      } catch (error) {
+        console.error('Failed to save fast:', error);
+
+        const errorMessage =
+          error instanceof Error && error.name === 'TimeoutError'
+            ? 'Request timed out. Please check your connection and try again.'
+            : 'Could not save your fast. Please try again.';
+
+        toast({
+          title: 'Save Failed',
+          description: errorMessage,
+          variant: 'destructive',
+        });
+      } finally {
+        setIsLoading(false);
       }
-
-      toast({
-        title: "Fast Saved!",
-        description: `Your ${formatFastLength(completedFast.actualDurationSeconds)} fast has been logged.`,
-      });
-      
-      closeModal();
-      
-    } catch (error) {
-      console.error('Failed to save fast:', error);
-      
-      const errorMessage = error instanceof Error && error.name === 'TimeoutError' 
-        ? "Request timed out. Please check your connection and try again."
-        : "Could not save your fast. Please try again.";
-      
-      toast({
-        title: "Save Failed",
-        description: errorMessage,
-        variant: "destructive"
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  }, [completedFast, notes, toast, closeModal]);
+    },
+    [completedFast, notes, toast, closeModal],
+  );
 
   const discardFast = useCallback(() => {
     toast({
-      title: "Fast Discarded",
-      description: "Your fast was not saved.",
+      title: 'Fast Discarded',
+      description: 'Your fast was not saved.',
     });
     closeModal();
   }, [toast, closeModal]);
@@ -102,7 +104,7 @@ export function useFastCompletion() {
     completedFast,
     notes,
     isLoading,
-    
+
     // Actions
     openModal,
     closeModal,

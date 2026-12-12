@@ -12,7 +12,7 @@ describe('useFastingTimer', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockOnComplete = jest.fn();
-    
+
     mockAsyncStorage.getItem.mockResolvedValue(null);
     mockAsyncStorage.setItem.mockResolvedValue();
     mockAsyncStorage.removeItem.mockResolvedValue();
@@ -20,9 +20,7 @@ describe('useFastingTimer', () => {
 
   // ✅ Basic state tests (these should work)
   it('should initialize with correct default state', () => {
-    const { result } = renderHook(() => 
-      useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-    );
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
     expect(result.current.isActive).toBe(false);
     expect(result.current.elapsedSeconds).toBe(0);
@@ -30,9 +28,7 @@ describe('useFastingTimer', () => {
   });
 
   it('should start fast and update state', async () => {
-    const { result } = renderHook(() => 
-      useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-    );
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
     await act(async () => {
       result.current.startFast();
@@ -43,9 +39,7 @@ describe('useFastingTimer', () => {
   });
 
   it('should call onComplete when stopping fast', async () => {
-    const { result } = renderHook(() => 
-      useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-    );
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
     const startTime = Date.now();
     jest.spyOn(Date, 'now').mockReturnValue(startTime);
@@ -70,9 +64,7 @@ describe('useFastingTimer', () => {
   });
 
   it('should reset timer state', async () => {
-    const { result } = renderHook(() => 
-      useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-    );
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
     await act(async () => {
       result.current.startFast();
@@ -88,9 +80,7 @@ describe('useFastingTimer', () => {
   });
 
   it('should not start if already active', async () => {
-    const { result } = renderHook(() => 
-      useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-    );
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
     await act(async () => {
       result.current.startFast();
@@ -106,9 +96,7 @@ describe('useFastingTimer', () => {
   });
 
   it('should calculate progress percentage correctly', () => {
-    const { result } = renderHook(() => 
-      useFastingTimer({ goalDurationSeconds: 100, onComplete: mockOnComplete })
-    );
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds: 100, onComplete: mockOnComplete }));
 
     expect(result.current.progressPercentage).toBe(0);
     expect(result.current.remainingSeconds).toBe(100);
@@ -116,10 +104,8 @@ describe('useFastingTimer', () => {
 
   it('should increment elapsed seconds over time', async () => {
     jest.useFakeTimers();
-    
-    const { result } = renderHook(() => 
-      useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-    );
+
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
     const startTime = Date.now();
     jest.spyOn(Date, 'now').mockReturnValue(startTime);
@@ -130,7 +116,7 @@ describe('useFastingTimer', () => {
 
     // Advance time by 10 seconds
     jest.spyOn(Date, 'now').mockReturnValue(startTime + 10000);
-    
+
     act(() => {
       jest.advanceTimersByTime(1000); // Trigger the interval
     });
@@ -139,7 +125,7 @@ describe('useFastingTimer', () => {
 
     // Advance time by another 5 seconds
     jest.spyOn(Date, 'now').mockReturnValue(startTime + 15000);
-    
+
     act(() => {
       jest.advanceTimersByTime(1000);
     });
@@ -149,35 +135,35 @@ describe('useFastingTimer', () => {
     jest.useRealTimers();
   });
 
-it('should continue running past goal duration without auto-stopping', async () => {
+  it('should continue running past goal duration without auto-stopping', async () => {
     jest.useFakeTimers();
-    
+
     const shortGoal = 30; // 30 seconds for quick test
-    const { result } = renderHook(() => 
-      useFastingTimer({ goalDurationSeconds: shortGoal, onComplete: mockOnComplete })
+    const { result } = renderHook(() =>
+      useFastingTimer({ goalDurationSeconds: shortGoal, onComplete: mockOnComplete }),
     );
-  
+
     const startTime = Date.now();
     jest.spyOn(Date, 'now').mockReturnValue(startTime);
-  
+
     await act(async () => {
       result.current.startFast();
     });
-  
+
     // Advance time past the goal duration (10 seconds overtime)
     const overtimeEndTime = startTime + (shortGoal + 10) * 1000;
     jest.spyOn(Date, 'now').mockReturnValue(overtimeEndTime);
-    
+
     act(() => {
       jest.advanceTimersByTime(1000); // Trigger the interval check
     });
-  
+
     // Should still be active and continue counting
     expect(result.current.isActive).toBe(true);
     expect(result.current.elapsedSeconds).toBe(shortGoal + 10); // 40 seconds total
     expect(result.current.progressPercentage).toBe(100); // Capped at 100% for display
     expect(mockOnComplete).not.toHaveBeenCalled(); // No auto-completion
-  
+
     jest.useRealTimers();
   });
 
@@ -187,16 +173,14 @@ it('should continue running past goal duration without auto-stopping', async () 
       startTime: savedStartTime,
       goalDurationSeconds: goalDurationSeconds, // Must match current goal
     };
-    
+
     mockAsyncStorage.getItem.mockResolvedValue(JSON.stringify(savedState));
 
-    const { result } = renderHook(() => 
-      useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-    );
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
     // Wait for the async effect to restore state
     await act(async () => {
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
     });
 
     expect(result.current.isActive).toBe(true);
@@ -215,12 +199,10 @@ it('should continue running past goal duration without auto-stopping', async () 
     const savedStartTime = Date.now() - (goalDurationSeconds + 3600) * 1000; // goal passed an hour ago
     mockAsyncStorage.getItem.mockResolvedValue(JSON.stringify({ startTime: savedStartTime, goalDurationSeconds }));
 
-    const { result } = renderHook(() =>
-      useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-    );
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
     await act(async () => {
-      await new Promise(resolve => setTimeout(resolve, 10));
+      await new Promise((resolve) => setTimeout(resolve, 10));
     });
 
     expect(mockOnComplete).toHaveBeenCalledWith({
@@ -235,9 +217,7 @@ it('should continue running past goal duration without auto-stopping', async () 
   });
 
   it('clears the start time once a fast is stopped', async () => {
-    const { result } = renderHook(() =>
-      useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-    );
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
     await act(async () => {
       result.current.startFast();
@@ -252,28 +232,25 @@ it('should continue running past goal duration without auto-stopping', async () 
     expect(result.current.elapsedSeconds).toBe(0);
   });
 
-    it('should not break when stopping an inactive timer', async () => {
-        const { result } = renderHook(() => 
-          useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete })
-        );
-    
-        // Timer is not active, try to stop it
-        await act(async () => {
-          result.current.stopFast();
-        });
-    
-        // Should remain in inactive state without errors
-        expect(result.current.isActive).toBe(false);
-        expect(result.current.elapsedSeconds).toBe(0);
-        expect(result.current.startTime).toBe(null);
-        expect(mockOnComplete).not.toHaveBeenCalled();
-    
-        // Should still be able to start normally after failed stop
-        await act(async () => {
-          result.current.startFast();
-        });
-    
-        expect(result.current.isActive).toBe(true);
-      });
+  it('should not break when stopping an inactive timer', async () => {
+    const { result } = renderHook(() => useFastingTimer({ goalDurationSeconds, onComplete: mockOnComplete }));
 
+    // Timer is not active, try to stop it
+    await act(async () => {
+      result.current.stopFast();
+    });
+
+    // Should remain in inactive state without errors
+    expect(result.current.isActive).toBe(false);
+    expect(result.current.elapsedSeconds).toBe(0);
+    expect(result.current.startTime).toBe(null);
+    expect(mockOnComplete).not.toHaveBeenCalled();
+
+    // Should still be able to start normally after failed stop
+    await act(async () => {
+      result.current.startFast();
+    });
+
+    expect(result.current.isActive).toBe(true);
+  });
 });
