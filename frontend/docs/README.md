@@ -76,7 +76,7 @@ loaded in `app/_layout`); body text is the platform sans. Newer screens use
 |---|---|---|
 | Workouts | `workout_current_session`, `workout_history`, `custom-routines`, `workout_weight_unit` | [useWorkoutSession](features/workouts/hooks/useWorkoutSession.md), [useWorkoutHistory](features/workouts/hooks/useWorkoutHistory.md), [useCustomRoutines](features/workouts/hooks/useCustomRoutines.md), [useWeightUnit](features/workouts/hooks/useWeightUnit.md) |
 | Fasting | `fastingTimerState` | [useFastingTimer](features/fasting/hooks/useFastingTimer.md) |
-| Water | `aquaViz_dailyGoal`, `aquaViz_defaultLogAmount`, `aquaViz_currentIntake`, `aquaViz_intakeDate`, `aquaViz_hydrationHistory`, `aquaViz_dayKeys` | [useHydration](features/water/hooks/useHydration.md) |
+| Water | `aquaViz_dailyGoal`, `aquaViz_defaultLogAmount`, `aquaViz_currentIntake`, `aquaViz_intakeDate`, `aquaViz_hydrationHistory`, `aquaViz_dayKeys` | [hydrationStore](features/water/lib/hydrationStore.md) |
 | Theme | `theme-preference` (stored, not applied) | [ThemeContext](contexts/ThemeContext.md) |
 
 **Backend.** The app does not use the Go backend yet, with one exception:
@@ -251,7 +251,7 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [components/HomeCard.md](features/home/components/HomeCard.md): one tracker card (label, status, detail, link or action).
 - [components/WorkoutCard.md](features/home/components/WorkoutCard.md): not started + Start, in progress, done.
 - [components/WaterCard.md](features/home/components/WaterCard.md): intake of goal, bar, + 250.
-- [hooks/useTodayWorkout.md](features/home/hooks/useTodayWorkout.md): reads Workouts' storage on focus.
+- [hooks/useTodayWorkout.md](features/home/hooks/useTodayWorkout.md): reads Workouts' storage on focus and on return to the app.
 - [lib/today.md](features/home/lib/today.md): greeting, date line, today's workout state.
 
 ### `features/water/`
@@ -262,6 +262,7 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [components/ResetIntake.md](features/water/components/ResetIntake.md): quiet Reset with confirmation.
 - [hooks/useHydration.md](features/water/hooks/useHydration.md): intake, local-day rollover, history.
 - [lib/hydration.md](features/water/lib/hydration.md): local day key and migration, rollover, fill fraction, history.
+- [lib/hydrationStore.md](features/water/lib/hydrationStore.md): the one shared copy of today's water; loads and saves it.
 
 ### `features/nutrition/`
 
@@ -283,6 +284,7 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [features/fasting/hooks/useFastCompletion.test.md](__tests__/features/fasting/hooks/useFastCompletion.test.md): completion hook, mocked fetch.
 - [features/water/lib/hydration.test.md](__tests__/features/water/lib/hydration.test.md): hydration helpers.
 - [features/water/hooks/useHydration.test.md](__tests__/features/water/hooks/useHydration.test.md): water hook, rollover past midnight, copies in step.
+- [features/home/hooks/useTodayWorkout.test.md](__tests__/features/home/hooks/useTodayWorkout.test.md): Home starts the new day on return to the app.
 - [features/home/lib/today.test.md](__tests__/features/home/lib/today.test.md): greeting, date line, today's workout.
 
 ### Other

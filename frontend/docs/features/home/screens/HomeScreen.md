@@ -11,7 +11,8 @@ Home: today at a glance. Replaced the Expo starter screen.
 ## How it works
 
 A scroll view with the shared `ScreenGutter`: a centred
-[ScreenTitle](../../../components/ui/ScreenTitle.md) greeting and the date, then
+[ScreenTitle](../../../components/ui/ScreenTitle.md) greeting and the date (from
+[useTodayWorkout](../hooks/useTodayWorkout.md)'s `now`), then
 cards in priority order: [WorkoutCard](../components/WorkoutCard.md),
 Nutrition ([HomeCard](../components/HomeCard.md): "Nothing logged · Meal
 logging is coming next", opens Nutrition), [WaterCard](../components/WaterCard.md).

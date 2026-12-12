@@ -23,8 +23,7 @@ const colors = Colors.dark;
 export function HomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const today = useTodayWorkout();
-  const now = new Date();
+  const { now, workout } = useTodayWorkout();
 
   return (
     <ScrollView
@@ -37,7 +36,7 @@ export function HomeScreen() {
         <Text style={styles.date}>{dateLine(now)}</Text>
       </View>
 
-      {today && <WorkoutCard today={today} onOpen={() => router.navigate('/workouts')} />}
+      {workout && <WorkoutCard today={workout} onOpen={() => router.navigate('/workouts')} />}
       <HomeCard
         title="Nutrition"
         status="Nothing logged"

@@ -3,7 +3,7 @@
 ## Purpose
 
 Hook tests for [useHydration](../../../../features/water/hooks/useHydration.md)
-with `renderHook` and the AsyncStorage Jest mock. 5 tests.
+with `renderHook` and the AsyncStorage Jest mock. 6 tests.
 
 ## Public API
 
@@ -14,6 +14,7 @@ with `renderHook` and the AsyncStorage Jest mock. 5 tests.
 | marks the day keys as migrated | `aquaViz_dayKeys` is `'local'` after the first load |
 | starts a new day when logging after midnight with the app still open | Two logs at 23:50, one at 00:10: intake 250, `intakeDate` the new day, both days' history entries kept (500 and 250) |
 | keeps every copy in step: logging on Home updates the Water tab | Two mounted copies; a log in one shows in the other |
+| loses no tap when storage is slow and two copies are open | 5 ms per storage call, six taps 25 ms apart across two copies: 1,500 ml in both and in storage |
 
 ## How it works
 

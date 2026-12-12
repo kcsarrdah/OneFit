@@ -75,4 +75,28 @@ describe('useHydration', () => {
     expect(home.result.current.intake).toBe(250);
     expect(tab.result.current.intake).toBe(250);
   });
+
+  it('loses no tap when storage is slow and two copies are open', async () => {
+    const realGet = jest.mocked(AsyncStorage.getItem).getMockImplementation()!;
+    const realSet = jest.mocked(AsyncStorage.setItem).getMockImplementation()!;
+    const delay = () => new Promise((resolve) => setTimeout(resolve, 5));
+    const wait = (ms: number) => act(async () => void (await new Promise((resolve) => setTimeout(resolve, ms))));
+    const home = renderHook(() => useHydration());
+    const tab = renderHook(() => useHydration());
+    await settle();
+
+    jest.mocked(AsyncStorage.getItem).mockImplementation((key) => delay().then(() => realGet(key)));
+    jest.mocked(AsyncStorage.setItem).mockImplementation((key, value) => delay().then(() => realSet(key, value)));
+    for (let i = 0; i < 6; i++) {
+      act(() => (i % 2 ? tab : home).result.current.logWater());
+      await wait(25);
+    }
+    await wait(400);
+    jest.mocked(AsyncStorage.getItem).mockImplementation(realGet);
+    jest.mocked(AsyncStorage.setItem).mockImplementation(realSet);
+
+    expect(home.result.current.intake).toBe(1500);
+    expect(tab.result.current.intake).toBe(1500);
+    expect(await AsyncStorage.getItem(KEYS.currentIntake)).toBe('1500');
+  });
 });
