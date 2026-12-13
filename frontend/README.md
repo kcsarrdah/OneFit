@@ -70,7 +70,7 @@ npx expo start          # then press i (iOS simulator), a (Android) or w (web)
 npx expo start --web    # web only, http://localhost:8081
 ```
 
-Everything works offline. The one call to the Go backend is saving a completed fast (`POST http://localhost:3000/api/fasts` in development); it fails today because the app sends no Firebase token (see [`docs/features/fasting/hooks/useFastCompletion.md`](docs/features/fasting/hooks/useFastCompletion.md)).
+All data stays on the device and the app makes no API calls, so it needs no backend.
 
 ## Test and check
 

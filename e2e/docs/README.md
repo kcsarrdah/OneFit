@@ -13,8 +13,8 @@ One Markdown file per file in `e2e/`, mirroring the tree
 | `web/` | [playwright.web.config](playwright.web.config.md) | The Muscle Explorer (`web/`) at desktop (1440×900) and phone (375×812) | the real Go API (port 3099, built into `.tmp/api/`) + `vite preview` (port 4199) proxying `/api` |
 
 Both run in Chromium only. Nothing needs a secret: the app keeps its data in
-the browser (AsyncStorage is `localStorage` on web), the one network call it
-makes (saving a fast) is stubbed in the spec, and the anatomy API is public.
+the browser (AsyncStorage is `localStorage` on web) and calls no API, and the
+anatomy API is public.
 
 ## How to run
 
@@ -40,7 +40,7 @@ trace and a screenshot in `test-results/` (`npx playwright show-trace <zip>`).
 |---|---|---|---|
 | Log a set with the swipe | [workouts.spec](app/workouts.spec.md) | Drag past the threshold logs and opens the rest screen; a short drag springs back; Set 2 logs again; Undo; Finish saves the workout to History | Flick velocity, the rest countdown running out, routines, exercise search, deleting from History |
 | Log water | [water.spec](app/water.spec.md) | +250 ml updates the big number and "to go"; intake survives reopening the app; Reset asks first and Cancel keeps it | Goal reached copy, the water fill animation, day rollover |
-| Start and end a fast | [fasting.spec](app/fasting.spec.md) | Start; End early asks first (Cancel keeps it running); the Fast done takeover; Save posts to `/api/fasts` (stubbed) with the note; a fast past 16 h ends without asking as "Goal hit" (fake clock) | Save failure toast, restoring a fast after the app was closed, the real backend |
+| Start and end a fast | [fasting.spec](app/fasting.spec.md) | Start; End early asks first (Cancel keeps it running); the Fast done takeover; Save keeps the fast and its note on the device across a reload, with no API call; a fast past 16 h ends without asking as "Goal hit" (fake clock) | A failed save, restoring a fast after the app was closed |
 | Muscle Explorer | [explorer.spec](web/explorer.spec.md) | Muscles load from the real API; roster search and selection; Overview/Strength/Flexibility; units persist; the 3D viewer mounts without page errors; the 2D map fallback without WebGL2 | Clicking muscles on the 3D figure, pose mode, sliders reshaping the body, themes, visual regressions |
 
 Not covered at all: native iOS/Android (gestures, haptics, blur and safe areas

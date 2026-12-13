@@ -11,3 +11,9 @@ export interface CompletedFastData {
   /** The planned goal when the fast was started. */
   goalDurationSeconds: number;
 }
+
+/** A finished fast as it is kept on the device. */
+export interface SavedFast extends CompletedFastData {
+  /** Empty when the user added none. */
+  notes: string;
+}

@@ -75,17 +75,12 @@ loaded in `app/_layout`); body text is the platform sans. Newer screens use
 | Feature | Keys | Doc |
 |---|---|---|
 | Workouts | `workout_current_session`, `workout_history`, `custom-routines`, `workout_weight_unit` | [useWorkoutSession](features/workouts/hooks/useWorkoutSession.md), [useWorkoutHistory](features/workouts/hooks/useWorkoutHistory.md), [useCustomRoutines](features/workouts/hooks/useCustomRoutines.md), [useWeightUnit](features/workouts/hooks/useWeightUnit.md) |
-| Fasting | `fastingTimerState` | [useFastingTimer](features/fasting/hooks/useFastingTimer.md) |
+| Fasting | `fastingTimerState`, `fasting_history` | [useFastingTimer](features/fasting/hooks/useFastingTimer.md), [savedFasts](features/fasting/lib/savedFasts.md) |
 | Water | `aquaViz_dailyGoal`, `aquaViz_defaultLogAmount`, `aquaViz_currentIntake`, `aquaViz_intakeDate`, `aquaViz_hydrationHistory`, `aquaViz_dayKeys` | [hydrationStore](features/water/lib/hydrationStore.md) |
 | Theme | `theme-preference` (stored, not applied) | [ThemeContext](contexts/ThemeContext.md) |
 
-**Backend.** The app does not use the Go backend yet, with one exception:
-saving a completed fast POSTs to `http://localhost:3000/api/fasts` in
-development, or to `EXPO_PUBLIC_API_URL` in a build
-([useFastCompletion](features/fasting/hooks/useFastCompletion.md)).
-That call cannot succeed today: the endpoint requires a Firebase token the
-app does not have, and the path lacks the trailing slash. There is no auth,
-sync or API client in the app.
+**Backend.** The app does not call the Go backend. There is no auth, sync or
+API client in the app.
 
 **Swipe to log** (the Workouts tab, `CLAUDE.md` rule 4):
 
@@ -241,9 +236,10 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [components/FastRing.md](features/fasting/components/FastRing.md): chalk progress ring with one big number.
 - [components/FastComplete.md](features/fasting/components/FastComplete.md): accent takeover to save or discard a fast.
 - [hooks/useFastingTimer.md](features/fasting/hooks/useFastingTimer.md): running fast, persisted start time.
-- [hooks/useFastCompletion.md](features/fasting/hooks/useFastCompletion.md): completion state, POST to the backend.
+- [hooks/useFastCompletion.md](features/fasting/hooks/useFastCompletion.md): completion state, save or discard.
 - [lib/format.md](features/fasting/lib/format.md): time formats and progress.
 - [lib/restore.md](features/fasting/lib/restore.md): resume or complete a stored fast at launch.
+- [lib/savedFasts.md](features/fasting/lib/savedFasts.md): finished fasts kept on the device.
 
 ### `features/home/`
 
@@ -280,6 +276,7 @@ update [tests/README](tests/README.md). Never copy secrets into docs.
 - [features/workouts/lib/routines.test.md](__tests__/features/workouts/lib/routines.test.md): routine helpers.
 - [features/fasting/lib/format.test.md](__tests__/features/fasting/lib/format.test.md): fasting formats.
 - [features/fasting/lib/restore.test.md](__tests__/features/fasting/lib/restore.test.md): restoring a stored fast.
+- [features/fasting/lib/savedFasts.test.md](__tests__/features/fasting/lib/savedFasts.test.md): saving finished fasts.
 - [features/fasting/hooks/useFastingTimer.test.md](__tests__/features/fasting/hooks/useFastingTimer.test.md): timer hook.
 - [features/fasting/hooks/useFastCompletion.test.md](__tests__/features/fasting/hooks/useFastCompletion.test.md): completion hook, mocked fetch.
 - [features/water/lib/hydration.test.md](__tests__/features/water/lib/hydration.test.md): hydration helpers.

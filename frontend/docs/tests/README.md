@@ -20,14 +20,14 @@ stubbed `setInterval`). Tests live in `__tests__/`, mirroring the source tree.
 
 ## Last run
 
-2026-12-04, on branch `chore/app-cleanup` (stacked on `chore/app-lint-format-gate`):
+2026-12-12, on branch `fix/app-save-fast`:
 
 | Check | Result |
 |---|---|
-| `npx jest` | **13 suites, 105 tests, all passed**. The two `useFastCompletion` error tests print expected `console.error` output; watchman may print a recrawl warning. |
+| `npx jest` | **16 suites, 117 tests, all passed**. Watchman may print a recrawl warning. |
 | `npx tsc --noEmit` | no errors |
 | `npm run lint` | **0 errors, 0 warnings** (`--max-warnings 0`) |
-| `npm run format:check` | all files formatted, except the `TODO(format)` block in [.prettierignore](../.prettierignore.md) |
+| `npm run format:check` | all files formatted |
 
 ## Suites
 
@@ -40,8 +40,9 @@ stubbed `setInterval`). Tests live in `__tests__/`, mirroring the source tree.
 | [session.test](../__tests__/features/workouts/lib/session.test.md) | 4 | Routine entries, log, undo, count | `useWorkoutSession` (storage, `startTime`) |
 | [format.test](../__tests__/features/fasting/lib/format.test.md) | 9 | Hours clock, fast length, day and time, expected end, progress | |
 | [useFastingTimer.test](../__tests__/features/fasting/hooks/useFastingTimer.test.md) | 12 | Start, stop, reset, ticking, overtime, restore | Restore after the goal passed (the lost-fast bug), goal mismatch, `AppState` |
-| [useFastCompletion.test](../__tests__/features/fasting/hooks/useFastCompletion.test.md) | 10 | Open, close, notes, save OK / HTTP error / network error, discard, loading | Toast content, timeout; it pins the unauthenticated, no-slash URL |
+| [useFastCompletion.test](../__tests__/features/fasting/hooks/useFastCompletion.test.md) | 9 | Open, close, notes, save on the device, storage error and retry, discard, loading | Toast content |
 | [restore.test](../__tests__/features/fasting/lib/restore.test.md) | 4 | Resume or complete a stored fast | see its doc |
+| [savedFasts.test](../__tests__/features/fasting/lib/savedFasts.test.md) | 3 | Newest first, no duplicates, unreadable storage left alone | see its doc |
 | [useHydration.test](../__tests__/features/water/hooks/useHydration.test.md) | 4 | Water hook, rollover past midnight | see its doc |
 | [tabBarScroll.test](../__tests__/lib/tabBarScroll.test.md) | 4 | Centring a tab, clamped at both ends, everything fits | The tab bar component |
 | [hydration.test](../__tests__/features/water/lib/hydration.test.md) | 16 | Day key, fill fraction, remaining, 30-day history | `useHydration` (new-day reset) |
