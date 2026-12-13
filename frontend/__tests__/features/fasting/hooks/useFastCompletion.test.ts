@@ -1,9 +1,10 @@
 // __tests__/features/fasting/hooks/useFastCompletion.test.ts
 import { renderHook, act } from '@testing-library/react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFastCompletion } from '@/features/fasting/hooks/useFastCompletion';
 
-// Mock fetch globally
-global.fetch = jest.fn();
+const HISTORY_KEY = 'fasting_history';
+const storedFasts = async () => JSON.parse((await AsyncStorage.getItem(HISTORY_KEY)) ?? '[]');
 
 // Mock useToast
 jest.mock('@/hooks/useToast', () => ({
@@ -11,8 +12,6 @@ jest.mock('@/hooks/useToast', () => ({
     toast: jest.fn(),
   }),
 }));
-
-const mockFetch = global.fetch as jest.MockedFunction<typeof fetch>;
 
 describe('useFastCompletion', () => {
   const mockFastData = {
@@ -22,9 +21,9 @@ describe('useFastCompletion', () => {
     goalDurationSeconds: 16 * 3600,
   };
 
-  beforeEach(() => {
+  beforeEach(async () => {
     jest.clearAllMocks();
-    mockFetch.mockClear();
+    await AsyncStorage.clear();
   });
 
   // ✅ Initial state
@@ -83,90 +82,48 @@ describe('useFastCompletion', () => {
   });
 
   // ✅ saveFast success
-  it('should save fast successfully', async () => {
+  it('should save the fast on the device and close', async () => {
     const { result } = renderHook(() => useFastCompletion());
 
-    // Mock successful API response
-    mockFetch.mockResolvedValueOnce({
-      ok: true,
-      json: async () => ({ success: true }),
-    } as Response);
-
-    // Open modal and add notes
     act(() => {
       result.current.openModal(mockFastData);
       result.current.setNotes('Great fast!');
     });
 
-    // Save fast
     await act(async () => {
       await result.current.saveFast();
     });
 
-    // Check API call
-    expect(mockFetch).toHaveBeenCalledWith('http://localhost:3000/api/fasts', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        ...mockFastData,
-        notes: 'Great fast!',
-      }),
-      signal: expect.any(AbortSignal),
-    });
-
-    // Modal should be closed
+    expect(await storedFasts()).toEqual([{ ...mockFastData, notes: 'Great fast!' }]);
     expect(result.current.showModal).toBe(false);
     expect(result.current.completedFast).toBe(null);
   });
 
-  // ✅ saveFast API error
-  it('should handle API error when saving fast', async () => {
+  // ✅ saveFast storage error
+  it('should keep the fast on screen when storage fails, so it can be saved again', async () => {
+    const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
     const { result } = renderHook(() => useFastCompletion());
+    (AsyncStorage.setItem as jest.Mock).mockRejectedValueOnce(new Error('Storage full'));
 
-    // Mock API error
-    mockFetch.mockResolvedValueOnce({
-      ok: false,
-      status: 500,
-    } as Response);
-
-    // Open modal
     act(() => {
       result.current.openModal(mockFastData);
     });
 
-    // Save fast
     await act(async () => {
       await result.current.saveFast();
     });
 
-    // Modal should still be open
     expect(result.current.showModal).toBe(true);
     expect(result.current.completedFast).toEqual(mockFastData);
     expect(result.current.isLoading).toBe(false);
-  });
 
-  // ✅ saveFast network error
-  it('should handle network error when saving fast', async () => {
-    const { result } = renderHook(() => useFastCompletion());
-
-    // Mock network error
-    mockFetch.mockRejectedValueOnce(new Error('Network error'));
-
-    // Open modal
-    act(() => {
-      result.current.openModal(mockFastData);
-    });
-
-    // Save fast
     await act(async () => {
       await result.current.saveFast();
     });
 
-    // Modal should still be open
-    expect(result.current.showModal).toBe(true);
-    expect(result.current.isLoading).toBe(false);
+    expect(await storedFasts()).toHaveLength(1);
+    expect(result.current.showModal).toBe(false);
+    consoleError.mockRestore();
   });
 
   // ✅ saveFast with no completed fast
@@ -177,11 +134,11 @@ describe('useFastCompletion', () => {
       await result.current.saveFast();
     });
 
-    expect(mockFetch).not.toHaveBeenCalled();
+    expect(await storedFasts()).toEqual([]);
   });
 
   // ✅ discardFast functionality
-  it('should discard fast and close modal', () => {
+  it('should discard fast and close modal', async () => {
     const { result } = renderHook(() => useFastCompletion());
 
     // Open modal first
@@ -197,18 +154,20 @@ describe('useFastCompletion', () => {
     expect(result.current.showModal).toBe(false);
     expect(result.current.completedFast).toBe(null);
     expect(result.current.notes).toBe('');
+    expect(await storedFasts()).toEqual([]);
   });
 
   // ✅ Loading state during save
   it('should show loading state while saving', async () => {
     const { result } = renderHook(() => useFastCompletion());
 
-    // Mock delayed response
-    let resolvePromise: (value: any) => void;
-    const delayedPromise = new Promise((resolve) => {
-      resolvePromise = resolve;
-    });
-    mockFetch.mockReturnValueOnce(delayedPromise as any);
+    // Storage that answers only when told to
+    let finishWrite: () => void;
+    (AsyncStorage.setItem as jest.Mock).mockReturnValueOnce(
+      new Promise<void>((resolve) => {
+        finishWrite = resolve;
+      }),
+    );
 
     // Open modal
     act(() => {
@@ -216,19 +175,16 @@ describe('useFastCompletion', () => {
     });
 
     // Start saving (don't await yet)
-    act(() => {
+    await act(async () => {
       result.current.saveFast();
     });
 
     // Should be loading
     expect(result.current.isLoading).toBe(true);
 
-    // Resolve the promise
+    // Let the write finish
     await act(async () => {
-      resolvePromise!({
-        ok: true,
-        json: async () => ({ success: true }),
-      });
+      finishWrite!();
     });
 
     // Should not be loading anymore

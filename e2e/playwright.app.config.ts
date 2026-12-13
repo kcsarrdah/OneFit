@@ -3,8 +3,7 @@ import { defineConfig } from '@playwright/test';
 /**
  * E2E for the Expo app (frontend/), run against its static web export.
  * The app keeps its data on the device (AsyncStorage, which is localStorage
- * on web), so no backend is needed; the one network call (saving a fast) is
- * stubbed in the spec.
+ * on web), so no backend is needed.
  */
 const PORT = Number(process.env.E2E_APP_PORT ?? 8099);
 // Reuse an existing export with E2E_SKIP_BUILD=1 (CI builds it in its own step).

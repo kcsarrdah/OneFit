@@ -3,13 +3,10 @@ import { openTab } from '../support/app';
 
 test.describe('Fasting', () => {
   test('start, end early after confirming, and save the fast', async ({ page }) => {
-    // Saving posts to the API; stub it and keep what the app sent.
-    const saved: unknown[] = [];
-    const origins: string[] = [];
-    await page.route('**/api/fasts', async (route) => {
-      saved.push(route.request().postDataJSON());
-      origins.push(new URL(route.request().url()).origin);
-      await route.fulfill({ status: 201, json: { id: 1 } });
+    // The fast is saved on the device; nothing is sent to an API.
+    const apiCalls: string[] = [];
+    page.on('request', (request) => {
+      if (request.url().includes('/api/')) apiCalls.push(request.url());
     });
 
     await openTab(page, 'Fasting');
@@ -37,9 +34,12 @@ test.describe('Fasting', () => {
 
     await expect(page.getByRole('heading', { name: 'Fast done' })).toBeHidden();
     await expect(page.getByRole('button', { name: 'Start fast' })).toBeVisible();
+    expect(apiCalls).toEqual([]);
+
+    // It is still there after the app is opened again.
+    await page.reload();
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('fasting_history') ?? '[]'));
     expect(saved).toHaveLength(1);
-    // A build with no API configured must not send the fast to another server.
-    expect(origins).toEqual([new URL(page.url()).origin]);
     expect(saved[0]).toMatchObject({ goalDurationSeconds: 16 * 3600, notes: 'e2e fast' });
   });
 
